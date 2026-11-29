@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body><title>Maratona Pregação Bíblica</title>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body><title>Maratona Pregação Bíblica</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&display=swap">
 <style>
@@ -23,7 +23,7 @@
 body.sub .hero { padding-bottom: 16px; }
 body.sub .hero h1 { font-size: 22px; margin: 6px 0 0; }
 body.sub .hero h1 br { display: none; }
-body.sub .hero p, body.sub .hero .when, body.sub .hero .trail, body.sub .hero .facts { display: none; }
+body.sub .hero p, body.sub .hero .when, body.sub .hero .trail, body.sub .hero .facts, body.sub .hero .cta { display: none; }
 body.sub .now { margin-top: 10px; font-size: 15px; }
 body { background: var(--bg); color: var(--fg); font-family: var(--text); font-size: 17px; line-height: 1.55; }
 .wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
@@ -99,6 +99,10 @@ article .meta p { margin: 0 0 8px; }
 @media (max-width: 520px) { .reader .note { display: none; } }
 @media (min-width: 640px) { .grid.two { grid-template-columns: 1fr 1fr; } }
 /* página inicial profissional */
+.cta { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.cta span { color: var(--band-muted); font-family: var(--display); font-weight: 700; font-size: 14px; }
+.btn.big { font-size: 18px; letter-spacing: .08em; padding: 14px 26px; border-radius: 10px; }
+nav.tabs a.insc { background: var(--lampada); color: #14233C; margin-left: auto; }
 body:not(.sub) main.wrap, body:not(.sub) nav.tabs .wrap, body:not(.sub) .foot .wrap { max-width: 1040px; }
 .wrap.wide { max-width: 1040px; }
 .hero .grid-hero { display: grid; gap: 24px; align-items: end; }
@@ -145,6 +149,7 @@ body:not(.sub) main.wrap, body:not(.sub) nav.tabs .wrap, body:not(.sub) .foot .w
       <h1>MARATONA<br> PREGAÇÃO<br> BÍBLICA</h1>
       <p>Ler, interpretar e pregar as histórias do Antigo Testamento</p>
       <svg class="trail" width="320" height="24" viewBox="0 0 320 24" aria-hidden="true" id="herotrail"></svg>
+      <div class="cta"><a class="btn go big" href="https://docs.google.com/forms/d/e/1FAIpQLScLAbdqZCOQMquN2UOJjT8Uoe8z-fHMR6cY93WG4knj-tzdFQ/viewform" target="_blank" rel="noopener">INSCRIÇÃO</a><span>Gratuita · 30 vagas</span></div>
     </div>
     <dl class="facts" aria-label="Dados do curso">
       <div><dt>Datas</dt><dd>4 a 7 de janeiro de 2027</dd></div>
@@ -230,6 +235,7 @@ body:not(.sub) main.wrap, body:not(.sub) nav.tabs .wrap, body:not(.sub) .foot .w
       <span class="eyebrow">Antes de começar</span>
       <h2>Grupo da turma</h2>
       <p>Avisos e dúvidas durante a semana ficam no grupo de WhatsApp da turma. O link do grupo é enviado a quem se inscrever.</p>
+      <div class="acts"><a class="btn go" href="https://docs.google.com/forms/d/e/1FAIpQLScLAbdqZCOQMquN2UOJjT8Uoe8z-fHMR6cY93WG4knj-tzdFQ/viewform" target="_blank" rel="noopener">Fazer a inscrição</a></div>
     </div>
   </section>
   <section class="view" id="v-abertura" hidden></section>
@@ -783,7 +789,7 @@ function taskHTML(a, i) {
 }
 function nowLine() {
   const t = now();
-  if (t < OPEN) return 'A <b>abertura</b> já está disponível. As aulas e os links abrem na <b>segunda, 4 de janeiro, às 12h</b>. Guarde esta página.';
+  if (t < OPEN) return '<b>Inscrições abertas</b> · 30 vagas. A <b>abertura</b> já está disponível; as aulas e os links abrem na <b>segunda, 4 de janeiro, às 12h</b>.';
   if (t >= CLOSE) return 'A maratona terminou. Obrigado por caminhar conosco nestas quatro noites.';
   for (const a of A) {
     if (t >= a.lobby && t < a.end) return `<b>Aula ${a.n} ao vivo agora:</b> ${a.title}. Toque em “Entrar na aula ao vivo”.`;
@@ -845,7 +851,7 @@ function route() {
   const h = (location.hash || '#inicio').slice(1);
   const aula = A.find(a => a.id === h);
   document.querySelectorAll('section.view').forEach(s => s.hidden = true);
-  document.getElementById('tabs').innerHTML = TABS.map(([id, l]) => `<a href="#${id}" ${id === h || (!TABS.some(t => t[0] === h) && id === 'inicio') ? 'aria-current="page"' : ''}>${l}</a>`).join('');
+  document.getElementById('tabs').innerHTML = TABS.map(([id, l]) => `<a href="#${id}" ${id === h || (!TABS.some(t => t[0] === h) && id === 'inicio') ? 'aria-current="page"' : ''}>${l}</a>`).join('') + (now() < OPEN ? '<a class="insc" href="https://docs.google.com/forms/d/e/1FAIpQLScLAbdqZCOQMquN2UOJjT8Uoe8z-fHMR6cY93WG4knj-tzdFQ/viewform" target="_blank" rel="noopener">Inscrição</a>' : '');
   const t = now();
   const aActive = A.findIndex(a => t < a.due);
   document.getElementById('herotrail').innerHTML = trailSVG(t < OPEN ? -1 : t >= CLOSE ? null : (aActive < 0 ? null : aActive));
