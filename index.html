@@ -1,0 +1,767 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body><title>Maratona Pregação Bíblica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&display=swap">
+<style>
+/* Layout: faixa de abertura azul-tinta + coluna única de leitura (celular primeiro); cada aula é um cartão com a trilha de quatro pontos */
+:root {
+  --tinta: #14233C; --caminho: #0F6E6E; --lampada: #E0A030; --nevoa: #EEF2F5;
+  --bg: #FFFFFF; --fg: #14233C; --muted: #44546A; --line: #DCE3EA; --card: #FFFFFF; --soft: #EEF2F5;
+  --accent: #0F6E6E; --band: #14233C; --band-fg: #FFFFFF; --band-muted: #C9D3DE;
+  --ok: #0F6E6E; --warn: #8A5A00; --warn-bg: #FFF3DC; --off: #6B7787;
+  --display: 'Archivo', Arial, Helvetica, sans-serif; --text: Arial, Helvetica, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0D1729; --fg: #E8EDF3; --muted: #A9B6C6; --line: #26354D; --card: #14233C; --soft: #1A2B47;
+  --accent: #5CC2C2; --band: #14233C; --band-fg: #FFFFFF; --band-muted: #A9B6C6;
+  --ok: #5CC2C2; --warn: #F1C36B; --warn-bg: #3A2E14; --off: #8A97A8; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0D1729; --fg: #E8EDF3; --muted: #A9B6C6; --line: #26354D; --card: #14233C; --soft: #1A2B47;
+  --accent: #5CC2C2; --band: #14233C; --band-fg: #FFFFFF; --band-muted: #A9B6C6;
+  --ok: #5CC2C2; --warn: #F1C36B; --warn-bg: #3A2E14; --off: #8A97A8; color-scheme: dark }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body.sub .hero { padding-bottom: 16px; }
+body.sub .hero h1 { font-size: 22px; margin: 6px 0 0; }
+body.sub .hero h1 br { display: none; }
+body.sub .hero p, body.sub .hero .when, body.sub .hero .trail { display: none; }
+body.sub .now { margin-top: 10px; font-size: 15px; }
+body { background: var(--bg); color: var(--fg); font-family: var(--text); font-size: 17px; line-height: 1.55; }
+.wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--lampada); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.15; }
+.eyebrow { font-family: var(--display); font-weight: 700; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+/* preview bar */
+.pv { background: var(--warn-bg); color: var(--warn); font-size: 14px; }
+.pv .wrap { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding-block: 10px; }
+.pv select { font: inherit; padding: 4px 6px; max-width: 100%; }
+/* hero */
+.hero { background: var(--band); color: var(--band-fg); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 28px); padding-bottom: 28px; }
+.hero .eyebrow { color: var(--lampada); }
+.hero h1 { font-weight: 800; font-size: clamp(36px, 9vw, 60px); line-height: .98; margin: 10px 0 12px; letter-spacing: -.01em; }
+.hero p { margin: 0; color: var(--band-muted); font-size: 18px; max-width: 34ch; }
+.hero .when { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--display); font-weight: 700; color: var(--band-fg); }
+.trail { display: block; margin-top: 18px; max-width: 100%; }
+.now { margin-top: 18px; background: rgba(255,255,255,.08); border-left: 4px solid var(--lampada); padding: 12px 14px; border-radius: 0 8px 8px 0; color: var(--band-fg); }
+.now b { font-family: var(--display); }
+/* nav */
+nav.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+nav.tabs .wrap { display: flex; gap: 4px; overflow-x: auto; padding-block: 8px; scrollbar-width: none; }
+nav.tabs a { flex: none; text-decoration: none; color: var(--muted); font-family: var(--display); font-weight: 700; font-size: 14px; padding: 8px 12px; border-radius: 999px; }
+nav.tabs a[aria-current="page"] { background: var(--tinta); color: #fff; }
+:root[data-theme="dark"] nav.tabs a[aria-current="page"] { background: var(--lampada); color: #14233C; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) nav.tabs a[aria-current="page"] { background: var(--lampada); color: #14233C; } }
+main { padding-block: 24px 48px; }
+section.view > h2 { font-size: 26px; margin: 8px 0 14px; }
+/* cards */
+.grid { display: grid; gap: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 10px; }
+.card .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.card h3 { margin: 0; font-size: 21px; }
+.card .ref { color: var(--muted); }
+.chip { font-family: var(--display); font-weight: 700; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; border: 1.5px solid currentColor; }
+.chip.live { color: var(--warn); background: var(--warn-bg); }
+.chip.open { color: var(--ok); }
+.chip.soon, .chip.done { color: var(--off); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 700; font-size: 15px; text-decoration: none; padding: 10px 14px; border-radius: 8px; border: 1.5px solid var(--line); color: var(--fg); background: transparent; cursor: pointer; }
+.btn.primary { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+.btn.go { background: var(--lampada); border-color: var(--lampada); color: #14233C; }
+.btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+.note { font-size: 14px; color: var(--muted); }
+/* table */
+.tw { overflow-x: auto; margin: 10px 0 16px; }
+table { border-collapse: collapse; width: 100%; min-width: 460px; font-size: 15px; }
+th { text-align: left; background: var(--tinta); color: #fff; font-family: var(--display); padding: 8px 10px; }
+td { border-top: 1px solid var(--line); padding: 8px 10px; vertical-align: top; }
+/* article (aula digital) */
+.reader { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 54px); z-index: 4; background: var(--soft); border-radius: 10px; padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 18px; }
+.reader .note { flex: 1 1 180px; }
+article { min-width: 0; }
+article h2 { font-size: 21px; margin: 26px 0 8px; }
+article h3 { font-size: 17px; color: var(--accent); margin: 18px 0 6px; }
+article p, article li { max-width: 68ch; }
+article .meta { border-top: 2px solid var(--fg); border-bottom: 1px solid var(--line); padding: 10px 0 4px; margin-bottom: 14px; }
+article .meta strong { display: block; font-family: var(--display); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+article .meta p { margin: 0 0 8px; }
+.box { border-radius: 10px; padding: 14px 16px 6px; margin: 18px 0; }
+.box > h2 { margin-top: 0; font-size: 19px; }
+.box .lbl { font-family: var(--display); font-weight: 700; font-size: 11px; letter-spacing: .16em; color: var(--accent); }
+.b-ess { background: var(--soft); border-left: 5px solid var(--caminho); }
+.b-opt { border: 1.5px dashed var(--line); }
+.b-sin { background: var(--tinta); color: #fff; } .b-sin .lbl { color: var(--lampada); } .b-sin h2 { color: #fff; }
+.task { border: 2px solid var(--lampada); border-radius: 12px; padding: 16px; margin: 22px 0; display: grid; gap: 8px; }
+.task h2 { margin: 0; font-size: 20px; }
+.speaking { background: color-mix(in srgb, var(--lampada) 28%, transparent); border-radius: 4px; }
+.foot { border-top: 1px solid var(--line); padding-block: 20px 30px; color: var(--muted); font-size: 14px; }
+.foot b { font-family: var(--display); letter-spacing: .06em; color: var(--fg); }
+@media (max-width: 520px) { .reader .note { display: none; } }
+@media (min-width: 640px) { .grid.two { grid-template-columns: 1fr 1fr; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<div class="pv" id="pv" hidden><div class="wrap"><b>Prévia (só para revisão)</b><label for="sim">Ver a página como se fosse:</label><select id="sim"></select></div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Curso online gratuito · 30 vagas</div>
+  <h1>MARATONA<br> PREGAÇÃO<br> BÍBLICA</h1>
+  <p>Ler, interpretar e pregar as histórias do Antigo Testamento</p>
+  <div class="when"><span>4 a 7 de janeiro de 2027</span><span>Seg a qui, 20h às 21h10</span></div>
+  <svg class="trail" width="320" height="24" viewBox="0 0 320 24" aria-hidden="true" id="herotrail"></svg>
+  <div class="now" id="now" role="status"></div>
+</div></header>
+
+<nav class="tabs" aria-label="Seções"><div class="wrap" id="tabs"></div></nav>
+
+<main class="wrap" id="main">
+  <section class="view" id="v-inicio">
+    <h2>As quatro noites</h2>
+    <div class="grid" id="cards"></div>
+    <h2 style="margin-top:32px">Antes de começar</h2>
+    <div class="grid two">
+      <div class="card"><h3>Grupo da turma</h3><p class="note" style="margin:0">Avisos e dúvidas durante a semana.</p><div class="acts"><a class="btn go" id="wa" href="#" aria-disabled="true">Entrar no grupo de WhatsApp</a></div></div>
+      <div class="card"><h3>Abertura</h3><p class="note" style="margin:0">Leia na segunda, a partir das 12h. Cerca de 20 minutos.</p><div class="acts"><a class="btn primary" href="#abertura">Ler a abertura</a></div></div>
+    </div>
+    <h2 style="margin-top:32px">Certificado</h2>
+    <p>Para receber o certificado de 10 horas, participe ao vivo de pelo menos 3 das 4 aulas e entregue as tarefas no prazo, incluindo o esboço final até sexta, 8/1, às 12h. A gravação ajuda a revisar, mas não conta como presença.</p>
+  </section>
+  <section class="view" id="v-abertura" hidden></section>
+  <section class="view" id="v-aula" hidden></section>
+  <section class="view" id="v-materiais" hidden>
+    <h2>Materiais</h2>
+    <div class="grid">
+      <div class="card"><h3>Apostila completa</h3><p class="note" style="margin:0">Todas as aulas, a ficha de análise e a consulta rápida, em PDF.</p><div class="acts"><a class="btn primary" id="dl-full" target="_blank" rel="noopener">Baixar a apostila (PDF)</a></div></div>
+      <div class="card"><h3>Ficha de análise e modelo de esboço</h3><p class="note" style="margin:0">Preencha uma parte depois de cada aula. Na sexta, ela vira o seu esboço.</p><div class="acts"><a class="btn" id="dl-ficha" target="_blank" rel="noopener">Baixar a ficha (PDF)</a></div></div>
+    </div>
+    <p class="note" style="margin-top:16px">As citações bíblicas seguem a Almeida Revista e Corrigida (ARC). A apostila resume ideias de <i>Entendes o que lês?</i>, de Gordon Fee e Douglas Stuart; ela não substitui o livro.</p>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">Maratona Pregação Bíblica · com Alexandre Fonseca do Prado · uma iniciativa <b>PAVIMENTANDO O CAMINHO</b></div></footer>
+
+<template id="t-aula-1"><div class="meta"><p><strong>Objetivo</strong>Usar as perguntas de contexto e de
+conteúdo para descobrir o que a cena significava antes de perguntar o
+que ela significa hoje.</p><p><strong>Ferramenta da vez</strong>Perguntas de contexto histórico,
+contexto literário e conteúdo (Fee e Stuart, cap. 1, p. 34–37).</p></div>
+<div class="box b-ess"><span class="lbl">ESSENCIAL</span><h2 id="antes-da-aula-essencial">Antes da aula</h2>
+<p>Leia Juízes 6 inteiro. Depois, releia os v. 36 a 40 e responda às
+quatro perguntas de sempre, só com o que o texto diz:</p>
+<ul>
+<li>Quem está na cena? </li>
+<li>Onde e quando? </li>
+<li>O que acontece? </li>
+<li>O que Deus faz? </li>
+</ul>
+<p>Repare numa expressão que Gideão repete nos v. 36 e 37: “como
+disseste”. O que Deus já tinha dito a ele?</p>
+</div><h2 id="a-ferramenta-da-vez">A ferramenta da vez</h2>
+<p>Antes de aplicar um texto, todo intérprete faz três perguntas (resumo
+de Fee e Stuart, p. 34–37):</p>
+<ol type="1">
+<li><strong>Contexto histórico:</strong> em que época e situação isto
+aconteceu? Qual era a ocasião?</li>
+<li><strong>Contexto literário:</strong> o que vem antes e o que vem
+depois? Por que esta cena está aqui?</li>
+<li><strong>Conteúdo:</strong> há palavras, costumes ou objetos que
+pedem explicação? Por exemplo: eira, velo de lã, orvalho.</li>
+</ol>
+<p><strong>Regra do dia:</strong> faça suas próprias observações
+primeiro. Dicionário e comentário vêm depois.</p>
+<h2 id="a-ferramenta-em-ação-durante-a-aula">A ferramenta em ação
+(durante a aula)</h2>
+<p>Use Juízes 6 para responder:</p>
+<div class="tw"><table class="write">
+<thead>
+<tr class="header">
+<th>Pergunta</th>
+<th>Onde procurar</th>
+<th>Sua resposta</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Qual era a situação de Israel?</td>
+<td>Jz 6.1–6</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>O que Deus já tinha dito a Gideão?</td>
+<td>Jz 6.14–16</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>O que Gideão já tinha recebido?</td>
+<td>Jz 6.17–21 e 6.34</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>O que vem depois?</td>
+<td>Jz 7.2</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Com esse contexto, os pedidos da lã mostram fé ou hesitação diante de
+uma promessa já feita? </p>
+<h2 id="descoberta-as-quatro-camadas">Descoberta: as quatro camadas</h2>
+<p>Em toda aula, separamos quatro coisas. Preencha durante a aula:</p>
+<ul>
+<li><strong>O que o texto afirma:</strong> </li>
+<li><strong>Interpretação:</strong> </li>
+<li><strong>Inferência:</strong> </li>
+<li><strong>Aplicação fiel:</strong> </li>
+</ul>
+<div class="box b-sin"><span class="lbl">PARA LEVAR</span><h2 id="síntese-da-aula">Síntese da aula</h2>
+<ul>
+<li>Todo leitor interpreta.</li>
+<li>Antes de aplicar, pergunte pelo contexto e pelo conteúdo.</li>
+<li>Um texto não pode significar para nós o que nunca significou para
+eles.</li>
+</ul>
+</div><div class="task-slot"></div><div class="box b-opt"><span class="lbl">OPCIONAL</span><h2 id="aprofundamento-opcional">Aprofundamento</h2>
+<ul>
+<li>Leia o capítulo 1 de <em>Entendes o que lês?</em> (p. 23–40).</li>
+<li>Leia Juízes 7.9–15. Ali, “se ainda temes descer” (v. 10), Deus
+oferece a Gideão mais uma confirmação, sem que ele peça. O que isso
+acrescenta ao que você descobriu sobre Deus nesta história?</li>
+</ul>
+</div>
+</template><template id="t-aula-2"><div class="meta"><p><strong>Objetivo</strong>Reconhecer o que é uma narrativa e como
+ela se constrói: três níveis, narrador, cenas, personagens e
+diálogo.</p><p><strong>Ferramenta da vez</strong>A natureza das narrativas e os
+primeiros recursos da narrativa hebraica (Fee e Stuart, cap. 5,
+p. 110–118).</p></div>
+<div class="box b-ess"><span class="lbl">ESSENCIAL</span><h2 id="antes-da-aula-essencial">Antes da aula</h2>
+<p>Leia Gênesis 37 inteiro (36 versículos) e responda, só com o que o
+texto diz:</p>
+<ul>
+<li>Quem está na cena? </li>
+<li>Onde e quando? </li>
+<li>O que acontece? </li>
+<li>O que Deus faz? </li>
+</ul>
+<p>Pergunta para trazer à aula: quem é o herói desta história?
+</p>
+</div><h2 id="a-ferramenta-da-vez">A ferramenta da vez</h2>
+<p>Cinco ferramentas, resumidas do capítulo 5:</p>
+<ol type="1">
+<li><strong>Personagens, enredo e desfecho:</strong> toda narrativa tem
+um conflito a resolver. Na história bíblica, o protagonista é Deus
+(p. 110–111).</li>
+<li><strong>Três níveis:</strong> a grande história de Deus, a história
+de Israel e cada cena. Pergunte sempre como a cena se encaixa nos outros
+dois (p. 111–112).</li>
+<li><strong>O que a narrativa não é:</strong> não é alegoria nem lição
+de moral. Ela ilustra o que é ensinado de forma explícita em outros
+lugares (p. 112–114).</li>
+<li><strong>Narrador e cenas:</strong> o narrador escolhe o que contar e
+raramente comenta. A história avança em cenas, com duas ou três
+personagens (p. 114–116).</li>
+<li><strong>Personagens e diálogo:</strong> as personagens se revelam
+por palavras e ações, muitas vezes em contraste, e a primeira fala
+costuma ser uma pista (p. 116–118).</li>
+</ol>
+<p><strong>Pergunta extra para cada cena:</strong> onde ela começa e
+termina, e que marcas mostram isso? Por exemplo: um personagem novo,
+outro lugar, outro tempo.</p>
+<h2 id="a-ferramenta-em-ação-durante-a-aula">A ferramenta em ação
+(durante a aula)</h2>
+<p>Divida Gênesis 37 em cenas e anote o que observar em cada uma:</p>
+<div class="tw"><table class="write">
+<thead>
+<tr class="header">
+<th>Cena</th>
+<th>Versículos</th>
+<th>O que você observa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>José, o preferido</td>
+<td>2–4</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Os dois sonhos</td>
+<td>5–11</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>José procura os irmãos</td>
+<td>12–17</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>A trama, Rúben e Judá</td>
+<td>18–28</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>O pai enganado</td>
+<td>29–35</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>José no Egito</td>
+<td>36</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Pistas: qual é a primeira fala dos irmãos (v. 8)? O que o pai faz com
+os sonhos (v. 11)? Compare Rúben (v. 21–22) e Judá (v. 26–27).</p>
+<h2 id="descoberta-as-quatro-camadas">Descoberta: as quatro camadas</h2>
+<ul>
+<li><strong>O que o texto afirma:</strong> </li>
+<li><strong>Interpretação:</strong> </li>
+<li><strong>Inferência:</strong> </li>
+<li><strong>Aplicação fiel:</strong> </li>
+</ul>
+<p>Para pensar: Deus não é mencionado em Gênesis 37. Leia Gênesis 50.20.
+O que essa frase, no fim da história, revela sobre o capítulo 37?</p>
+<div class="box b-sin"><span class="lbl">PARA LEVAR</span><h2 id="síntese-da-aula">Síntese da aula</h2>
+<ul>
+<li>Toda narrativa tem personagens, enredo e desfecho.</li>
+<li>Leia a cena dentro da história maior.</li>
+<li>O narrador mostra mais do que explica.</li>
+</ul>
+</div><div class="task-slot"></div><div class="box b-opt"><span class="lbl">OPCIONAL</span><h2 id="aprofundamento-opcional">Aprofundamento</h2>
+<ul>
+<li>Leia Gênesis 38 a 50 e observe como a história de José se
+desenvolve.</li>
+<li>Leia Fee e Stuart, cap. 5, p. 109–118.</li>
+</ul>
+</div>
+</template><template id="t-aula-3"><div class="meta"><p><strong>Objetivo</strong>Perceber o enredo e a estrutura da
+narrativa e distinguir o ensino implícito de um “significado
+secreto”.</p><p><strong>Ferramenta da vez</strong>Enredo, recursos de estrutura,
+Deus como herói e ensino implícito (Fee e Stuart, cap. 5,
+p. 118–125).</p></div>
+<div class="box b-ess"><span class="lbl">ESSENCIAL</span><h2 id="antes-da-aula-essencial">Antes da aula</h2>
+<p>Leia Rute 1 (22 versículos). Se puder, leia também Rute 2 a 4.
+Responda:</p>
+<ul>
+<li>Quem está na cena? </li>
+<li>Onde e quando? </li>
+<li>O que acontece? </li>
+<li>O que Deus faz? </li>
+</ul>
+<p>Pergunta para trazer à aula: onde o texto diz que Rute se converteu?
+</p>
+</div><h2 id="a-ferramenta-da-vez">A ferramenta da vez</h2>
+<p>Quatro ferramentas, resumidas do capítulo 5:</p>
+<ol type="1">
+<li><strong>Enredo:</strong> começo, meio e fim; um conflito que cresce
+e se resolve. Onde o ritmo desacelera, com diálogo ou detalhe, costuma
+estar o foco do narrador (p. 118).</li>
+<li><strong>Estrutura:</strong> repetição de palavras-chave, inclusão
+(abrir e fechar com a mesma ideia) e outros recursos pensados para quem
+ouvia a história (p. 118–120).</li>
+<li><strong>Deus como herói:</strong> procure a presença de Deus,
+explícita ou implícita, em toda narrativa (p. 120).</li>
+<li><strong>Ensino implícito:</strong> o que a história ensina sem dizer
+com palavras. Implícito não é secreto: se você não consegue mostrar a
+outra pessoa no próprio texto, provavelmente está lendo errado
+(p. 121–125).</li>
+</ol>
+<h2 id="a-ferramenta-em-ação-durante-a-aula">A ferramenta em ação
+(durante a aula)</h2>
+<p>Três buscas no texto:</p>
+<div class="tw"><table class="write">
+<thead>
+<tr class="header">
+<th>Busca</th>
+<th>Onde olhar</th>
+<th>O que você encontrou</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Onde o ritmo desacelera?</td>
+<td>v. 8–18</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Que palavra se repete? Conte quantas vezes.</td>
+<td>Todo o capítulo</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>O que é ensinado sem ser dito?</td>
+<td>v. 16–17</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Pista: a primeira fala de Noemi às noras deseja que “o Senhor use
+convosco de benevolência” (v. 8, ARC). Fee e Stuart veem nessa ideia de
+bondade uma pista do tema do livro inteiro (p. 121).</p>
+<h2 id="descoberta-as-quatro-camadas">Descoberta: as quatro camadas</h2>
+<ul>
+<li><strong>O que o texto afirma:</strong> </li>
+<li><strong>Interpretação:</strong> </li>
+<li><strong>Inferência:</strong> </li>
+<li><strong>Aplicação fiel:</strong> </li>
+</ul>
+<p>Para pensar: compare como o capítulo começa (v. 1) e como termina (v.
+22). O que mudou?</p>
+<div class="box b-sin"><span class="lbl">PARA LEVAR</span><h2 id="síntese-da-aula">Síntese da aula</h2>
+<ul>
+<li>Encontre o conflito e onde o ritmo desacelera.</li>
+<li>Observe as repetições.</li>
+<li>O implícito precisa estar no texto e poder ser mostrado a qualquer
+pessoa.</li>
+</ul>
+</div><div class="task-slot"></div><div class="box b-opt"><span class="lbl">OPCIONAL</span><h2 id="aprofundamento-opcional">Aprofundamento</h2>
+<p><strong>O percurso da ação.</strong> Escolha o personagem principal
+da sua narrativa e responda:</p>
+<ol type="1">
+<li>O que move o personagem? </li>
+<li>O que ele precisa para agir? </li>
+<li>O que ele faz? </li>
+<li>Como termina? </li>
+</ol>
+<p>(Adaptado de Júlio Zabatiero, <em>Manual de exegese</em>, cap.
+6.)</p>
+<p>Leia também Rute 2 a 4 e procure onde a “benevolência” do Senhor
+aparece em ação.</p>
+</div>
+</template><template id="t-aula-4"><div class="meta"><p><strong>Objetivo</strong>Conferir uma interpretação contra os erros
+mais comuns e transformar a análise num sermão narrativo.</p><p><strong>Ferramenta da vez</strong>Os nove erros comuns e os
+princípios de interpretação das narrativas (Fee e Stuart, cap. 5,
+p. 125–130) e o modelo de sermão em seis movimentos (conteúdo próprio do
+curso).</p></div>
+<div class="box b-ess"><span class="lbl">ESSENCIAL</span><h2 id="antes-da-aula-essencial">Antes da aula</h2>
+<p>Leia Gênesis 39 (23 versículos) e responda:</p>
+<ul>
+<li>Quem está na cena? </li>
+<li>Onde e quando? </li>
+<li>O que acontece? </li>
+<li>O que Deus faz? </li>
+</ul>
+<p>Pergunta para trazer à aula: “Fuja da tentação como José”. É isso que
+o texto ensina? </p>
+</div><h2 id="a-ferramenta-da-vez">A ferramenta da vez</h2>
+<p><strong>Os nove erros comuns</strong> estão na Parte 8, “Consulta
+rápida”. Leve a lista para a aula.</p>
+<p><strong>Três princípios em destaque</strong> (p. 129–130):</p>
+<ol type="1">
+<li>A narrativa registra o que aconteceu, não necessariamente o que deve
+acontecer sempre.</li>
+<li>Ela ilustra o que é ensinado de forma explícita em outros
+lugares.</li>
+<li>No fim, Deus é o herói de toda narrativa bíblica.</li>
+</ol>
+<p><strong>O modelo de sermão em seis movimentos:</strong> cenário,
+conflito, desenvolvimento, virada, desfecho e mensagem. A estrutura
+nasce do texto; ela não é uma fôrma.</p>
+<h2 id="a-ferramenta-em-ação-durante-a-aula">A ferramenta em ação
+(durante a aula)</h2>
+<p><strong>Teste de leituras.</strong> Que erro cada leitura pode
+conter? Use a lista da Parte 8.</p>
+<div class="tw"><table class="write">
+<thead>
+<tr class="header">
+<th>Leitura de Gênesis 39</th>
+<th>Erro que pode conter</th>
+<th>Por quê</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“Fuja da tentação como José e Deus vai te honrar”</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>“A prisão representa o sofrimento de Cristo”</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>“A mulher de Potifar mostra que não se deve confiar em
+mulheres”</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Os seis movimentos de Gênesis 39,</strong> montados com a
+turma:</p>
+<div class="tw"><table class="write">
+<thead>
+<tr class="header">
+<th>Movimento</th>
+<th>Gênesis 39</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cenário</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Conflito</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Desenvolvimento</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Virada</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Desfecho</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Mensagem</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Pista: o que José diz no v. 9? Contra quem ele diz que pecaria?</p>
+<h2 id="descoberta-as-quatro-camadas">Descoberta: as quatro camadas</h2>
+<ul>
+<li><strong>O que o texto afirma:</strong> </li>
+<li><strong>Interpretação:</strong> </li>
+<li><strong>Inferência:</strong> </li>
+<li><strong>Aplicação fiel:</strong> </li>
+</ul>
+<p>Para pensar: conte quantas vezes aparece “o SENHOR estava com José”
+(ou “com ele”). Em que momentos da história?</p>
+<div class="box b-sin"><span class="lbl">PARA LEVAR</span><h2 id="síntese-da-semana">Síntese da semana</h2>
+<ul>
+<li>Primeiro o que o texto significava, depois o que significa.</li>
+<li>Leia a narrativa como narrativa: cenas, personagens, enredo e
+implícito.</li>
+<li>Confira contra os erros comuns e pregue Deus como herói.</li>
+</ul>
+</div><div class="task-slot"></div><div class="box b-opt"><span class="lbl">OPCIONAL</span><h2 id="aprofundamento-opcional">Aprofundamento</h2>
+<ul>
+<li>Leia Fee e Stuart, cap. 5, p. 125–130, com os dez princípios
+completos.</li>
+<li>Leia Gênesis 40 e 41 e observe como a história continua na
+prisão.</li>
+</ul>
+</div>
+</template><template id="t-abertura"><p><em>Leia na segunda-feira, 4 de janeiro, a partir das 12h. Cerca de
+20 minutos.</em></p>
+<p><strong>A pergunta da semana.</strong> Como ler, interpretar e pregar
+as histórias do Antigo Testamento sem fazer o texto dizer o que ele não
+diz?</p>
+<p><strong>“Basta ler?”</strong> Muita gente diz que não é preciso
+interpretar a Bíblia, basta ler e obedecer. Fee e Stuart concordam que a
+Bíblia não é um enigma. Mas mostram que todo leitor já interpreta:
+levamos ao texto a nossa cultura, a nossa experiência e até as escolhas
+da tradução que usamos (cap. 1, p. 23–28). O alvo não é ser original. É
+chegar ao significado claro do texto.</p>
+<p><strong>Palavra de Deus em palavras humanas.</strong> A Bíblia fala a
+todos os tempos, mas foi escrita primeiro para pessoas concretas, numa
+história concreta. E Deus falou em muitos gêneros, cada um com sua
+maneira própria de ser lido (p. 28–30). Nesta semana, o gênero é a
+narrativa.</p>
+<p><strong>As duas tarefas do intérprete.</strong></p>
+<ul>
+<li><strong>Exegese:</strong> descobrir o que o texto significava para
+os primeiros ouvintes.</li>
+<li><strong>Hermenêutica:</strong> ouvir o que essa mesma Palavra diz a
+nós hoje.</li>
+</ul>
+<p>A ordem importa, porque a primeira controla a segunda: um texto não
+pode significar para nós o que nunca significou para eles
+(p. 30–40).</p>
+<p><strong>As quatro perguntas de sempre.</strong> Toda aula começa com
+elas. Use-as sempre que abrir uma narrativa:</p>
+<ol type="1">
+<li>Quem está na cena?</li>
+<li>Onde e quando?</li>
+<li>O que acontece?</li>
+<li>O que Deus faz?</li>
+</ol>
+<p><strong>Sua ficha de análise.</strong> Você vai escolher uma das
+quatro narrativas do curso e preencher a ficha sobre ela, uma parte por
+dia. Na sexta, a ficha vira o seu esboço.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Parte da ficha</th>
+<th>Depois da aula</th>
+<th>Entrega até</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Contexto</td>
+<td>1 (segunda)</td>
+<td>Terça, 20h</td>
+</tr>
+<tr class="even">
+<td>2. Leitura da narrativa</td>
+<td>2 (terça)</td>
+<td>Quarta, 20h</td>
+</tr>
+<tr class="odd">
+<td>3. Enredo e implícito</td>
+<td>3 (quarta)</td>
+<td>Quinta, 20h</td>
+</tr>
+<tr class="even">
+<td>4. Verificação e mensagem, com o esboço</td>
+<td>4 (quinta)</td>
+<td>Sexta, 8/1, 12h</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Para hoje às 20h.</strong> Leia Juízes 6 inteiro, não só os
+últimos versículos, e anote uma pergunta que o texto despertou em
+você.</p>
+
+</template>
+
+<script>
+const DATA = {"aulas": [{"n": 1, "id": "aula-1", "pid": "p3", "title": "Gideão e a lã", "ref": "Juízes 6.36–40", "day": "Segunda", "date": "4/1", "pdf": "https://drive.google.com/file/d/1lyGkXDw4YwYoyg5zJhx4OL07RQ3LSBoa/view"}, {"n": 2, "id": "aula-2", "pid": "p4", "title": "José vendido pelos irmãos", "ref": "Gênesis 37", "day": "Terça", "date": "5/1", "pdf": "https://drive.google.com/file/d/11XTaO6-4PwlKzJ-PkmEMiu5kCDu9G09V/view"}, {"n": 3, "id": "aula-3", "pid": "p5", "title": "Rute e Noemi", "ref": "Rute 1", "day": "Quarta", "date": "6/1", "pdf": "https://drive.google.com/file/d/1iH2nRn2piSl74oF4eLvUyr66n3Gj-zV3/view"}, {"n": 4, "id": "aula-4", "pid": "p6", "title": "José na casa de Potifar", "ref": "Gênesis 39", "day": "Quinta", "date": "7/1", "pdf": "https://drive.google.com/file/d/1c-AOK4Naej-Q7J2mjuzSCJUSJy_-WFxt/view"}], "pdf": {"completa": "https://drive.google.com/file/d/1GJUOKLHYE6JwtQvaaPol6N3lCJX96Kg-/view", "p2": "https://drive.google.com/file/d/1wUzyTCpj1k6Ptn9LkJccDRMjNCezwZuY/view", "p3": "https://drive.google.com/file/d/1lyGkXDw4YwYoyg5zJhx4OL07RQ3LSBoa/view", "p4": "https://drive.google.com/file/d/11XTaO6-4PwlKzJ-PkmEMiu5kCDu9G09V/view", "p5": "https://drive.google.com/file/d/1iH2nRn2piSl74oF4eLvUyr66n3Gj-zV3/view", "p6": "https://drive.google.com/file/d/1c-AOK4Naej-Q7J2mjuzSCJUSJy_-WFxt/view", "ficha": "https://drive.google.com/file/d/1fRQDho7m6jfXhsak-dqXzO46PC5GQPgv/view"}};
+const PREVIEW = true;
+// Links that still have to be filled in before publishing
+const LINKS = { meet: '', whatsapp: '', forms: ['', '', '', ''], gravacoes: ['', '', '', ''] };
+// Brasília = UTC-3 (no daylight saving)
+const BRT = (d, h, m = 0) => Date.UTC(2027, 0, d, h + 3, m);
+const OPEN = BRT(4, 12), CLOSE = BRT(8, 12);
+const A = DATA.aulas.map((a, i) => ({ ...a,
+  start: BRT(4 + i, 20), end: BRT(4 + i, 21, 10), lobby: BRT(4 + i, 19, 45),
+  due: i < 3 ? BRT(5 + i, 20) : BRT(8, 12),
+  dueTxt: i < 3 ? `${['terça', 'quarta', 'quinta'][i]}, ${5 + i}/1, às 20h` : 'sexta, 8/1, às 12h' }));
+let simNow = null;
+const now = () => simNow ?? Date.now();
+const SIMS = [['agora (hora real)', null], ['antes da abertura (dezembro)', BRT(-10, 10)], ['segunda, 4/1, 12h30', BRT(4, 12, 30)],
+  ['segunda, 4/1, 20h15 (aula 1 ao vivo)', BRT(4, 20, 15)], ['segunda, 4/1, 21h30 (tarefa 1 aberta)', BRT(4, 21, 30)],
+  ['quarta, 6/1, 21h30', BRT(6, 21, 30)], ['quinta, 7/1, 21h30 (tarefa final)', BRT(7, 21, 30)], ['sexta, 8/1, 13h (encerrado)', BRT(8, 13)]];
+
+function trailSVG(active, w = 320) {
+  const xs = [0, 1, 2, 3].map(i => 10 + i * (w - 20) / 3);
+  return `<line x1="10" y1="12" x2="${w - 10}" y2="12" stroke="#E0A030" stroke-width="3"/>` +
+    xs.map((x, i) => `<circle cx="${x}" cy="12" r="8" fill="${active === null || i <= active ? '#E0A030' : '#14233C'}" stroke="#E0A030" stroke-width="2.5"/>`).join('');
+}
+function state(a) {
+  const t = now();
+  if (t < OPEN) return { chip: 'soon', txt: 'Abre seg, 4/1, 12h' };
+  if (t >= CLOSE) return { chip: 'done', txt: 'Encerrado' };
+  if (t >= a.start && t < a.end) return { chip: 'live', txt: 'Ao vivo agora' };
+  if (t < a.start) return { chip: 'open', txt: `${a.day}, ${a.date}, 20h` };
+  if (t < a.due) return { chip: 'live', txt: 'Tarefa aberta' };
+  return { chip: 'done', txt: 'Aula concluída' };
+}
+function btn(label, href, cls = '', note = '') {
+  if (!href) return `<span class="btn ${cls}" aria-disabled="true" title="${note}">${label}</span>`;
+  return `<a class="btn ${cls}" href="${href}" target="_blank" rel="noopener">${label}</a>`;
+}
+function liveBtn(a) {
+  const t = now();
+  if (t >= a.lobby && t < a.end) return btn('Entrar na aula ao vivo', LINKS.meet || '', 'go', 'Link a definir');
+  return '';
+}
+function taskHTML(a, i) {
+  const t = now();
+  let body, act = '';
+  if (t < a.end) body = `<p style="margin:0">A tarefa aparece aqui logo depois da aula, às <b>21h10 de ${a.day.toLowerCase()}, ${a.date}</b>. Entrega até ${a.dueTxt}.</p>`;
+  else if (t < a.due && t < CLOSE + 1) { body = `<p style="margin:0">Responda no formulário até <b>${a.dueTxt}</b>. As perguntas objetivas são corrigidas na hora; a parte aberta${i === 3 ? ' e o esboço' : ''} é avaliada pelo professor.</p>`; act = `<div class="acts">${btn(i === 3 ? 'Abrir a tarefa final' : 'Abrir a tarefa', LINKS.forms[i], 'go', 'Formulário a definir')}</div>`; }
+  else body = `<p style="margin:0">Prazo encerrado (${a.dueTxt}).</p>`;
+  return `<div class="task"><span class="eyebrow" style="color:var(--warn)">Essencial · tarefa ${i === 3 ? 'final' : a.n}</span><h2>${i === 3 ? 'Parte 4 da ficha e esboço' : 'Parte ' + a.n + ' da ficha'}</h2>${body}${act}</div>`;
+}
+function nowLine() {
+  const t = now();
+  if (t < OPEN) return 'Os links abrem na <b>segunda, 4 de janeiro, às 12h</b>. Até lá, guarde esta página.';
+  if (t >= CLOSE) return 'A maratona terminou. Obrigado por caminhar conosco nestas quatro noites.';
+  for (const a of A) {
+    if (t >= a.lobby && t < a.end) return `<b>Aula ${a.n} ao vivo agora:</b> ${a.title}. Toque em “Entrar na aula ao vivo”.`;
+    if (t < a.lobby) return `Próxima aula: <b>${a.day}, ${a.date}, 20h</b> · Aula ${a.n}, ${a.title} (${a.ref}).`;
+    if (t < a.due && (A[a.n] ? t < A[a.n].lobby : true)) return `<b>Tarefa ${a.n} aberta</b> até ${a.dueTxt}.`;
+  }
+  return '';
+}
+function renderHome() {
+  document.getElementById('cards').innerHTML = A.map((a, i) => {
+    const s = state(a);
+    const rec = now() > a.end && now() < CLOSE ? btn('Ver a gravação', LINKS.gravacoes[i], '', 'Gravação a definir') : '';
+    const open = now() >= OPEN && now() < CLOSE;
+    return `<div class="card"><div class="top"><span class="eyebrow" style="color:var(--accent)">Aula ${a.n} · ${a.day}, ${a.date}</span><span class="chip ${s.chip}">${s.txt}</span></div>
+      <h3>${a.title}</h3><span class="ref">${a.ref}</span>
+      <svg width="132" height="24" viewBox="0 0 320 24" aria-hidden="true">${trailSVG(i)}</svg>
+      <div class="acts">${liveBtn(a)}${open ? `<a class="btn primary" href="#${a.id}">Abrir a aula digital</a>` : btn('Abrir a aula digital', '', 'primary', 'Abre seg, 4/1, 12h')}${open ? btn('PDF da aula', a.pdf) : ''}${rec}</div></div>`;
+  }).join('');
+}
+function renderArticle(sectionId, tplId, head, aula, i) {
+  const sec = document.getElementById(sectionId);
+  const locked = now() < OPEN && !PREVIEW_UNLOCK;
+  sec.innerHTML = `<p style="margin:0"><a href="#inicio">← Voltar às aulas</a></p>${head}` + (locked ? '<p>Este conteúdo abre na segunda, 4/1, às 12h.</p>' :
+    `<div class="reader"><button class="btn primary" id="speak" type="button">▶ Ouvir</button><button class="btn" id="stop" type="button" hidden>■ Parar</button><span class="note" id="speaknote">Lê o texto em voz alta com a voz do seu aparelho.</span>${aula ? btn('Baixar PDF', aula.pdf) : btn('Baixar PDF', DATA.pdf.p2)}</div><article id="art"></article>`);
+  if (locked) return;
+  const art = document.getElementById('art');
+  art.append(document.getElementById(tplId).content.cloneNode(true));
+  if (aula) art.querySelectorAll('.task-slot').forEach(s => s.outerHTML = taskHTML(aula, i));
+  setupSpeech(art);
+}
+const PREVIEW_UNLOCK = PREVIEW;
+let speech = null;
+function setupSpeech(art) {
+  const go = document.getElementById('speak'), stop = document.getElementById('stop'), note = document.getElementById('speaknote');
+  if (!('speechSynthesis' in window)) { go.hidden = true; note.textContent = 'Seu navegador não tem leitura em voz alta. Tente pelo Chrome ou Safari.'; return; }
+  const blocks = [...art.querySelectorAll('h2, h3, p, li')].filter(el => el.innerText.trim() && !el.closest('.task'));
+  let idx = 0, playing = false;
+  const voice = () => speechSynthesis.getVoices().find(v => /^pt(-|_)BR/i.test(v.lang)) || speechSynthesis.getVoices().find(v => /^pt/i.test(v.lang));
+  function clear() { blocks.forEach(b => b.classList.remove('speaking')); }
+  function next() {
+    clear();
+    if (!playing || idx >= blocks.length) { playing = false; go.textContent = '▶ Ouvir'; stop.hidden = true; idx = idx >= blocks.length ? 0 : idx; return; }
+    const el = blocks[idx]; el.classList.add('speaking'); el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const u = new SpeechSynthesisUtterance(el.innerText); u.lang = 'pt-BR'; const v = voice(); if (v) u.voice = v; u.rate = 0.95;
+    u.onend = () => { idx++; next(); }; u.onerror = () => { playing = false; clear(); };
+    speechSynthesis.speak(u);
+  }
+  go.onclick = () => {
+    if (playing && !speechSynthesis.paused) { speechSynthesis.pause(); go.textContent = '▶ Continuar'; return; }
+    if (playing && speechSynthesis.paused) { speechSynthesis.resume(); go.textContent = '❚❚ Pausar'; return; }
+    playing = true; go.textContent = '❚❚ Pausar'; stop.hidden = false; speechSynthesis.cancel(); next();
+  };
+  stop.onclick = () => { playing = false; speechSynthesis.cancel(); idx = 0; clear(); go.textContent = '▶ Ouvir'; stop.hidden = true; };
+  speech = () => { playing = false; speechSynthesis.cancel(); clear(); };
+}
+const TABS = [['inicio', 'Início'], ['abertura', 'Abertura'], ...A.map(a => [a.id, 'Aula ' + a.n]), ['materiais', 'Materiais']];
+function route() {
+  if (speech) { speech(); speech = null; }
+  const h = (location.hash || '#inicio').slice(1);
+  const aula = A.find(a => a.id === h);
+  document.querySelectorAll('section.view').forEach(s => s.hidden = true);
+  document.getElementById('tabs').innerHTML = TABS.map(([id, l]) => `<a href="#${id}" ${id === h || (!TABS.some(t => t[0] === h) && id === 'inicio') ? 'aria-current="page"' : ''}>${l}</a>`).join('');
+  const t = now();
+  const aActive = A.findIndex(a => t < a.due);
+  document.getElementById('herotrail').innerHTML = trailSVG(t < OPEN ? -1 : t >= CLOSE ? null : (aActive < 0 ? null : aActive));
+  document.getElementById('now').innerHTML = nowLine();
+  document.body.classList.toggle('sub', h !== 'inicio' && TABS.some(t => t[0] === h));
+  if (aula) {
+    const i = aula.n - 1;
+    renderArticle('v-aula', 't-' + aula.id, `<span class="eyebrow" style="color:var(--accent)">Aula ${aula.n} · ${aula.day}, ${aula.date}, 20h</span><h2 style="font-size:30px;margin:6px 0 2px">${aula.title}</h2><p class="note" style="margin:0 0 6px">${aula.ref}</p><div class="acts" style="margin-bottom:14px">${liveBtn(aula)}</div>`, aula, i);
+    document.getElementById('v-aula').hidden = false;
+  } else if (h === 'abertura') {
+    renderArticle('v-abertura', 't-abertura', `<span class="eyebrow" style="color:var(--accent)">Segunda, 4/1, a partir das 12h</span><h2 style="font-size:30px;margin:6px 0 14px">Abertura: por que interpretar?</h2>`, null);
+    document.getElementById('v-abertura').hidden = false;
+  } else if (h === 'materiais') {
+    document.getElementById('v-materiais').hidden = false;
+  } else { renderHome(); document.getElementById('v-inicio').hidden = false; }
+}
+document.getElementById('dl-full').href = DATA.pdf.completa;
+document.getElementById('dl-ficha').href = DATA.pdf.ficha;
+if (LINKS.whatsapp) { const w = document.getElementById('wa'); w.href = LINKS.whatsapp; w.removeAttribute('aria-disabled'); w.target = '_blank'; }
+if (PREVIEW) {
+  const pv = document.getElementById('pv'), sel = document.getElementById('sim'); pv.hidden = false;
+  sel.innerHTML = SIMS.map(([l], i) => `<option value="${i}">${l}</option>`).join('');
+  sel.value = '2'; simNow = SIMS[2][1];
+  sel.onchange = () => { simNow = SIMS[+sel.value][1]; route(); };
+}
+window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
+route();
+</script>
+</body></html>
