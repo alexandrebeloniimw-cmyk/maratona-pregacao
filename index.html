@@ -23,7 +23,7 @@
 body.sub .hero { padding-bottom: 16px; }
 body.sub .hero h1 { font-size: 22px; margin: 6px 0 0; }
 body.sub .hero h1 br { display: none; }
-body.sub .hero p, body.sub .hero .when, body.sub .hero .trail { display: none; }
+body.sub .hero p, body.sub .hero .when, body.sub .hero .trail, body.sub .hero .facts { display: none; }
 body.sub .now { margin-top: 10px; font-size: 15px; }
 body { background: var(--bg); color: var(--fg); font-family: var(--text); font-size: 17px; line-height: 1.55; }
 .wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
@@ -98,17 +98,63 @@ article .meta p { margin: 0 0 8px; }
 .foot b { font-family: var(--display); letter-spacing: .06em; color: var(--fg); }
 @media (max-width: 520px) { .reader .note { display: none; } }
 @media (min-width: 640px) { .grid.two { grid-template-columns: 1fr 1fr; } }
+/* página inicial profissional */
+body:not(.sub) main.wrap, body:not(.sub) nav.tabs .wrap, body:not(.sub) .foot .wrap { max-width: 1040px; }
+.wrap.wide { max-width: 1040px; }
+.hero .grid-hero { display: grid; gap: 24px; align-items: end; }
+.facts { margin: 0; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); border-radius: 14px; padding: 16px 18px; display: grid; gap: 0; }
+.facts div { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 15px; }
+.facts div:last-child { border-bottom: 0; }
+.facts dt { color: var(--band-muted); }
+.facts dd { margin: 0; font-family: var(--display); font-weight: 700; text-align: right; }
+.sec { padding-block: 34px 6px; border-top: 1px solid var(--line); }
+.sec:first-child { border-top: 0; padding-top: 6px; }
+.sec > .eyebrow { color: var(--accent); }
+.sec > h2 { font-size: clamp(24px, 5vw, 32px); margin: 6px 0 14px; }
+.lead { font-size: 19px; line-height: 1.6; max-width: 62ch; margin: 0 0 14px; }
+.sec p { max-width: 68ch; }
+.method { display: grid; gap: 14px; margin-top: 8px; }
+.method .card { border-top: 4px solid var(--caminho); }
+.method .card h3 { font-size: 18px; }
+.method .card p { margin: 0; font-size: 15.5px; color: var(--muted); }
+.num { font-family: var(--display); font-weight: 800; color: var(--lampada); font-size: 14px; letter-spacing: .1em; }
+.steps { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.steps li { background: var(--soft); border-radius: 999px; padding: 6px 12px; font-family: var(--display); font-weight: 700; font-size: 13.5px; }
+.tool { margin: 0; font-size: 15px; color: var(--muted); }
+.tool b { color: var(--fg); font-family: var(--display); }
+.sched td:first-child { white-space: nowrap; font-family: var(--display); font-weight: 700; }
+.sched td.due { white-space: nowrap; font-weight: 700; color: var(--warn); }
+.cert { display: grid; gap: 18px; background: var(--soft); border-radius: 14px; padding: 20px; border-left: 6px solid var(--lampada); }
+.cert ul { margin: 0; padding-left: 20px; }
+.cert li { margin: 4px 0; }
+@media (min-width: 860px) {
+  .hero .grid-hero { grid-template-columns: 1.35fr 1fr; }
+  .method { grid-template-columns: 1fr 1fr 1fr; }
+  #cards { grid-template-columns: 1fr 1fr; }
+  .cert { grid-template-columns: 1.2fr 1fr; }
+}
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
 
 <div class="pv" id="pv" hidden><div class="wrap"><b>Prévia (só para revisão)</b><label for="sim">Ver a página como se fosse:</label><select id="sim"></select></div></div>
 
-<header class="hero"><div class="wrap">
-  <div class="eyebrow">Curso online gratuito · 30 vagas</div>
-  <h1>MARATONA<br> PREGAÇÃO<br> BÍBLICA</h1>
-  <p>Ler, interpretar e pregar as histórias do Antigo Testamento</p>
-  <div class="when"><span>4 a 7 de janeiro de 2027</span><span>Seg a qui, 20h às 21h10</span></div>
-  <svg class="trail" width="320" height="24" viewBox="0 0 320 24" aria-hidden="true" id="herotrail"></svg>
+<header class="hero"><div class="wrap wide">
+  <div class="grid-hero">
+    <div>
+      <div class="eyebrow">Curso online gratuito · 30 vagas</div>
+      <h1>MARATONA<br> PREGAÇÃO<br> BÍBLICA</h1>
+      <p>Ler, interpretar e pregar as histórias do Antigo Testamento</p>
+      <svg class="trail" width="320" height="24" viewBox="0 0 320 24" aria-hidden="true" id="herotrail"></svg>
+    </div>
+    <dl class="facts" aria-label="Dados do curso">
+      <div><dt>Datas</dt><dd>4 a 7 de janeiro de 2027</dd></div>
+      <div><dt>Aulas ao vivo</dt><dd>Seg a qui, 20h às 21h10</dd></div>
+      <div><dt>Formato</dt><dd>Online, pelo Google Meet</dd></div>
+      <div><dt>Carga horária</dt><dd>10 horas</dd></div>
+      <div><dt>Certificado</dt><dd>Sim, para quem concluir</dd></div>
+      <div><dt>Investimento</dt><dd>Gratuito</dd></div>
+    </dl>
+  </div>
   <div class="now" id="now" role="status"></div>
 </div></header>
 
@@ -116,15 +162,75 @@ article .meta p { margin: 0 0 8px; }
 
 <main class="wrap" id="main">
   <section class="view" id="v-inicio">
-    <h2>As quatro noites</h2>
-    <div class="grid" id="cards"></div>
-    <h2 style="margin-top:32px">Antes de começar</h2>
-    <div class="grid two">
-      <div class="card"><h3>Grupo da turma</h3><p class="note" style="margin:0">Avisos e dúvidas durante a semana. O link do grupo é enviado a quem se inscrever.</p></div>
-      <div class="card"><h3>Abertura</h3><p class="note" style="margin:0">Já disponível. Leia antes da primeira aula. Cerca de 20 minutos.</p><div class="acts"><a class="btn primary" href="#abertura">Ler a abertura</a></div></div>
+    <div class="sec">
+      <span class="eyebrow">Sobre a Maratona</span>
+      <h2>Um caminho para ler e pregar as narrativas com fidelidade</h2>
+      <p class="lead">A Maratona Pregação Bíblica é um curso online e gratuito, em quatro noites, para quem prega, ensina ou estuda a Bíblia e quer pregar as histórias do Antigo Testamento sem fazer o texto dizer o que ele não diz.</p>
+      <p>Em vez de receber respostas prontas, você vai praticar um caminho de análise: observar o texto, entender o seu contexto, reconhecer como a história foi contada e, só então, chegar à mensagem que ela carrega para hoje. Cada noite trabalha uma narrativa diferente e acrescenta uma ferramenta nova. No fim da semana, você terá o esboço de um sermão narrativo feito por você, passo a passo.</p>
     </div>
-    <h2 style="margin-top:32px">Certificado</h2>
-    <p>Para receber o certificado de 10 horas, participe ao vivo de pelo menos 3 das 4 aulas e entregue as tarefas no prazo, incluindo o esboço final até sexta, 8/1, às 12h. A gravação ajuda a revisar, mas não conta como presença.</p>
+
+    <div class="sec">
+      <span class="eyebrow">O que será ministrado</span>
+      <h2>Uma abertura e quatro noites</h2>
+      <div class="card" style="margin-bottom:14px"><div class="top"><span class="eyebrow" style="color:var(--accent)">Abertura · já disponível</span></div><h3>Por que interpretar?</h3><p class="tool"><b>Ferramenta:</b> exegese e hermenêutica, e as quatro perguntas que acompanham toda a semana.</p><div class="acts"><a class="btn primary" href="#abertura">Ler a abertura</a></div></div>
+      <div class="grid" id="cards"></div>
+    </div>
+
+    <div class="sec">
+      <span class="eyebrow">Metodologia</span>
+      <h2>Como você vai aprender</h2>
+      <div class="method">
+        <div class="card"><span class="num">01</span><h3>Leitura indutiva</h3><p>Primeiro o texto, depois os livros. Toda aula começa com as mesmas quatro perguntas: quem está na cena, onde e quando, o que acontece e o que Deus faz.</p></div>
+        <div class="card"><span class="num">02</span><h3>Base reconhecida</h3><p>O caminho segue o livro <i>Entendes o que lês?</i>, de Gordon Fee e Douglas Stuart, nos capítulos sobre interpretação e sobre as narrativas do Antigo Testamento.</p></div>
+        <div class="card"><span class="num">03</span><h3>Uma ferramenta por noite</h3><p>Cada aula apresenta uma ferramenta e a aplica numa narrativa: Juízes 6, Gênesis 37, Rute 1 e Gênesis 39. Os textos são citados na Almeida Revista e Corrigida.</p></div>
+        <div class="card"><span class="num">04</span><h3>Aula ao vivo com roteiro fixo</h3><p>Antes da aula, a ferramenta da vez, a ferramenta em ação, as quatro camadas (o que o texto afirma, interpretação, inferência e aplicação fiel), a síntese e a tarefa.</p></div>
+        <div class="card"><span class="num">05</span><h3>Ficha que vira esboço</h3><p>Você escolhe uma das quatro narrativas e preenche uma parte da ficha de análise depois de cada aula. Na sexta, ela vira um sermão em seis movimentos.</p></div>
+        <div class="card"><span class="num">06</span><h3>Aula digital e retorno</h3><p>Cada aula tem versão para ler, ouvir em voz alta ou baixar em PDF. As perguntas objetivas são corrigidas na hora; a parte aberta e o esboço são avaliados pelo professor.</p></div>
+      </div>
+      <ul class="steps" aria-label="Seis movimentos do sermão"><li>Cenário</li><li>Conflito</li><li>Desenvolvimento</li><li>Virada</li><li>Desfecho</li><li>Mensagem</li></ul>
+    </div>
+
+    <div class="sec">
+      <span class="eyebrow">Tarefas e prazos</span>
+      <h2>Uma tarefa por noite, um esboço no fim</h2>
+      <p>Cada tarefa abre às 21h10, logo depois da aula, aqui na página. Ela tem cinco perguntas objetivas e uma parte da ficha de análise. Os horários são de Brasília.</p>
+      <div class="tw"><table class="sched">
+        <thead><tr><th>Quando</th><th>Atividade</th><th>Entrega até</th></tr></thead>
+        <tbody>
+          <tr><td>Desde já</td><td>Abertura: leitura de cerca de 20 minutos e leitura de Juízes 6</td><td class="due">Antes da Aula 1</td></tr>
+          <tr><td>Seg, 4/1</td><td>Aula 1 · Tarefa 1: escolha da narrativa e Parte 1 da ficha (Contexto)</td><td class="due">Ter, 5/1, 20h</td></tr>
+          <tr><td>Ter, 5/1</td><td>Aula 2 · Tarefa 2: Parte 2 da ficha (Leitura da narrativa)</td><td class="due">Qua, 6/1, 20h</td></tr>
+          <tr><td>Qua, 6/1</td><td>Aula 3 · Tarefa 3: Parte 3 da ficha (Enredo e implícito)</td><td class="due">Qui, 7/1, 20h</td></tr>
+          <tr><td>Qui, 7/1</td><td>Aula 4 · Tarefa final: Parte 4 da ficha e o esboço em seis movimentos</td><td class="due">Sex, 8/1, 12h</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Reserve cerca de 1 hora por dia, além da aula, para leitura e tarefa.</p>
+    </div>
+
+    <div class="sec">
+      <span class="eyebrow">Certificado</span>
+      <h2>Certificado de conclusão de 10 horas</h2>
+      <div class="cert">
+        <div>
+          <p style="margin-top:0">Quem concluir a Maratona recebe um certificado de <b>10 horas</b>, emitido por <b>Alexandre Fonseca do Prado</b>, com data de 8 de janeiro de 2027.</p>
+          <p style="margin-bottom:0">Ele pode ser apresentado como comprovante por quem precisa cumprir <b>atividades complementares ou curriculares</b>. A aceitação e a contagem das horas dependem das regras da sua instituição; confira com ela antes.</p>
+        </div>
+        <div>
+          <span class="eyebrow" style="color:var(--accent)">Para concluir</span>
+          <ul>
+            <li>Participar ao vivo de pelo menos 3 das 4 aulas.</li>
+            <li>Entregar as tarefas no prazo, incluindo o esboço final até sexta, 8/1, às 12h.</li>
+            <li>A gravação ajuda a revisar, mas não conta como presença.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <span class="eyebrow">Antes de começar</span>
+      <h2>Grupo da turma</h2>
+      <p>Avisos e dúvidas durante a semana ficam no grupo de WhatsApp da turma. O link do grupo é enviado a quem se inscrever.</p>
+    </div>
   </section>
   <section class="view" id="v-abertura" hidden></section>
   <section class="view" id="v-aula" hidden></section>
@@ -634,6 +740,10 @@ const A = DATA.aulas.map((a, i) => ({ ...a,
   start: BRT(4 + i, 20), end: BRT(4 + i, 21, 10), lobby: BRT(4 + i, 19, 45),
   due: i < 3 ? BRT(5 + i, 20) : BRT(8, 12),
   dueTxt: i < 3 ? `${['terça', 'quarta', 'quinta'][i]}, ${5 + i}/1, às 20h` : 'sexta, 8/1, às 12h' }));
+const TOOLS = ['contexto histórico, contexto literário e conteúdo, as perguntas que vêm antes da aplicação.',
+  'como a narrativa se constrói: três níveis, narrador, cenas, personagens e diálogo.',
+  'enredo, estrutura e ensino implícito, e Deus como herói da história.',
+  'os erros mais comuns de interpretação e o sermão em seis movimentos.'];
 let simNow = null;
 const now = () => simNow ?? Date.now();
 const SIMS = [['agora (hora real)', null], ['antes da abertura (dezembro)', BRT(-10, 10)], ['segunda, 4/1, 12h30', BRT(4, 12, 30)],
@@ -688,7 +798,7 @@ function renderHome() {
     const rec = now() > a.end && now() < CLOSE ? btn('Ver a gravação', LINKS.gravacoes[i], '', 'Gravação a definir') : '';
     const open = now() >= OPEN && now() < CLOSE;
     return `<div class="card"><div class="top"><span class="eyebrow" style="color:var(--accent)">Aula ${a.n} · ${a.day}, ${a.date}</span><span class="chip ${s.chip}">${s.txt}</span></div>
-      <h3>${a.title}</h3><span class="ref">${a.ref}</span>
+      <h3>${a.title}</h3><span class="ref">${a.ref}</span><p class="tool"><b>Ferramenta:</b> ${TOOLS[i]}</p>
       <svg width="132" height="24" viewBox="0 0 320 24" aria-hidden="true">${trailSVG(i)}</svg>
       <div class="acts">${liveBtn(a)}${open ? `<a class="btn primary" href="#${a.id}">Abrir a aula digital</a>` : btn('Abrir a aula digital', '', 'primary', 'Abre seg, 4/1, 12h')}${open ? btn('PDF da aula', a.pdf) : ''}${rec}</div></div>`;
   }).join('');
@@ -752,8 +862,8 @@ function route() {
     document.getElementById('v-materiais').hidden = false;
   } else { renderHome(); document.getElementById('v-inicio').hidden = false; }
 }
-document.getElementById('dl-full').href = DATA.pdf.completa;
-document.getElementById('dl-ficha').href = DATA.pdf.ficha;
+if (now() >= OPEN || PREVIEW_UNLOCK) { document.getElementById('dl-full').href = DATA.pdf.completa; document.getElementById('dl-ficha').href = DATA.pdf.ficha; }
+else ['dl-full', 'dl-ficha'].forEach(id => { const e = document.getElementById(id); e.setAttribute('aria-disabled', 'true'); e.removeAttribute('target'); e.href = '#materiais'; e.title = 'Disponível a partir de segunda, 4/1, às 12h'; e.insertAdjacentHTML('afterend', '<span class="note" style="align-self:center">Disponível a partir de seg, 4/1, 12h</span>'); });
 if (LINKS.whatsapp && document.getElementById('wa')) { const w = document.getElementById('wa'); w.href = LINKS.whatsapp; w.removeAttribute('aria-disabled'); w.target = '_blank'; }
 if (PREVIEW) {
   const pv = document.getElementById('pv'), sel = document.getElementById('sim'); pv.hidden = false;
