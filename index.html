@@ -120,8 +120,8 @@ article .meta p { margin: 0 0 8px; }
     <div class="grid" id="cards"></div>
     <h2 style="margin-top:32px">Antes de começar</h2>
     <div class="grid two">
-      <div class="card"><h3>Grupo da turma</h3><p class="note" style="margin:0">Avisos e dúvidas durante a semana.</p><div class="acts"><a class="btn go" id="wa" href="#" aria-disabled="true">Entrar no grupo de WhatsApp</a></div></div>
-      <div class="card"><h3>Abertura</h3><p class="note" style="margin:0">Leia na segunda, a partir das 12h. Cerca de 20 minutos.</p><div class="acts"><a class="btn primary" href="#abertura">Ler a abertura</a></div></div>
+      <div class="card"><h3>Grupo da turma</h3><p class="note" style="margin:0">Avisos e dúvidas durante a semana. O link do grupo é enviado a quem se inscrever.</p></div>
+      <div class="card"><h3>Abertura</h3><p class="note" style="margin:0">Já disponível. Leia antes da primeira aula. Cerca de 20 minutos.</p><div class="acts"><a class="btn primary" href="#abertura">Ler a abertura</a></div></div>
     </div>
     <h2 style="margin-top:32px">Certificado</h2>
     <p>Para receber o certificado de 10 horas, participe ao vivo de pelo menos 3 das 4 aulas e entregue as tarefas no prazo, incluindo o esboço final até sexta, 8/1, às 12h. A gravação ajuda a revisar, mas não conta como presença.</p>
@@ -548,7 +548,7 @@ completos.</li>
 prisão.</li>
 </ul>
 </div>
-</template><template id="t-abertura"><p><em>Leia na segunda-feira, 4 de janeiro, a partir das 12h. Cerca de
+</template><template id="t-abertura"><p><em>Leia antes da primeira aula, que é na segunda-feira, 4 de janeiro, às 20h. Cerca de
 20 minutos.</em></p>
 <p><strong>A pergunta da semana.</strong> Como ler, interpretar e pregar
 as histórias do Antigo Testamento sem fazer o texto dizer o que ele não
@@ -616,7 +616,7 @@ dia. Na sexta, a ficha vira o seu esboço.</p>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Para hoje às 20h.</strong> Leia Juízes 6 inteiro, não só os
+<p><strong>Para a primeira aula (segunda, 4/1, às 20h).</strong> Leia Juízes 6 inteiro, não só os
 últimos versículos, e anote uma pergunta que o texto despertou em
 você.</p>
 
@@ -624,7 +624,7 @@ você.</p>
 
 <script>
 const DATA = {"aulas": [{"n": 1, "id": "aula-1", "pid": "p3", "title": "Gideão e a lã", "ref": "Juízes 6.36–40", "day": "Segunda", "date": "4/1", "pdf": "https://drive.google.com/file/d/1lyGkXDw4YwYoyg5zJhx4OL07RQ3LSBoa/view"}, {"n": 2, "id": "aula-2", "pid": "p4", "title": "José vendido pelos irmãos", "ref": "Gênesis 37", "day": "Terça", "date": "5/1", "pdf": "https://drive.google.com/file/d/11XTaO6-4PwlKzJ-PkmEMiu5kCDu9G09V/view"}, {"n": 3, "id": "aula-3", "pid": "p5", "title": "Rute e Noemi", "ref": "Rute 1", "day": "Quarta", "date": "6/1", "pdf": "https://drive.google.com/file/d/1iH2nRn2piSl74oF4eLvUyr66n3Gj-zV3/view"}, {"n": 4, "id": "aula-4", "pid": "p6", "title": "José na casa de Potifar", "ref": "Gênesis 39", "day": "Quinta", "date": "7/1", "pdf": "https://drive.google.com/file/d/1c-AOK4Naej-Q7J2mjuzSCJUSJy_-WFxt/view"}], "pdf": {"completa": "https://drive.google.com/file/d/1GJUOKLHYE6JwtQvaaPol6N3lCJX96Kg-/view", "p2": "https://drive.google.com/file/d/1wUzyTCpj1k6Ptn9LkJccDRMjNCezwZuY/view", "p3": "https://drive.google.com/file/d/1lyGkXDw4YwYoyg5zJhx4OL07RQ3LSBoa/view", "p4": "https://drive.google.com/file/d/11XTaO6-4PwlKzJ-PkmEMiu5kCDu9G09V/view", "p5": "https://drive.google.com/file/d/1iH2nRn2piSl74oF4eLvUyr66n3Gj-zV3/view", "p6": "https://drive.google.com/file/d/1c-AOK4Naej-Q7J2mjuzSCJUSJy_-WFxt/view", "ficha": "https://drive.google.com/file/d/1fRQDho7m6jfXhsak-dqXzO46PC5GQPgv/view"}};
-const PREVIEW = true;
+const PREVIEW = false;
 // Links that still have to be filled in before publishing
 const LINKS = { meet: '', whatsapp: '', forms: ['https://docs.google.com/forms/d/e/1FAIpQLSfX0eA0pNUAIInFUzSb5RCPQBujdZTwtuGX7xZtLnTvNPNAXA/viewform', 'https://docs.google.com/forms/d/e/1FAIpQLSe29KFQPQ2mmfD8HwqjRie2nNDwlCnuEBmdfAxuieWvLKQaRg/viewform', 'https://docs.google.com/forms/d/e/1FAIpQLSd1B2TeHnY-db6JlTzcWxamWA5JKY45TrDLLarGwQnvTndVjw/viewform', 'https://docs.google.com/forms/d/e/1FAIpQLSfR0CB-YOikxhOWbYe-0p-IipDMOdfsrIqnkZvU2w3F4qamlA/viewform'], gravacoes: ['', '', '', ''] };
 // Brasília = UTC-3 (no daylight saving)
@@ -673,7 +673,7 @@ function taskHTML(a, i) {
 }
 function nowLine() {
   const t = now();
-  if (t < OPEN) return 'Os links abrem na <b>segunda, 4 de janeiro, às 12h</b>. Até lá, guarde esta página.';
+  if (t < OPEN) return 'A <b>abertura</b> já está disponível. As aulas e os links abrem na <b>segunda, 4 de janeiro, às 12h</b>. Guarde esta página.';
   if (t >= CLOSE) return 'A maratona terminou. Obrigado por caminhar conosco nestas quatro noites.';
   for (const a of A) {
     if (t >= a.lobby && t < a.end) return `<b>Aula ${a.n} ao vivo agora:</b> ${a.title}. Toque em “Entrar na aula ao vivo”.`;
@@ -695,7 +695,7 @@ function renderHome() {
 }
 function renderArticle(sectionId, tplId, head, aula, i) {
   const sec = document.getElementById(sectionId);
-  const locked = now() < OPEN && !PREVIEW_UNLOCK;
+  const locked = now() < OPEN && !PREVIEW_UNLOCK && sectionId !== 'v-abertura';
   sec.innerHTML = `<p style="margin:0"><a href="#inicio">← Voltar às aulas</a></p>${head}` + (locked ? '<p>Este conteúdo abre na segunda, 4/1, às 12h.</p>' :
     `<div class="reader"><button class="btn primary" id="speak" type="button">▶ Ouvir</button><button class="btn" id="stop" type="button" hidden>■ Parar</button><span class="note" id="speaknote">Lê o texto em voz alta com a voz do seu aparelho.</span>${aula ? btn('Baixar PDF', aula.pdf) : btn('Baixar PDF', DATA.pdf.p2)}</div><article id="art"></article>`);
   if (locked) return;
@@ -746,7 +746,7 @@ function route() {
     renderArticle('v-aula', 't-' + aula.id, `<span class="eyebrow" style="color:var(--accent)">Aula ${aula.n} · ${aula.day}, ${aula.date}, 20h</span><h2 style="font-size:30px;margin:6px 0 2px">${aula.title}</h2><p class="note" style="margin:0 0 6px">${aula.ref}</p><div class="acts" style="margin-bottom:14px">${liveBtn(aula)}</div>`, aula, i);
     document.getElementById('v-aula').hidden = false;
   } else if (h === 'abertura') {
-    renderArticle('v-abertura', 't-abertura', `<span class="eyebrow" style="color:var(--accent)">Segunda, 4/1, a partir das 12h</span><h2 style="font-size:30px;margin:6px 0 14px">Abertura: por que interpretar?</h2>`, null);
+    renderArticle('v-abertura', 't-abertura', `<span class="eyebrow" style="color:var(--accent)">Já disponível · leia antes da primeira aula</span><h2 style="font-size:30px;margin:6px 0 14px">Abertura: por que interpretar?</h2>`, null);
     document.getElementById('v-abertura').hidden = false;
   } else if (h === 'materiais') {
     document.getElementById('v-materiais').hidden = false;
@@ -754,7 +754,7 @@ function route() {
 }
 document.getElementById('dl-full').href = DATA.pdf.completa;
 document.getElementById('dl-ficha').href = DATA.pdf.ficha;
-if (LINKS.whatsapp) { const w = document.getElementById('wa'); w.href = LINKS.whatsapp; w.removeAttribute('aria-disabled'); w.target = '_blank'; }
+if (LINKS.whatsapp && document.getElementById('wa')) { const w = document.getElementById('wa'); w.href = LINKS.whatsapp; w.removeAttribute('aria-disabled'); w.target = '_blank'; }
 if (PREVIEW) {
   const pv = document.getElementById('pv'), sel = document.getElementById('sim'); pv.hidden = false;
   sel.innerHTML = SIMS.map(([l], i) => `<option value="${i}">${l}</option>`).join('');
