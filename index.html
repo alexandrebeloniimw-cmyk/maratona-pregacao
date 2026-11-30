@@ -131,6 +131,10 @@ article .meta p { margin: 0 0 8px; }
 .b-sin { background: var(--tinta); color: #fff; } .b-sin .lbl { color: var(--lampada); } .b-sin h2 { color: #fff; }
 .task { border: 2px solid var(--lampada); border-radius: 12px; padding: 16px; margin: 22px 0; display: grid; gap: 8px; }
 .task h2 { margin: 0; font-size: 20px; }
+.lockbox { border: 1px solid var(--line, #d9d4c7); background: var(--soft, rgba(20,35,60,.04)); border-radius: 12px; padding: 16px; margin: 18px 0; display: grid; gap: 8px; }
+.lockbox h3 { margin: 0; font-size: 20px; }
+.lockbox p { margin: 0; }
+.resumo p { margin: 0 0 10px; }
 .speaking { background: color-mix(in srgb, var(--lampada) 28%, transparent); border-radius: 4px; }
 .foot { border-top: 1px solid var(--line); padding-block: 20px 30px; color: var(--muted); font-size: 14px; }
 .foot b { font-family: var(--display); letter-spacing: .06em; color: var(--fg); }
@@ -295,8 +299,8 @@ body:not(.sub) main.wrap, body:not(.sub) nav.tabs .wrap, body:not(.sub) .foot .w
   <section class="view" id="v-materiais" hidden>
     <h2>Materiais</h2>
     <div class="grid">
-      <div class="card"><h3>Apostila completa</h3><p class="note" style="margin:0">Todas as aulas, a ficha de análise e a consulta rápida, em PDF.</p><div class="acts"><a class="btn primary" id="dl-full" target="_blank" rel="noopener">Baixar a apostila (PDF)</a></div></div>
-      <div class="card"><h3>Ficha de análise e modelo de esboço</h3><p class="note" style="margin:0">Preencha uma parte depois de cada aula. Na sexta, ela vira o seu esboço.</p><div class="acts"><a class="btn" id="dl-ficha" target="_blank" rel="noopener">Baixar a ficha (PDF)</a></div></div>
+      <div class="card"><h3>Apostila completa</h3><p class="note" style="margin:0">Todas as aulas, a ficha de análise e a consulta rápida, em PDF. Só para inscritos: abra com o e-mail da inscrição.</p><div class="acts"><a class="btn primary" id="dl-full" target="_blank" rel="noopener">Baixar a apostila (PDF)</a></div></div>
+      <div class="card"><h3>Ficha de análise e modelo de esboço</h3><p class="note" style="margin:0">Preencha uma parte depois de cada aula. Na sexta, ela vira o seu esboço. Só para inscritos: abra com o e-mail da inscrição.</p><div class="acts"><a class="btn" id="dl-ficha" target="_blank" rel="noopener">Baixar a ficha (PDF)</a></div></div>
     </div>
     <p class="note" style="margin-top:16px">As citações bíblicas seguem a Almeida Revista e Corrigida (ARC). A apostila resume ideias de <i>Entendes o que lês?</i>, de Gordon Fee e Douglas Stuart; ela não substitui o livro.</p>
   </section>
@@ -304,415 +308,7 @@ body:not(.sub) main.wrap, body:not(.sub) nav.tabs .wrap, body:not(.sub) .foot .w
 
 <footer class="foot"><div class="wrap">Maratona Pregação Bíblica · com Alexandre Fonseca do Prado · uma iniciativa <b>PAVIMENTANDO O CAMINHO</b></div></footer>
 
-<template id="t-aula-1"><div class="meta"><p><strong>Objetivo</strong>Usar as perguntas de contexto e de
-conteúdo para descobrir o que a cena significava antes de perguntar o
-que ela significa hoje.</p><p><strong>Ferramenta da vez</strong>Perguntas de contexto histórico,
-contexto literário e conteúdo (Fee e Stuart, cap. 1, p. 34–37).</p></div>
-<div class="box b-ess"><span class="lbl">ESSENCIAL</span><h2 id="antes-da-aula-essencial">Antes da aula</h2>
-<p>Leia Juízes 6 inteiro. Depois, releia os v. 36 a 40 e responda às
-quatro perguntas de sempre, só com o que o texto diz:</p>
-<ul>
-<li>Quem está na cena? </li>
-<li>Onde e quando? </li>
-<li>O que acontece? </li>
-<li>O que Deus faz? </li>
-</ul>
-<p>Repare numa expressão que Gideão repete nos v. 36 e 37: “como
-disseste”. O que Deus já tinha dito a ele?</p>
-</div><h2 id="a-ferramenta-da-vez">A ferramenta da vez</h2>
-<p>Antes de aplicar um texto, todo intérprete faz três perguntas (resumo
-de Fee e Stuart, p. 34–37):</p>
-<ol type="1">
-<li><strong>Contexto histórico:</strong> em que época e situação isto
-aconteceu? Qual era a ocasião?</li>
-<li><strong>Contexto literário:</strong> o que vem antes e o que vem
-depois? Por que esta cena está aqui?</li>
-<li><strong>Conteúdo:</strong> há palavras, costumes ou objetos que
-pedem explicação? Por exemplo: eira, velo de lã, orvalho.</li>
-</ol>
-<p><strong>Regra do dia:</strong> faça suas próprias observações
-primeiro. Dicionário e comentário vêm depois.</p>
-<h2 id="a-ferramenta-em-ação-durante-a-aula">A ferramenta em ação
-(durante a aula)</h2>
-<p>Use Juízes 6 para responder:</p>
-<div class="tw"><table class="write">
-<thead>
-<tr class="header">
-<th>Pergunta</th>
-<th>Onde procurar</th>
-<th>Sua resposta</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Qual era a situação de Israel?</td>
-<td>Jz 6.1–6</td>
-<td></td>
-</tr>
-<tr class="even">
-<td>O que Deus já tinha dito a Gideão?</td>
-<td>Jz 6.14–16</td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>O que Gideão já tinha recebido?</td>
-<td>Jz 6.17–21 e 6.34</td>
-<td></td>
-</tr>
-<tr class="even">
-<td>O que vem depois?</td>
-<td>Jz 7.2</td>
-<td></td>
-</tr>
-</tbody>
-</table></div>
-<p>Com esse contexto, os pedidos da lã mostram fé ou hesitação diante de
-uma promessa já feita? </p>
-<h2 id="descoberta-as-quatro-camadas">Descoberta: as quatro camadas</h2>
-<p>Em toda aula, separamos quatro coisas. Preencha durante a aula:</p>
-<ul>
-<li><strong>O que o texto afirma:</strong> </li>
-<li><strong>Interpretação:</strong> </li>
-<li><strong>Inferência:</strong> </li>
-<li><strong>Aplicação fiel:</strong> </li>
-</ul>
-<div class="box b-sin"><span class="lbl">PARA LEVAR</span><h2 id="síntese-da-aula">Síntese da aula</h2>
-<ul>
-<li>Todo leitor interpreta.</li>
-<li>Antes de aplicar, pergunte pelo contexto e pelo conteúdo.</li>
-<li>Um texto não pode significar para nós o que nunca significou para
-eles.</li>
-</ul>
-</div><div class="task-slot"></div><div class="box b-opt"><span class="lbl">OPCIONAL</span><h2 id="aprofundamento-opcional">Aprofundamento</h2>
-<ul>
-<li>Leia o capítulo 1 de <em>Entendes o que lês?</em> (p. 23–40).</li>
-<li>Leia Juízes 7.9–15. Ali, “se ainda temes descer” (v. 10), Deus
-oferece a Gideão mais uma confirmação, sem que ele peça. O que isso
-acrescenta ao que você descobriu sobre Deus nesta história?</li>
-</ul>
-</div>
-</template><template id="t-aula-2"><div class="meta"><p><strong>Objetivo</strong>Reconhecer o que é uma narrativa e como
-ela se constrói: três níveis, narrador, cenas, personagens e
-diálogo.</p><p><strong>Ferramenta da vez</strong>A natureza das narrativas e os
-primeiros recursos da narrativa hebraica (Fee e Stuart, cap. 5,
-p. 110–118).</p></div>
-<div class="box b-ess"><span class="lbl">ESSENCIAL</span><h2 id="antes-da-aula-essencial">Antes da aula</h2>
-<p>Leia Gênesis 37 inteiro (36 versículos) e responda, só com o que o
-texto diz:</p>
-<ul>
-<li>Quem está na cena? </li>
-<li>Onde e quando? </li>
-<li>O que acontece? </li>
-<li>O que Deus faz? </li>
-</ul>
-<p>Pergunta para trazer à aula: quem é o herói desta história?
-</p>
-</div><h2 id="a-ferramenta-da-vez">A ferramenta da vez</h2>
-<p>Cinco ferramentas, resumidas do capítulo 5:</p>
-<ol type="1">
-<li><strong>Personagens, enredo e desfecho:</strong> toda narrativa tem
-um conflito a resolver. Na história bíblica, o protagonista é Deus
-(p. 110–111).</li>
-<li><strong>Três níveis:</strong> a grande história de Deus, a história
-de Israel e cada cena. Pergunte sempre como a cena se encaixa nos outros
-dois (p. 111–112).</li>
-<li><strong>O que a narrativa não é:</strong> não é alegoria nem lição
-de moral. Ela ilustra o que é ensinado de forma explícita em outros
-lugares (p. 112–114).</li>
-<li><strong>Narrador e cenas:</strong> o narrador escolhe o que contar e
-raramente comenta. A história avança em cenas, com duas ou três
-personagens (p. 114–116).</li>
-<li><strong>Personagens e diálogo:</strong> as personagens se revelam
-por palavras e ações, muitas vezes em contraste, e a primeira fala
-costuma ser uma pista (p. 116–118).</li>
-</ol>
-<p><strong>Pergunta extra para cada cena:</strong> onde ela começa e
-termina, e que marcas mostram isso? Por exemplo: um personagem novo,
-outro lugar, outro tempo.</p>
-<h2 id="a-ferramenta-em-ação-durante-a-aula">A ferramenta em ação
-(durante a aula)</h2>
-<p>Divida Gênesis 37 em cenas e anote o que observar em cada uma:</p>
-<div class="tw"><table class="write">
-<thead>
-<tr class="header">
-<th>Cena</th>
-<th>Versículos</th>
-<th>O que você observa</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>José, o preferido</td>
-<td>2–4</td>
-<td></td>
-</tr>
-<tr class="even">
-<td>Os dois sonhos</td>
-<td>5–11</td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>José procura os irmãos</td>
-<td>12–17</td>
-<td></td>
-</tr>
-<tr class="even">
-<td>A trama, Rúben e Judá</td>
-<td>18–28</td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>O pai enganado</td>
-<td>29–35</td>
-<td></td>
-</tr>
-<tr class="even">
-<td>José no Egito</td>
-<td>36</td>
-<td></td>
-</tr>
-</tbody>
-</table></div>
-<p>Pistas: qual é a primeira fala dos irmãos (v. 8)? O que o pai faz com
-os sonhos (v. 11)? Compare Rúben (v. 21–22) e Judá (v. 26–27).</p>
-<h2 id="descoberta-as-quatro-camadas">Descoberta: as quatro camadas</h2>
-<ul>
-<li><strong>O que o texto afirma:</strong> </li>
-<li><strong>Interpretação:</strong> </li>
-<li><strong>Inferência:</strong> </li>
-<li><strong>Aplicação fiel:</strong> </li>
-</ul>
-<p>Para pensar: Deus não é mencionado em Gênesis 37. Leia Gênesis 50.20.
-O que essa frase, no fim da história, revela sobre o capítulo 37?</p>
-<div class="box b-sin"><span class="lbl">PARA LEVAR</span><h2 id="síntese-da-aula">Síntese da aula</h2>
-<ul>
-<li>Toda narrativa tem personagens, enredo e desfecho.</li>
-<li>Leia a cena dentro da história maior.</li>
-<li>O narrador mostra mais do que explica.</li>
-</ul>
-</div><div class="task-slot"></div><div class="box b-opt"><span class="lbl">OPCIONAL</span><h2 id="aprofundamento-opcional">Aprofundamento</h2>
-<ul>
-<li>Leia Gênesis 38 a 50 e observe como a história de José se
-desenvolve.</li>
-<li>Leia Fee e Stuart, cap. 5, p. 109–118.</li>
-</ul>
-</div>
-</template><template id="t-aula-3"><div class="meta"><p><strong>Objetivo</strong>Perceber o enredo e a estrutura da
-narrativa e distinguir o ensino implícito de um “significado
-secreto”.</p><p><strong>Ferramenta da vez</strong>Enredo, recursos de estrutura,
-Deus como herói e ensino implícito (Fee e Stuart, cap. 5,
-p. 118–125).</p></div>
-<div class="box b-ess"><span class="lbl">ESSENCIAL</span><h2 id="antes-da-aula-essencial">Antes da aula</h2>
-<p>Leia Rute 1 (22 versículos). Se puder, leia também Rute 2 a 4.
-Responda:</p>
-<ul>
-<li>Quem está na cena? </li>
-<li>Onde e quando? </li>
-<li>O que acontece? </li>
-<li>O que Deus faz? </li>
-</ul>
-<p>Pergunta para trazer à aula: onde o texto diz que Rute se converteu?
-</p>
-</div><h2 id="a-ferramenta-da-vez">A ferramenta da vez</h2>
-<p>Quatro ferramentas, resumidas do capítulo 5:</p>
-<ol type="1">
-<li><strong>Enredo:</strong> começo, meio e fim; um conflito que cresce
-e se resolve. Onde o ritmo desacelera, com diálogo ou detalhe, costuma
-estar o foco do narrador (p. 118).</li>
-<li><strong>Estrutura:</strong> repetição de palavras-chave, inclusão
-(abrir e fechar com a mesma ideia) e outros recursos pensados para quem
-ouvia a história (p. 118–120).</li>
-<li><strong>Deus como herói:</strong> procure a presença de Deus,
-explícita ou implícita, em toda narrativa (p. 120).</li>
-<li><strong>Ensino implícito:</strong> o que a história ensina sem dizer
-com palavras. Implícito não é secreto: se você não consegue mostrar a
-outra pessoa no próprio texto, provavelmente está lendo errado
-(p. 121–125).</li>
-</ol>
-<h2 id="a-ferramenta-em-ação-durante-a-aula">A ferramenta em ação
-(durante a aula)</h2>
-<p>Três buscas no texto:</p>
-<div class="tw"><table class="write">
-<thead>
-<tr class="header">
-<th>Busca</th>
-<th>Onde olhar</th>
-<th>O que você encontrou</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Onde o ritmo desacelera?</td>
-<td>v. 8–18</td>
-<td></td>
-</tr>
-<tr class="even">
-<td>Que palavra se repete? Conte quantas vezes.</td>
-<td>Todo o capítulo</td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>O que é ensinado sem ser dito?</td>
-<td>v. 16–17</td>
-<td></td>
-</tr>
-</tbody>
-</table></div>
-<p>Pista: a primeira fala de Noemi às noras deseja que “o Senhor use
-convosco de benevolência” (v. 8, ARC). Fee e Stuart veem nessa ideia de
-bondade uma pista do tema do livro inteiro (p. 121).</p>
-<h2 id="descoberta-as-quatro-camadas">Descoberta: as quatro camadas</h2>
-<ul>
-<li><strong>O que o texto afirma:</strong> </li>
-<li><strong>Interpretação:</strong> </li>
-<li><strong>Inferência:</strong> </li>
-<li><strong>Aplicação fiel:</strong> </li>
-</ul>
-<p>Para pensar: compare como o capítulo começa (v. 1) e como termina (v.
-22). O que mudou?</p>
-<div class="box b-sin"><span class="lbl">PARA LEVAR</span><h2 id="síntese-da-aula">Síntese da aula</h2>
-<ul>
-<li>Encontre o conflito e onde o ritmo desacelera.</li>
-<li>Observe as repetições.</li>
-<li>O implícito precisa estar no texto e poder ser mostrado a qualquer
-pessoa.</li>
-</ul>
-</div><div class="task-slot"></div><div class="box b-opt"><span class="lbl">OPCIONAL</span><h2 id="aprofundamento-opcional">Aprofundamento</h2>
-<p><strong>O percurso da ação.</strong> Escolha o personagem principal
-da sua narrativa e responda:</p>
-<ol type="1">
-<li>O que move o personagem? </li>
-<li>O que ele precisa para agir? </li>
-<li>O que ele faz? </li>
-<li>Como termina? </li>
-</ol>
-<p>(Adaptado de Júlio Zabatiero, <em>Manual de exegese</em>, cap.
-6.)</p>
-<p>Leia também Rute 2 a 4 e procure onde a “benevolência” do Senhor
-aparece em ação.</p>
-</div>
-</template><template id="t-aula-4"><div class="meta"><p><strong>Objetivo</strong>Conferir uma interpretação contra os erros
-mais comuns e transformar a análise num sermão narrativo.</p><p><strong>Ferramenta da vez</strong>Os nove erros comuns e os
-princípios de interpretação das narrativas (Fee e Stuart, cap. 5,
-p. 125–130) e o modelo de sermão em seis movimentos (conteúdo próprio do
-curso).</p></div>
-<div class="box b-ess"><span class="lbl">ESSENCIAL</span><h2 id="antes-da-aula-essencial">Antes da aula</h2>
-<p>Leia Gênesis 39 (23 versículos) e responda:</p>
-<ul>
-<li>Quem está na cena? </li>
-<li>Onde e quando? </li>
-<li>O que acontece? </li>
-<li>O que Deus faz? </li>
-</ul>
-<p>Pergunta para trazer à aula: “Fuja da tentação como José”. É isso que
-o texto ensina? </p>
-</div><h2 id="a-ferramenta-da-vez">A ferramenta da vez</h2>
-<p><strong>Os nove erros comuns</strong> estão na Parte 8, “Consulta
-rápida”. Leve a lista para a aula.</p>
-<p><strong>Três princípios em destaque</strong> (p. 129–130):</p>
-<ol type="1">
-<li>A narrativa registra o que aconteceu, não necessariamente o que deve
-acontecer sempre.</li>
-<li>Ela ilustra o que é ensinado de forma explícita em outros
-lugares.</li>
-<li>No fim, Deus é o herói de toda narrativa bíblica.</li>
-</ol>
-<p><strong>O modelo de sermão em seis movimentos:</strong> cenário,
-conflito, desenvolvimento, virada, desfecho e mensagem. A estrutura
-nasce do texto; ela não é uma fôrma.</p>
-<h2 id="a-ferramenta-em-ação-durante-a-aula">A ferramenta em ação
-(durante a aula)</h2>
-<p><strong>Teste de leituras.</strong> Que erro cada leitura pode
-conter? Use a lista da Parte 8.</p>
-<div class="tw"><table class="write">
-<thead>
-<tr class="header">
-<th>Leitura de Gênesis 39</th>
-<th>Erro que pode conter</th>
-<th>Por quê</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>“Fuja da tentação como José e Deus vai te honrar”</td>
-<td></td>
-<td></td>
-</tr>
-<tr class="even">
-<td>“A prisão representa o sofrimento de Cristo”</td>
-<td></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>“A mulher de Potifar mostra que não se deve confiar em
-mulheres”</td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Os seis movimentos de Gênesis 39,</strong> montados com a
-turma:</p>
-<div class="tw"><table class="write">
-<thead>
-<tr class="header">
-<th>Movimento</th>
-<th>Gênesis 39</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Cenário</td>
-<td></td>
-</tr>
-<tr class="even">
-<td>Conflito</td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>Desenvolvimento</td>
-<td></td>
-</tr>
-<tr class="even">
-<td>Virada</td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>Desfecho</td>
-<td></td>
-</tr>
-<tr class="even">
-<td>Mensagem</td>
-<td></td>
-</tr>
-</tbody>
-</table></div>
-<p>Pista: o que José diz no v. 9? Contra quem ele diz que pecaria?</p>
-<h2 id="descoberta-as-quatro-camadas">Descoberta: as quatro camadas</h2>
-<ul>
-<li><strong>O que o texto afirma:</strong> </li>
-<li><strong>Interpretação:</strong> </li>
-<li><strong>Inferência:</strong> </li>
-<li><strong>Aplicação fiel:</strong> </li>
-</ul>
-<p>Para pensar: conte quantas vezes aparece “o SENHOR estava com José”
-(ou “com ele”). Em que momentos da história?</p>
-<div class="box b-sin"><span class="lbl">PARA LEVAR</span><h2 id="síntese-da-semana">Síntese da semana</h2>
-<ul>
-<li>Primeiro o que o texto significava, depois o que significa.</li>
-<li>Leia a narrativa como narrativa: cenas, personagens, enredo e
-implícito.</li>
-<li>Confira contra os erros comuns e pregue Deus como herói.</li>
-</ul>
-</div><div class="task-slot"></div><div class="box b-opt"><span class="lbl">OPCIONAL</span><h2 id="aprofundamento-opcional">Aprofundamento</h2>
-<ul>
-<li>Leia Fee e Stuart, cap. 5, p. 125–130, com os dez princípios
-completos.</li>
-<li>Leia Gênesis 40 e 41 e observe como a história continua na
-prisão.</li>
-</ul>
-</div>
-</template><template id="t-abertura"><p><em>Leia antes da primeira aula, que é na segunda-feira, 4 de janeiro, às 20h. Cerca de
+<template id="t-aula-1"><div class="resumo"><p><b>Objetivo:</b> usar as perguntas de contexto e de conteúdo para descobrir o que a cena significava antes de perguntar o que ela significa hoje.</p><p><b>Ferramenta da vez:</b> perguntas de contexto histórico, contexto literário e conteúdo (Fee e Stuart, cap. 1, p. 34–37).</p><p><b>Antes da aula:</b> Leia Juízes 6 inteiro. Depois, responda às quatro perguntas de sempre: quem está na cena, onde e quando, o que acontece, o que Deus faz.</p></div><div class="lockbox"><span class="eyebrow" style="color:var(--accent)">Aula completa · só para inscritos</span><h3>Abrir a aula completa (PDF)</h3><p>A aula completa fica no Google Drive e abre apenas para os e-mails da lista de inscrição. Entre na conta Google com o <b>mesmo e-mail que você usou ao se inscrever</b> e toque no botão.</p><div class="acts"><a class="btn primary" href="https://drive.google.com/file/d/1lyGkXDw4YwYoyg5zJhx4OL07RQ3LSBoa/view" target="_blank" rel="noopener">Abrir a aula completa (PDF)</a></div><p class="note">Se aparecer “Você precisa de permissão”, confira no canto da tela se está no e-mail da inscrição. Se estiver certo, toque em “Solicitar acesso”: a coordenação confere a inscrição e libera.</p></div><div class="task-slot"></div></template><template id="t-aula-2"><div class="resumo"><p><b>Objetivo:</b> reconhecer o que é uma narrativa e como ela se constrói: três níveis, narrador, cenas, personagens e diálogo.</p><p><b>Ferramenta da vez:</b> a natureza das narrativas e os primeiros recursos da narrativa hebraica (Fee e Stuart, cap. 5, p. 110–118).</p><p><b>Antes da aula:</b> Leia Gênesis 37 inteiro (36 versículos). Depois, responda às quatro perguntas de sempre: quem está na cena, onde e quando, o que acontece, o que Deus faz.</p></div><div class="lockbox"><span class="eyebrow" style="color:var(--accent)">Aula completa · só para inscritos</span><h3>Abrir a aula completa (PDF)</h3><p>A aula completa fica no Google Drive e abre apenas para os e-mails da lista de inscrição. Entre na conta Google com o <b>mesmo e-mail que você usou ao se inscrever</b> e toque no botão.</p><div class="acts"><a class="btn primary" href="https://drive.google.com/file/d/11XTaO6-4PwlKzJ-PkmEMiu5kCDu9G09V/view" target="_blank" rel="noopener">Abrir a aula completa (PDF)</a></div><p class="note">Se aparecer “Você precisa de permissão”, confira no canto da tela se está no e-mail da inscrição. Se estiver certo, toque em “Solicitar acesso”: a coordenação confere a inscrição e libera.</p></div><div class="task-slot"></div></template><template id="t-aula-3"><div class="resumo"><p><b>Objetivo:</b> perceber o enredo e a estrutura da narrativa e distinguir o ensino implícito de um "significado secreto".</p><p><b>Ferramenta da vez:</b> enredo, recursos de estrutura, Deus como herói e ensino implícito (Fee e Stuart, cap. 5, p. 118–125).</p><p><b>Antes da aula:</b> Leia Rute 1 (22 versículos). Se puder, leia também Rute 2 a 4. Depois, responda às quatro perguntas de sempre: quem está na cena, onde e quando, o que acontece, o que Deus faz.</p></div><div class="lockbox"><span class="eyebrow" style="color:var(--accent)">Aula completa · só para inscritos</span><h3>Abrir a aula completa (PDF)</h3><p>A aula completa fica no Google Drive e abre apenas para os e-mails da lista de inscrição. Entre na conta Google com o <b>mesmo e-mail que você usou ao se inscrever</b> e toque no botão.</p><div class="acts"><a class="btn primary" href="https://drive.google.com/file/d/1iH2nRn2piSl74oF4eLvUyr66n3Gj-zV3/view" target="_blank" rel="noopener">Abrir a aula completa (PDF)</a></div><p class="note">Se aparecer “Você precisa de permissão”, confira no canto da tela se está no e-mail da inscrição. Se estiver certo, toque em “Solicitar acesso”: a coordenação confere a inscrição e libera.</p></div><div class="task-slot"></div></template><template id="t-aula-4"><div class="resumo"><p><b>Objetivo:</b> conferir uma interpretação contra os erros mais comuns e transformar a análise num sermão narrativo.</p><p><b>Ferramenta da vez:</b> os nove erros comuns e os princípios de interpretação das narrativas (Fee e Stuart, cap. 5, p. 125–130) e o modelo de sermão em seis movimentos (conteúdo próprio do curso).</p><p><b>Antes da aula:</b> Leia Gênesis 39 (23 versículos). Depois, responda às quatro perguntas de sempre: quem está na cena, onde e quando, o que acontece, o que Deus faz.</p></div><div class="lockbox"><span class="eyebrow" style="color:var(--accent)">Aula completa · só para inscritos</span><h3>Abrir a aula completa (PDF)</h3><p>A aula completa fica no Google Drive e abre apenas para os e-mails da lista de inscrição. Entre na conta Google com o <b>mesmo e-mail que você usou ao se inscrever</b> e toque no botão.</p><div class="acts"><a class="btn primary" href="https://drive.google.com/file/d/1c-AOK4Naej-Q7J2mjuzSCJUSJy_-WFxt/view" target="_blank" rel="noopener">Abrir a aula completa (PDF)</a></div><p class="note">Se aparecer “Você precisa de permissão”, confira no canto da tela se está no e-mail da inscrição. Se estiver certo, toque em “Solicitar acesso”: a coordenação confere a inscrição e libera.</p></div><div class="task-slot"></div></template><template id="t-abertura"><p><em>Leia antes da primeira aula, que é na segunda-feira, 4 de janeiro, às 20h. Cerca de
 20 minutos.</em></p>
 <p><strong>A pergunta da semana.</strong> Como ler, interpretar e pregar
 as histórias do Antigo Testamento sem fazer o texto dizer o que ele não
@@ -858,19 +454,20 @@ function renderHome() {
     return `<div class="card"><div class="top"><span class="eyebrow" style="color:var(--accent)">Aula ${a.n} · ${a.day}, ${a.date}</span><span class="chip ${s.chip}">${s.txt}</span></div>
       <h3>${a.title}</h3><span class="ref">${a.ref}</span><p class="tool"><b>Ferramenta:</b> ${TOOLS[i]}</p>
       <svg width="132" height="24" viewBox="0 0 320 24" aria-hidden="true">${trailSVG(i)}</svg>
-      <div class="acts">${liveBtn(a)}${open ? `<a class="btn primary" href="#${a.id}">Abrir a aula digital</a>` : btn('Abrir a aula digital', '', 'primary', `Abre ${a.day.toLowerCase()}, ${a.date}, 12h`)}${open ? btn('PDF da aula', a.pdf) : ''}${rec}</div></div>`;
+      <div class="acts">${liveBtn(a)}<a class="btn primary" href="#${a.id}">${open ? 'Abrir a aula' : 'Ver o resumo da aula'}</a>${rec}</div></div>`;
   }).join('');
 }
 function renderArticle(sectionId, tplId, head, aula, i) {
   const sec = document.getElementById(sectionId);
-  const locked = now() < (aula ? aula.open : OPEN) && !PREVIEW_UNLOCK && sectionId !== 'v-abertura';
+  const locked = false;
   sec.innerHTML = `<p style="margin:0"><a href="#inicio">← Voltar às aulas</a></p>${head}` + (locked ? `<p>Este conteúdo abre ${aula ? aula.day.toLowerCase() + ', ' + aula.date : 'segunda, 4/1'}, às 12h.</p>` :
-    `<div class="reader"><button class="btn primary" id="speak" type="button">▶ Ouvir</button><button class="btn" id="stop" type="button" hidden>■ Parar</button><span class="note" id="speaknote">Lê o texto em voz alta com a voz do seu aparelho.</span>${aula ? btn('Baixar PDF', aula.pdf) : btn('Baixar PDF', DATA.pdf.p2)}</div><article id="art"></article>`);
+    (aula ? `<article id="art"></article>` : `<div class="reader"><button class="btn primary" id="speak" type="button">▶ Ouvir</button><button class="btn" id="stop" type="button" hidden>■ Parar</button><span class="note" id="speaknote">Lê o texto em voz alta com a voz do seu aparelho.</span>${btn('Baixar PDF', DATA.pdf.p2)}</div><article id="art"></article>`));
   if (locked) return;
   const art = document.getElementById('art');
   art.append(document.getElementById(tplId).content.cloneNode(true));
+  if (aula && now() < aula.open && !PREVIEW_UNLOCK) art.querySelectorAll('.lockbox .acts').forEach(x => x.innerHTML = btn('Abrir a aula completa (PDF)', '', 'primary', `Abre ${aula.day.toLowerCase()}, ${aula.date}, às 12h`) + `<span class="note" style="align-self:center">A aula completa abre ${aula.day.toLowerCase()}, ${aula.date}, às 12h.</span>`);
   if (aula) art.querySelectorAll('.task-slot').forEach(s => s.outerHTML = taskHTML(aula, i));
-  setupSpeech(art);
+  if (!aula) setupSpeech(art);
 }
 const PREVIEW_UNLOCK = PREVIEW;
 let speech = null;
