@@ -143,6 +143,21 @@ article .meta p { margin: 0 0 8px; }
 .lockbox h3 { margin: 0; font-size: 20px; }
 .lockbox p { margin: 0; }
 .resumo p { margin: 0 0 10px; }
+.esboco { margin: 22px 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--line, #d9d4c7); background: var(--bg, #fff); }
+.esb-head { background: var(--band); color: var(--band-fg); padding: 20px 20px 18px; display: grid; gap: 6px; position: relative; }
+.esb-head .eyebrow { color: var(--lampada); }
+.esb-head h3 { margin: 0; font-size: clamp(24px, 6vw, 32px); line-height: 1.1; color: var(--band-fg); }
+.esb-ref { color: var(--band-muted); font-size: 15px; }
+.esb-body { padding: 6px 20px 8px; }
+.esb-body h4 { margin: 18px 0 6px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.esb-body p { margin: 0 0 10px; }
+.esb-body ol { margin: 0 0 10px; padding-left: 0; list-style: none; counter-reset: esb; display: grid; gap: 10px; }
+.esb-body ol li { counter-increment: esb; position: relative; padding: 12px 14px 12px 52px; border-radius: 12px; background: var(--soft, rgba(20,35,60,.04)); }
+.esb-body ol li::before { content: counter(esb); position: absolute; left: 14px; top: 11px; width: 26px; height: 26px; border-radius: 50%; background: var(--lampada); color: #14233C; font-family: var(--display); font-weight: 800; display: grid; place-items: center; font-size: 14px; }
+.esb-body ol li p { margin: 0; }
+.esb-body em { color: var(--accent); font-style: normal; font-weight: 700; }
+.esb-cta { margin: 8px 20px 20px; padding: 16px; border-radius: 12px; border: 2px dashed var(--lampada); display: grid; gap: 12px; justify-items: start; }
+.esb-cta p { margin: 0; }
 .speaking { background: color-mix(in srgb, var(--lampada) 28%, transparent); border-radius: 4px; }
 .foot { border-top: 1px solid var(--line); padding-block: 20px 30px; color: var(--muted); font-size: 14px; }
 .foot b { font-family: var(--display); letter-spacing: .06em; color: var(--fg); }
@@ -318,7 +333,106 @@ body:not(.sub) main.wrap, body:not(.sub) nav.tabs .wrap, body:not(.sub) .foot .w
 
 <footer class="foot"><div class="wrap">Maratona Pregação Bíblica · uma iniciativa <b>PAVIMENTANDO O CAMINHO</b></div></footer>
 
-<template id="t-aula-1"><div class="resumo"><p><b>Objetivo:</b> usar as perguntas de contexto e de conteúdo para descobrir o que a cena significava antes de perguntar o que ela significa hoje.</p><p><b>Ferramenta da vez:</b> perguntas de contexto histórico, contexto literário e conteúdo (Fee e Stuart, cap. 1, p. 34–37).</p><p><b>Antes da aula:</b> Leia Juízes 6 inteiro. Depois, responda às quatro perguntas de sempre: quem está na cena, onde e quando, o que acontece, o que Deus faz.</p></div><div class="lockbox"><span class="eyebrow" style="color:var(--accent)">Aula completa · só para inscritos</span><h3>Abrir a aula completa (PDF)</h3><p>A aula completa fica no Google Drive e abre apenas para os e-mails da lista de inscrição. Entre na conta Google com o <b>mesmo e-mail que você usou ao se inscrever</b> e toque no botão.</p><div class="acts"><a class="btn primary" href="https://drive.google.com/file/d/1lyGkXDw4YwYoyg5zJhx4OL07RQ3LSBoa/view" target="_blank" rel="noopener">Abrir a aula completa (PDF)</a></div><p class="note">Se aparecer “Você precisa de permissão”, confira no canto da tela se está no e-mail da inscrição. Se estiver certo, toque em “Solicitar acesso”: a coordenação confere a inscrição e libera.</p></div><div class="task-slot"></div></template><template id="t-aula-2"><div class="resumo"><p><b>Objetivo:</b> reconhecer o que é uma narrativa e como ela se constrói: três níveis, narrador, cenas, personagens e diálogo.</p><p><b>Ferramenta da vez:</b> a natureza das narrativas e os primeiros recursos da narrativa hebraica (Fee e Stuart, cap. 5, p. 110–118).</p><p><b>Antes da aula:</b> Leia Gênesis 37 inteiro (36 versículos). Depois, responda às quatro perguntas de sempre: quem está na cena, onde e quando, o que acontece, o que Deus faz.</p></div><div class="lockbox"><span class="eyebrow" style="color:var(--accent)">Aula completa · só para inscritos</span><h3>Abrir a aula completa (PDF)</h3><p>A aula completa fica no Google Drive e abre apenas para os e-mails da lista de inscrição. Entre na conta Google com o <b>mesmo e-mail que você usou ao se inscrever</b> e toque no botão.</p><div class="acts"><a class="btn primary" href="https://drive.google.com/file/d/11XTaO6-4PwlKzJ-PkmEMiu5kCDu9G09V/view" target="_blank" rel="noopener">Abrir a aula completa (PDF)</a></div><p class="note">Se aparecer “Você precisa de permissão”, confira no canto da tela se está no e-mail da inscrição. Se estiver certo, toque em “Solicitar acesso”: a coordenação confere a inscrição e libera.</p></div><div class="task-slot"></div></template><template id="t-aula-3"><div class="resumo"><p><b>Objetivo:</b> perceber o enredo e a estrutura da narrativa e distinguir o ensino implícito de um "significado secreto".</p><p><b>Ferramenta da vez:</b> enredo, recursos de estrutura, Deus como herói e ensino implícito (Fee e Stuart, cap. 5, p. 118–125).</p><p><b>Antes da aula:</b> Leia Rute 1 (22 versículos). Se puder, leia também Rute 2 a 4. Depois, responda às quatro perguntas de sempre: quem está na cena, onde e quando, o que acontece, o que Deus faz.</p></div><div class="lockbox"><span class="eyebrow" style="color:var(--accent)">Aula completa · só para inscritos</span><h3>Abrir a aula completa (PDF)</h3><p>A aula completa fica no Google Drive e abre apenas para os e-mails da lista de inscrição. Entre na conta Google com o <b>mesmo e-mail que você usou ao se inscrever</b> e toque no botão.</p><div class="acts"><a class="btn primary" href="https://drive.google.com/file/d/1iH2nRn2piSl74oF4eLvUyr66n3Gj-zV3/view" target="_blank" rel="noopener">Abrir a aula completa (PDF)</a></div><p class="note">Se aparecer “Você precisa de permissão”, confira no canto da tela se está no e-mail da inscrição. Se estiver certo, toque em “Solicitar acesso”: a coordenação confere a inscrição e libera.</p></div><div class="task-slot"></div></template><template id="t-aula-4"><div class="resumo"><p><b>Objetivo:</b> conferir uma interpretação contra os erros mais comuns e transformar a análise num sermão narrativo.</p><p><b>Ferramenta da vez:</b> os nove erros comuns e os princípios de interpretação das narrativas (Fee e Stuart, cap. 5, p. 125–130) e o modelo de sermão em seis movimentos (conteúdo próprio do curso).</p><p><b>Antes da aula:</b> Leia Gênesis 39 (23 versículos). Depois, responda às quatro perguntas de sempre: quem está na cena, onde e quando, o que acontece, o que Deus faz.</p></div><div class="lockbox"><span class="eyebrow" style="color:var(--accent)">Aula completa · só para inscritos</span><h3>Abrir a aula completa (PDF)</h3><p>A aula completa fica no Google Drive e abre apenas para os e-mails da lista de inscrição. Entre na conta Google com o <b>mesmo e-mail que você usou ao se inscrever</b> e toque no botão.</p><div class="acts"><a class="btn primary" href="https://drive.google.com/file/d/1c-AOK4Naej-Q7J2mjuzSCJUSJy_-WFxt/view" target="_blank" rel="noopener">Abrir a aula completa (PDF)</a></div><p class="note">Se aparecer “Você precisa de permissão”, confira no canto da tela se está no e-mail da inscrição. Se estiver certo, toque em “Solicitar acesso”: a coordenação confere a inscrição e libera.</p></div><div class="task-slot"></div></template><template id="t-abertura"><p><em>Leia antes da primeira aula, que é na segunda-feira, 4 de janeiro, às 20h. Cerca de
+<template id="t-aula-1"><div class="resumo"><p><b>Objetivo:</b> usar as perguntas de contexto e de conteúdo para descobrir o que a cena significava antes de perguntar o que ela significa hoje.</p><p><b>Ferramenta da vez:</b> perguntas de contexto histórico, contexto literário e conteúdo (Fee e Stuart, cap. 1, p. 34–37).</p><p><b>Antes da aula:</b> Leia Juízes 6 inteiro. Depois, responda às quatro perguntas de sempre: quem está na cena, onde e quando, o que acontece, o que Deus faz.</p></div><section class="esboco" aria-label="Sugestão de esboço"><div class="esb-head"><span class="eyebrow">Sugestão de esboço · Aula 1</span><h3>O Deus que cumpre o que já disse</h3><span class="esb-ref">Juízes 6.36–40 · ARC</span></div><div class="esb-body"><h4 id="introdução">Introdução</h4>
+<p>Muita gente fala em “pôr a lã diante de Deus” antes de uma decisão.
+Mas o que esta cena significava para os primeiros leitores? Antes de
+aplicar, olhamos o contexto: Israel oprimido por Midiã havia sete anos
+(Jz 6.1–6) e Gideão já chamado por Deus.</p>
+<h4 id="desenvolvimento">Desenvolvimento</h4>
+<ol type="1">
+<li><strong>Deus já tinha falado (Jz 6.14–21, 34).</strong> Gideão
+recebeu a promessa de que Deus estaria com ele e livraria Israel,
+recebeu um sinal com o fogo sobre a oferta e recebeu o Espírito do
+Senhor. Ele mesmo repete “como disseste” (v. 36 e 37).</li>
+<li><strong>Gideão pede, e Deus atende com paciência (v.
+37–40).</strong> Dois pedidos, um o contrário do outro, e o receio da
+ira de Deus (v. 39). Deus atende aos dois sem dizer palavra. O narrador
+registra o pedido, mas não o recomenda.</li>
+<li><strong>A vitória é de Deus, e a nossa resposta é confiar (Jz
+7.2–7).</strong> Logo depois, Deus reduz o exército a 300 homens para
+que Israel não se glorie. <em>Aplicação:</em> o texto não ensina um
+método para descobrir a vontade de Deus. Ele nos chama a confiar no que
+Deus já disse em sua Palavra e a descansar num Deus paciente com a nossa
+fé fraca.</li>
+</ol>
+<h4 id="conclusão">Conclusão</h4>
+<p>O herói desta cena não é Gideão nem a lã. É o Deus que sustenta o
+servo hesitante e cumpre a promessa feita.</p>
+</div><div class="esb-cta insc-only"><p><b>Quer aprender a chegar num esboço assim, direto do texto?</b> Nas quatro noites da Maratona você aprende o caminho, passo a passo, e sai com o seu próprio esboço. Gratuito, com certificado.</p><a class="btn go" href="https://docs.google.com/forms/d/e/1FAIpQLScLAbdqZCOQMquN2UOJjT8Uoe8z-fHMR6cY93WG4knj-tzdFQ/viewform" target="_blank" rel="noopener">Quero me inscrever</a></div></section><div class="lockbox"><span class="eyebrow" style="color:var(--accent)">Aula completa · só para inscritos</span><h3>Abrir a aula completa (PDF)</h3><p>A aula completa fica no Google Drive e abre apenas para os e-mails da lista de inscrição. Entre na conta Google com o <b>mesmo e-mail que você usou ao se inscrever</b> e toque no botão.</p><div class="acts"><a class="btn primary" href="https://drive.google.com/file/d/1Yybqny-0Ob_WFABPFr82oFdHXqziuNNv/view" target="_blank" rel="noopener">Abrir a aula completa (PDF)</a></div><p class="note">Se aparecer “Você precisa de permissão”, confira no canto da tela se está no e-mail da inscrição. Se estiver certo, toque em “Solicitar acesso”: a coordenação confere a inscrição e libera.</p></div><div class="task-slot"></div></template><template id="t-aula-2"><div class="resumo"><p><b>Objetivo:</b> reconhecer o que é uma narrativa e como ela se constrói: três níveis, narrador, cenas, personagens e diálogo.</p><p><b>Ferramenta da vez:</b> a natureza das narrativas e os primeiros recursos da narrativa hebraica (Fee e Stuart, cap. 5, p. 110–118).</p><p><b>Antes da aula:</b> Leia Gênesis 37 inteiro (36 versículos). Depois, responda às quatro perguntas de sempre: quem está na cena, onde e quando, o que acontece, o que Deus faz.</p></div><section class="esboco" aria-label="Sugestão de esboço"><div class="esb-head"><span class="eyebrow">Sugestão de esboço · Aula 2</span><h3>Deus conduz a história em silêncio</h3><span class="esb-ref">Gênesis 37 · ARC</span></div><div class="esb-body"><h4 id="introdução">Introdução</h4>
+<p>Em Gênesis 37 Deus não é mencionado nenhuma vez. Há um pai com um
+favorito, irmãos cheios de ódio e um jovem vendido como escravo. Quem é
+o herói desta história?</p>
+<h4 id="desenvolvimento">Desenvolvimento</h4>
+<ol type="1">
+<li><strong>Uma família quebrada (v. 2–11).</strong> O favoritismo de
+Jacó, a túnica, os dois sonhos e o ódio dos irmãos. A primeira fala
+deles já revela o conflito (v. 8). O narrador mostra, mas quase não
+comenta.</li>
+<li><strong>O mal parece vencer (v. 12–36).</strong> A trama no campo, o
+contraste entre Rúben, que quer salvar José, e Judá, que propõe vendê-lo
+(v. 18–28), o pai enganado com a túnica (v. 29–35) e José vendido a
+Potifar, no Egito (v. 36).</li>
+<li><strong>Deus estava agindo o tempo todo (Gn 50.20).</strong> No fim
+da história, José diz aos irmãos que eles planejaram o mal, mas Deus o
+tornou em bem. <em>Aplicação:</em> Deus continua conduzindo sua história
+mesmo quando parece ausente e mesmo por meio de famílias feridas. Isso
+nos chama a confiar nele nos capítulos em que ainda não vemos o
+fim.</li>
+</ol>
+<h4 id="conclusão">Conclusão</h4>
+<p>O silêncio do narrador não é ausência de Deus. Lido dentro da
+história inteira, Gênesis 37 mostra que o protagonista é Deus, não
+José.</p>
+</div><div class="esb-cta insc-only"><p><b>Quer aprender a chegar num esboço assim, direto do texto?</b> Nas quatro noites da Maratona você aprende o caminho, passo a passo, e sai com o seu próprio esboço. Gratuito, com certificado.</p><a class="btn go" href="https://docs.google.com/forms/d/e/1FAIpQLScLAbdqZCOQMquN2UOJjT8Uoe8z-fHMR6cY93WG4knj-tzdFQ/viewform" target="_blank" rel="noopener">Quero me inscrever</a></div></section><div class="lockbox"><span class="eyebrow" style="color:var(--accent)">Aula completa · só para inscritos</span><h3>Abrir a aula completa (PDF)</h3><p>A aula completa fica no Google Drive e abre apenas para os e-mails da lista de inscrição. Entre na conta Google com o <b>mesmo e-mail que você usou ao se inscrever</b> e toque no botão.</p><div class="acts"><a class="btn primary" href="https://drive.google.com/file/d/1wNjRanp0rzW9iJggZqWUeLqbT1s8RbQF/view" target="_blank" rel="noopener">Abrir a aula completa (PDF)</a></div><p class="note">Se aparecer “Você precisa de permissão”, confira no canto da tela se está no e-mail da inscrição. Se estiver certo, toque em “Solicitar acesso”: a coordenação confere a inscrição e libera.</p></div><div class="task-slot"></div></template><template id="t-aula-3"><div class="resumo"><p><b>Objetivo:</b> perceber o enredo e a estrutura da narrativa e distinguir o ensino implícito de um "significado secreto".</p><p><b>Ferramenta da vez:</b> enredo, recursos de estrutura, Deus como herói e ensino implícito (Fee e Stuart, cap. 5, p. 118–125).</p><p><b>Antes da aula:</b> Leia Rute 1 (22 versículos). Se puder, leia também Rute 2 a 4. Depois, responda às quatro perguntas de sempre: quem está na cena, onde e quando, o que acontece, o que Deus faz.</p></div><section class="esboco" aria-label="Sugestão de esboço"><div class="esb-head"><span class="eyebrow">Sugestão de esboço · Aula 3</span><h3>A bondade de Deus no caminho de volta</h3><span class="esb-ref">Rute 1 · ARC</span></div><div class="esb-body"><h4 id="introdução">Introdução</h4>
+<p>O capítulo começa com fome (v. 1) e termina “no princípio da colheita
+das cevadas” (v. 22). Entre uma coisa e outra, há perda, luto e uma
+mulher que se diz amarga. Onde está Deus nesse caminho?</p>
+<h4 id="desenvolvimento">Desenvolvimento</h4>
+<ol type="1">
+<li><strong>A perda (v. 1–5).</strong> No tempo dos juízes, a família de
+Belém vai para Moabe. Noemi perde o marido e os dois filhos e fica só,
+com duas noras estrangeiras.</li>
+<li><strong>O caminho de volta (v. 6–18).</strong> Noemi ouve que o
+Senhor deu pão ao seu povo e decide voltar. Deseja às noras que “o
+SENHOR use convosco de benevolência” (v. 8). A palavra “voltar”
+atravessa o capítulo. Orfa volta; Rute fica, adota o povo e o Deus de
+Noemi e jura pelo Senhor (v. 16–17). É uma conversão, mostrada sem esse
+nome.</li>
+<li><strong>A bondade que já está a caminho (v. 19–22).</strong> Noemi
+chega dizendo que o Senhor a afligiu (v. 20–21), mas chega com Rute e no
+começo da colheita. <em>Aplicação:</em> na dor, Deus não nos abandona;
+sua bondade alcança até quem estava de fora, como a moabita Rute.
+Podemos levar a Deus a nossa queixa honesta, como Noemi, e esperar
+nele.</li>
+</ol>
+<h4 id="conclusão">Conclusão</h4>
+<p>A mensagem central não é “seja leal como Rute”. É que a bondade de
+Deus age em meio à perda. A moldura entre a fome e a colheita é uma
+observação do curso, para conferir no texto.</p>
+</div><div class="esb-cta insc-only"><p><b>Quer aprender a chegar num esboço assim, direto do texto?</b> Nas quatro noites da Maratona você aprende o caminho, passo a passo, e sai com o seu próprio esboço. Gratuito, com certificado.</p><a class="btn go" href="https://docs.google.com/forms/d/e/1FAIpQLScLAbdqZCOQMquN2UOJjT8Uoe8z-fHMR6cY93WG4knj-tzdFQ/viewform" target="_blank" rel="noopener">Quero me inscrever</a></div></section><div class="lockbox"><span class="eyebrow" style="color:var(--accent)">Aula completa · só para inscritos</span><h3>Abrir a aula completa (PDF)</h3><p>A aula completa fica no Google Drive e abre apenas para os e-mails da lista de inscrição. Entre na conta Google com o <b>mesmo e-mail que você usou ao se inscrever</b> e toque no botão.</p><div class="acts"><a class="btn primary" href="https://drive.google.com/file/d/1WL0pDI4JfulFpdM8RN1saj-u7NSX8Zrr/view" target="_blank" rel="noopener">Abrir a aula completa (PDF)</a></div><p class="note">Se aparecer “Você precisa de permissão”, confira no canto da tela se está no e-mail da inscrição. Se estiver certo, toque em “Solicitar acesso”: a coordenação confere a inscrição e libera.</p></div><div class="task-slot"></div></template><template id="t-aula-4"><div class="resumo"><p><b>Objetivo:</b> conferir uma interpretação contra os erros mais comuns e transformar a análise num sermão narrativo.</p><p><b>Ferramenta da vez:</b> os nove erros comuns e os princípios de interpretação das narrativas (Fee e Stuart, cap. 5, p. 125–130) e o modelo de sermão em seis movimentos (conteúdo próprio do curso).</p><p><b>Antes da aula:</b> Leia Gênesis 39 (23 versículos). Depois, responda às quatro perguntas de sempre: quem está na cena, onde e quando, o que acontece, o que Deus faz.</p></div><section class="esboco" aria-label="Sugestão de esboço"><div class="esb-head"><span class="eyebrow">Sugestão de esboço · Aula 4</span><h3>O SENHOR estava com José</h3><span class="esb-ref">Gênesis 39 · ARC</span></div><div class="esb-body"><h4 id="introdução">Introdução</h4>
+<p>Este texto costuma ser pregado como “fuja da tentação como José”. É
+um ensino bíblico, mas é o centro deste capítulo? A frase que o próprio
+narrador repete aponta para outro lugar.</p>
+<h4 id="desenvolvimento">Desenvolvimento</h4>
+<ol type="1">
+<li><strong>Deus presente na prosperidade (v. 1–6).</strong> José é
+comprado por Potifar. “O SENHOR estava com José” (v. 2–3), e Deus
+abençoa a casa de Potifar por amor dele (v. 5).</li>
+<li><strong>Deus presente na injustiça (v. 7–20).</strong> A insistência
+da mulher de Potifar, a recusa de José, que diz que pecaria contra Deus
+(v. 9), a fuga, a acusação falsa e a prisão.</li>
+<li><strong>Deus presente na prisão (v. 21–23).</strong> Também ali “o
+SENHOR estava com José” e lhe deu graça aos olhos do carcereiro-mor.
+<em>Aplicação:</em> a presença de Deus não depende da ausência de
+sofrimento. Podemos ser fiéis quando ninguém vê e confiar que Deus está
+conosco também quando sofremos injustamente. O ensino sobre o adultério
+é explícito em Êxodo 20.14; José o ilustra.</li>
+</ol>
+<h4 id="conclusão">Conclusão</h4>
+<p>O centro de Gênesis 39 não é José como herói nem uma fórmula de
+sucesso. É o SENHOR que estava com José, na casa de Potifar e na
+prisão.</p>
+</div><div class="esb-cta insc-only"><p><b>Quer aprender a chegar num esboço assim, direto do texto?</b> Nas quatro noites da Maratona você aprende o caminho, passo a passo, e sai com o seu próprio esboço. Gratuito, com certificado.</p><a class="btn go" href="https://docs.google.com/forms/d/e/1FAIpQLScLAbdqZCOQMquN2UOJjT8Uoe8z-fHMR6cY93WG4knj-tzdFQ/viewform" target="_blank" rel="noopener">Quero me inscrever</a></div></section><div class="lockbox"><span class="eyebrow" style="color:var(--accent)">Aula completa · só para inscritos</span><h3>Abrir a aula completa (PDF)</h3><p>A aula completa fica no Google Drive e abre apenas para os e-mails da lista de inscrição. Entre na conta Google com o <b>mesmo e-mail que você usou ao se inscrever</b> e toque no botão.</p><div class="acts"><a class="btn primary" href="https://drive.google.com/file/d/16BLM_O9ZyhPk2t8HhG0y1i_etnN4Btmr/view" target="_blank" rel="noopener">Abrir a aula completa (PDF)</a></div><p class="note">Se aparecer “Você precisa de permissão”, confira no canto da tela se está no e-mail da inscrição. Se estiver certo, toque em “Solicitar acesso”: a coordenação confere a inscrição e libera.</p></div><div class="task-slot"></div></template><template id="t-abertura"><p><em>Leia antes da primeira aula, que é na segunda-feira, 4 de janeiro, às 20h. Cerca de
 20 minutos.</em></p>
 <p><strong>A pergunta da semana.</strong> Como ler, interpretar e pregar
 as histórias do Antigo Testamento sem fazer o texto dizer o que ele não
@@ -393,7 +507,7 @@ você.</p>
 </template>
 
 <script>
-const DATA = {"aulas": [{"n": 1, "id": "aula-1", "pid": "p3", "title": "Gideão e a lã", "ref": "Juízes 6.36–40", "day": "Segunda", "date": "4/1", "pdf": "https://drive.google.com/file/d/1lyGkXDw4YwYoyg5zJhx4OL07RQ3LSBoa/view"}, {"n": 2, "id": "aula-2", "pid": "p4", "title": "José vendido pelos irmãos", "ref": "Gênesis 37", "day": "Terça", "date": "5/1", "pdf": "https://drive.google.com/file/d/11XTaO6-4PwlKzJ-PkmEMiu5kCDu9G09V/view"}, {"n": 3, "id": "aula-3", "pid": "p5", "title": "Rute e Noemi", "ref": "Rute 1", "day": "Quarta", "date": "6/1", "pdf": "https://drive.google.com/file/d/1iH2nRn2piSl74oF4eLvUyr66n3Gj-zV3/view"}, {"n": 4, "id": "aula-4", "pid": "p6", "title": "José na casa de Potifar", "ref": "Gênesis 39", "day": "Quinta", "date": "7/1", "pdf": "https://drive.google.com/file/d/1c-AOK4Naej-Q7J2mjuzSCJUSJy_-WFxt/view"}], "pdf": {"completa": "https://drive.google.com/file/d/1GJUOKLHYE6JwtQvaaPol6N3lCJX96Kg-/view", "p2": "https://drive.google.com/file/d/1wUzyTCpj1k6Ptn9LkJccDRMjNCezwZuY/view", "p3": "https://drive.google.com/file/d/1lyGkXDw4YwYoyg5zJhx4OL07RQ3LSBoa/view", "p4": "https://drive.google.com/file/d/11XTaO6-4PwlKzJ-PkmEMiu5kCDu9G09V/view", "p5": "https://drive.google.com/file/d/1iH2nRn2piSl74oF4eLvUyr66n3Gj-zV3/view", "p6": "https://drive.google.com/file/d/1c-AOK4Naej-Q7J2mjuzSCJUSJy_-WFxt/view", "ficha": "https://drive.google.com/file/d/1fRQDho7m6jfXhsak-dqXzO46PC5GQPgv/view"}};
+const DATA = {"aulas": [{"n": 1, "id": "aula-1", "pid": "p3", "title": "Gideão e a lã", "ref": "Juízes 6.36–40", "day": "Segunda", "date": "4/1", "pdf": "https://drive.google.com/file/d/1Yybqny-0Ob_WFABPFr82oFdHXqziuNNv/view", "esboco": "O Deus que cumpre o que já disse"}, {"n": 2, "id": "aula-2", "pid": "p4", "title": "José vendido pelos irmãos", "ref": "Gênesis 37", "day": "Terça", "date": "5/1", "pdf": "https://drive.google.com/file/d/1wNjRanp0rzW9iJggZqWUeLqbT1s8RbQF/view", "esboco": "Deus conduz a história em silêncio"}, {"n": 3, "id": "aula-3", "pid": "p5", "title": "Rute e Noemi", "ref": "Rute 1", "day": "Quarta", "date": "6/1", "pdf": "https://drive.google.com/file/d/1WL0pDI4JfulFpdM8RN1saj-u7NSX8Zrr/view", "esboco": "A bondade de Deus no caminho de volta"}, {"n": 4, "id": "aula-4", "pid": "p6", "title": "José na casa de Potifar", "ref": "Gênesis 39", "day": "Quinta", "date": "7/1", "pdf": "https://drive.google.com/file/d/16BLM_O9ZyhPk2t8HhG0y1i_etnN4Btmr/view", "esboco": "O SENHOR estava com José"}], "pdf": {"completa": "https://drive.google.com/file/d/18XNkiFFoINVwcpNWHmxvT5MJ_RLStPKD/view", "p2": "https://drive.google.com/file/d/1wUzyTCpj1k6Ptn9LkJccDRMjNCezwZuY/view", "p3": "https://drive.google.com/file/d/1Yybqny-0Ob_WFABPFr82oFdHXqziuNNv/view", "p4": "https://drive.google.com/file/d/1wNjRanp0rzW9iJggZqWUeLqbT1s8RbQF/view", "p5": "https://drive.google.com/file/d/1WL0pDI4JfulFpdM8RN1saj-u7NSX8Zrr/view", "p6": "https://drive.google.com/file/d/16BLM_O9ZyhPk2t8HhG0y1i_etnN4Btmr/view", "ficha": "https://drive.google.com/file/d/1fRQDho7m6jfXhsak-dqXzO46PC5GQPgv/view"}};
 const PREVIEW = false;
 // Links that still have to be filled in before publishing
 const LINKS = { meet: '', whatsapp: '', forms: ['https://docs.google.com/forms/d/e/1FAIpQLSfX0eA0pNUAIInFUzSb5RCPQBujdZTwtuGX7xZtLnTvNPNAXA/viewform', 'https://docs.google.com/forms/d/e/1FAIpQLSe29KFQPQ2mmfD8HwqjRie2nNDwlCnuEBmdfAxuieWvLKQaRg/viewform', 'https://docs.google.com/forms/d/e/1FAIpQLSd1B2TeHnY-db6JlTzcWxamWA5JKY45TrDLLarGwQnvTndVjw/viewform', 'https://docs.google.com/forms/d/e/1FAIpQLSfR0CB-YOikxhOWbYe-0p-IipDMOdfsrIqnkZvU2w3F4qamlA/viewform'], gravacoes: ['', '', '', ''] };
@@ -462,9 +576,9 @@ function renderHome() {
     const rec = now() > a.end && now() < CLOSE ? btn('Ver a gravação', LINKS.gravacoes[i], '', 'Gravação a definir') : '';
     const open = now() >= a.open && now() < CLOSE;
     return `<div class="card"><div class="top"><span class="eyebrow" style="color:var(--accent)">Aula ${a.n} · ${a.day}, ${a.date}</span><span class="chip ${s.chip}">${s.txt}</span></div>
-      <h3>${a.title}</h3><span class="ref">${a.ref}</span><p class="tool"><b>Ferramenta:</b> ${TOOLS[i]}</p>
+      <h3>${a.title}</h3><span class="ref">${a.ref}</span><p class="tool"><b>Ferramenta:</b> ${TOOLS[i]}</p><p class="tool esb-teaser"><b>Sugestão de esboço:</b> “${a.esboco}”</p>
       <svg width="132" height="24" viewBox="0 0 320 24" aria-hidden="true">${trailSVG(i)}</svg>
-      <div class="acts">${liveBtn(a)}<a class="btn primary" href="#${a.id}">${open ? 'Abrir a aula' : 'Ver o resumo da aula'}</a>${rec}</div></div>`;
+      <div class="acts">${liveBtn(a)}<a class="btn primary" href="#${a.id}">${open ? 'Abrir a aula' : 'Ver resumo e esboço'}</a>${rec}</div></div>`;
   }).join('');
 }
 function renderArticle(sectionId, tplId, head, aula, i) {
@@ -476,6 +590,7 @@ function renderArticle(sectionId, tplId, head, aula, i) {
   const art = document.getElementById('art');
   art.append(document.getElementById(tplId).content.cloneNode(true));
   if (aula && now() < aula.open && !PREVIEW_UNLOCK) art.querySelectorAll('.lockbox .acts').forEach(x => x.innerHTML = btn('Abrir a aula completa (PDF)', '', 'primary', `Abre ${aula.day.toLowerCase()}, ${aula.date}, às 12h`) + `<span class="note" style="align-self:center">A aula completa abre ${aula.day.toLowerCase()}, ${aula.date}, às 12h.</span>`);
+  if (now() >= OPEN) art.querySelectorAll('.insc-only').forEach(x => x.remove());
   if (aula) art.querySelectorAll('.task-slot').forEach(s => s.outerHTML = taskHTML(aula, i));
   if (!aula) setupSpeech(art);
 }
