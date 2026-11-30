@@ -743,7 +743,7 @@ const LINKS = { meet: '', whatsapp: '', forms: ['https://docs.google.com/forms/d
 const BRT = (d, h, m = 0) => Date.UTC(2027, 0, d, h + 3, m);
 const OPEN = BRT(4, 12), CLOSE = BRT(8, 12);
 const A = DATA.aulas.map((a, i) => ({ ...a,
-  start: BRT(4 + i, 20), end: BRT(4 + i, 21, 10), lobby: BRT(4 + i, 19, 45),
+  open: BRT(4 + i, 12), start: BRT(4 + i, 20), end: BRT(4 + i, 21, 10), lobby: BRT(4 + i, 19, 45),
   due: i < 3 ? BRT(5 + i, 20) : BRT(8, 12),
   dueTxt: i < 3 ? `${['terça', 'quarta', 'quinta'][i]}, ${5 + i}/1, às 20h` : 'sexta, 8/1, às 12h' }));
 const TOOLS = ['contexto histórico, contexto literário e conteúdo, as perguntas que vêm antes da aplicação.',
@@ -763,7 +763,7 @@ function trailSVG(active, w = 320) {
 }
 function state(a) {
   const t = now();
-  if (t < OPEN) return { chip: 'soon', txt: 'Abre seg, 4/1, 12h' };
+  if (t < a.open) return { chip: 'soon', txt: `Abre ${a.day.toLowerCase().slice(0, 3)}, ${a.date}, 12h` };
   if (t >= CLOSE) return { chip: 'done', txt: 'Encerrado' };
   if (t >= a.start && t < a.end) return { chip: 'live', txt: 'Ao vivo agora' };
   if (t < a.start) return { chip: 'open', txt: `${a.day}, ${a.date}, 20h` };
@@ -789,7 +789,7 @@ function taskHTML(a, i) {
 }
 function nowLine() {
   const t = now();
-  if (t < OPEN) return '<b>Inscrições abertas</b> · 30 vagas. A <b>abertura</b> já está disponível; as aulas e os links abrem na <b>segunda, 4 de janeiro, às 12h</b>.';
+  if (t < OPEN) return '<b>Inscrições abertas</b> · 30 vagas. A <b>abertura</b> já está disponível; cada aula abre no seu dia, às 12h, a começar pela <b>Aula 1, na segunda, 4 de janeiro</b>.';
   if (t >= CLOSE) return 'A maratona terminou. Obrigado por caminhar conosco nestas quatro noites.';
   for (const a of A) {
     if (t >= a.lobby && t < a.end) return `<b>Aula ${a.n} ao vivo agora:</b> ${a.title}. Toque em “Entrar na aula ao vivo”.`;
@@ -802,17 +802,17 @@ function renderHome() {
   document.getElementById('cards').innerHTML = A.map((a, i) => {
     const s = state(a);
     const rec = now() > a.end && now() < CLOSE ? btn('Ver a gravação', LINKS.gravacoes[i], '', 'Gravação a definir') : '';
-    const open = now() >= OPEN && now() < CLOSE;
+    const open = now() >= a.open && now() < CLOSE;
     return `<div class="card"><div class="top"><span class="eyebrow" style="color:var(--accent)">Aula ${a.n} · ${a.day}, ${a.date}</span><span class="chip ${s.chip}">${s.txt}</span></div>
       <h3>${a.title}</h3><span class="ref">${a.ref}</span><p class="tool"><b>Ferramenta:</b> ${TOOLS[i]}</p>
       <svg width="132" height="24" viewBox="0 0 320 24" aria-hidden="true">${trailSVG(i)}</svg>
-      <div class="acts">${liveBtn(a)}${open ? `<a class="btn primary" href="#${a.id}">Abrir a aula digital</a>` : btn('Abrir a aula digital', '', 'primary', 'Abre seg, 4/1, 12h')}${open ? btn('PDF da aula', a.pdf) : ''}${rec}</div></div>`;
+      <div class="acts">${liveBtn(a)}${open ? `<a class="btn primary" href="#${a.id}">Abrir a aula digital</a>` : btn('Abrir a aula digital', '', 'primary', `Abre ${a.day.toLowerCase()}, ${a.date}, 12h`)}${open ? btn('PDF da aula', a.pdf) : ''}${rec}</div></div>`;
   }).join('');
 }
 function renderArticle(sectionId, tplId, head, aula, i) {
   const sec = document.getElementById(sectionId);
-  const locked = now() < OPEN && !PREVIEW_UNLOCK && sectionId !== 'v-abertura';
-  sec.innerHTML = `<p style="margin:0"><a href="#inicio">← Voltar às aulas</a></p>${head}` + (locked ? '<p>Este conteúdo abre na segunda, 4/1, às 12h.</p>' :
+  const locked = now() < (aula ? aula.open : OPEN) && !PREVIEW_UNLOCK && sectionId !== 'v-abertura';
+  sec.innerHTML = `<p style="margin:0"><a href="#inicio">← Voltar às aulas</a></p>${head}` + (locked ? `<p>Este conteúdo abre ${aula ? aula.day.toLowerCase() + ', ' + aula.date : 'segunda, 4/1'}, às 12h.</p>` :
     `<div class="reader"><button class="btn primary" id="speak" type="button">▶ Ouvir</button><button class="btn" id="stop" type="button" hidden>■ Parar</button><span class="note" id="speaknote">Lê o texto em voz alta com a voz do seu aparelho.</span>${aula ? btn('Baixar PDF', aula.pdf) : btn('Baixar PDF', DATA.pdf.p2)}</div><article id="art"></article>`);
   if (locked) return;
   const art = document.getElementById('art');
@@ -868,8 +868,11 @@ function route() {
     document.getElementById('v-materiais').hidden = false;
   } else { renderHome(); document.getElementById('v-inicio').hidden = false; }
 }
-if (now() >= OPEN || PREVIEW_UNLOCK) { document.getElementById('dl-full').href = DATA.pdf.completa; document.getElementById('dl-ficha').href = DATA.pdf.ficha; }
-else ['dl-full', 'dl-ficha'].forEach(id => { const e = document.getElementById(id); e.setAttribute('aria-disabled', 'true'); e.removeAttribute('target'); e.href = '#materiais'; e.title = 'Disponível a partir de segunda, 4/1, às 12h'; e.insertAdjacentHTML('afterend', '<span class="note" style="align-self:center">Disponível a partir de seg, 4/1, 12h</span>'); });
+[['dl-full', DATA.pdf.completa, BRT(7, 12), 'quinta, 7/1'], ['dl-ficha', DATA.pdf.ficha, OPEN, 'segunda, 4/1']].forEach(([id, href, at, quando]) => {
+  const e = document.getElementById(id);
+  if (now() >= at || PREVIEW_UNLOCK) { e.href = href; return; }
+  e.setAttribute('aria-disabled', 'true'); e.removeAttribute('target'); e.href = '#materiais'; e.title = `Disponível a partir de ${quando}, às 12h`;
+  e.insertAdjacentHTML('afterend', `<span class="note" style="align-self:center">Disponível a partir de ${quando}, às 12h</span>`); });
 if (LINKS.whatsapp && document.getElementById('wa')) { const w = document.getElementById('wa'); w.href = LINKS.whatsapp; w.removeAttribute('aria-disabled'); w.target = '_blank'; }
 if (PREVIEW) {
   const pv = document.getElementById('pv'), sel = document.getElementById('sim'); pv.hidden = false;
