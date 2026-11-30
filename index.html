@@ -255,6 +255,41 @@ body:not(.sub) main.wrap, body:not(.sub) nav.tabs .wrap, body:not(.sub) .foot .w
       <p>Em vez de receber respostas prontas, você vai praticar um caminho de análise: observar o texto, entender o seu contexto, reconhecer como a história foi contada e, só então, chegar à mensagem que ela carrega para hoje. Cada noite trabalha uma narrativa diferente e acrescenta uma ferramenta nova. No fim da semana, você terá o esboço de um sermão narrativo feito por você, passo a passo.</p>
     </div>
 
+    <style>
+.turma-sec .turma-top { display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; margin:6px 0 16px; }
+.turma-count { font-family: var(--display); font-weight:800; color: var(--lampada); font-size: 15px; letter-spacing:.06em; text-transform:uppercase; }
+.turma-busca { flex:1 1 220px; max-width:340px; font: inherit; font-size:16px; padding:10px 14px; border-radius:10px; border:2px solid color-mix(in srgb, var(--fg, #14233C) 18%, transparent); background: var(--bg, #fff); color: inherit; }
+.turma-busca:focus { border-color: var(--lampada); outline:none; }
+.turma-grid { list-style:none; margin:0; padding:0; display:grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap:10px; }
+.turma-grid li { background: var(--soft, #EEF2F5); border-left: 4px solid var(--lampada); border-radius: 10px; padding: 10px 12px; line-height:1.25; }
+.turma-grid li b { display:block; font-family: var(--display); font-weight:800; font-size:16px; }
+.turma-grid li span { font-size:13px; opacity:.75; }
+.turma-grid li.hit { background: rgba(224,160,48,.22); }
+.turma-nota { font-size:14px; opacity:.8; margin-top:14px; max-width:620px; }
+</style>
+<div class="sec turma-sec" id="turma">
+  <span class="eyebrow">Turma confirmada</span>
+  <h2>Quem já está na Maratona</h2>
+  <p>Procure o seu nome para confirmar a inscrição. Aparecem o primeiro nome, o sobrenome e a cidade.</p>
+  <div class="turma-top"><span class="turma-count" id="turma-n"></span><input class="turma-busca" id="turma-busca" type="search" placeholder="Procure seu nome" aria-label="Procure seu nome na lista"></div>
+  <ul class="turma-grid" id="turma-lista"></ul>
+  <p class="turma-nota">A lista é atualizada a cada poucos minutos. Fez a inscrição e não achou seu nome? Espere uns 5 minutos e recarregue a página.</p>
+</div>
+<script>
+(function(){
+  const CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTlSDJDd1lMgNDaEZYyoXz09ZeHubAe7QZ2oP5hilrS2hX2rUwWwYAgMkQPtdHk19ovkRwHLfhjCqDq/pub?gid=686166500&single=true&output=csv';
+  let DADOS = [];
+  function parseCSV(t){ const rows=[]; let r=[], f='', q=false; for(let i=0;i<t.length;i++){ const c=t[i]; if(q){ if(c=='"'){ if(t[i+1]=='"'){f+='"';i++;} else q=false; } else f+=c; } else if(c=='"') q=true; else if(c==','){ r.push(f); f=''; } else if(c=='\n'||c=='\r'){ if(c=='\r'&&t[i+1]=='\n') i++; r.push(f); rows.push(r); r=[]; f=''; } else f+=c; } if(f||r.length){ r.push(f); rows.push(r);} return rows; }
+  function busca(){ fetch(CSV+'&t='+Date.now()).then(r=>r.ok?r.text():Promise.reject()).then(t=>{ DADOS=parseCSV(t).map(r=>[(r[0]||'').trim(),(r[1]||'').trim()]).filter(r=>r[0] && !/^#/.test(r[0])); desenha(inp.value); }).catch(()=>{}); }
+  const ul = document.getElementById('turma-lista'), inp = document.getElementById('turma-busca');
+  function desenha(q){ q=(q||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim(); ul.innerHTML='';
+    DADOS.forEach(([n,l])=>{ const li=document.createElement('li'); const nn=n.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+      if(q && !nn.includes(q)) return; if(q) li.className='hit'; const b=document.createElement('b'); b.textContent=n; const s=document.createElement('span'); s.textContent=l; li.append(b,s); ul.append(li); });
+    document.getElementById('turma-n').textContent = DADOS.length ? DADOS.length + (DADOS.length===1?' inscrito':' inscritos') : ''; }
+  inp.addEventListener('input',()=>desenha(inp.value)); busca(); setInterval(busca, 120000);
+})();
+</script>
+
     <div class="sec">
       <span class="eyebrow">O que será ministrado</span>
       <h2>Uma abertura e quatro noites</h2>
