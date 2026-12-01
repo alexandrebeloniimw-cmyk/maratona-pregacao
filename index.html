@@ -214,6 +214,29 @@ body:not(.sub) main.wrap, body:not(.sub) nav.tabs .wrap, body:not(.sub) .foot .w
   #cards { grid-template-columns: 1fr 1fr; }
   .cert { grid-template-columns: 1.2fr 1fr; }
 }
+.bv { display: grid; gap: 16px; align-items: center; background: var(--soft); border-radius: 16px; padding: 18px; border-left: 6px solid var(--lampada); margin: 4px 0 26px; }
+.bv-who { display: flex; align-items: center; gap: 14px; }
+.bv img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid var(--lampada); flex: none; }
+.bv-name { font-family: var(--display); font-weight: 800; font-size: 18px; line-height: 1.2; }
+.bv-role { font-size: 14px; color: var(--muted); }
+.bv blockquote { margin: 0; font-size: 17px; line-height: 1.6; }
+.duvida { display: grid; gap: 10px; margin: 18px 0 6px; padding: 0; list-style: none; }
+.duvida li { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 15.5px; line-height: 1.5; color: var(--muted); }
+.duvida li b { display: block; color: var(--fg); font-family: var(--display); font-size: 16px; margin-bottom: 2px; }
+.prof-sec h2 { font-size: clamp(20px, 4vw, 24px) !important; }
+.prof { display: grid; gap: 14px; }
+.prof .card { gap: 6px; align-content: start; }
+.prof h3 { font-size: 18px; }
+.prof ul { margin: 0; padding-left: 18px; font-size: 15px; color: var(--muted); line-height: 1.5; }
+.prof li { margin: 3px 0; }
+.prof .livros { font-style: italic; }
+@media (min-width: 860px) {
+  .bv { grid-template-columns: 220px 1fr; padding: 22px 26px; }
+  .bv-who { flex-direction: column; align-items: flex-start; }
+  .bv img { width: 150px; height: 150px; }
+  .duvida { grid-template-columns: 1fr 1fr; }
+  .prof { grid-template-columns: 1.3fr 1fr 1fr; }
+}
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
 
@@ -252,8 +275,19 @@ body:not(.sub) main.wrap, body:not(.sub) nav.tabs .wrap, body:not(.sub) .foot .w
     <div class="sec">
       <span class="eyebrow">Sobre a Maratona</span>
       <h2>Um caminho para ler e pregar as narrativas com fidelidade</h2>
-      <p class="lead">A Maratona Pregação Bíblica é um curso online e gratuito, em quatro noites, para quem prega, ensina ou estuda a Bíblia e quer pregar as histórias do Antigo Testamento sem fazer o texto dizer o que ele não diz.</p>
-      <p>Em vez de receber respostas prontas, você vai praticar um caminho de análise: observar o texto, entender o seu contexto, reconhecer como a história foi contada e, só então, chegar à mensagem que ela carrega para hoje. Cada noite trabalha uma narrativa diferente e acrescenta uma ferramenta nova. No fim da semana, você terá o esboço de um sermão narrativo feito por você, passo a passo.</p>
+      <div class="bv">
+        <div class="bv-who"><img src="share/professor-alexandre.jpg" alt="Foto do professor Alexandre Beloni" width="150" height="150" loading="eager"><div><div class="bv-name">Alexandre Beloni</div><div class="bv-role">Professor da Maratona</div></div></div>
+        <blockquote>“Preparei esta Maratona para quem ama as Escrituras e quer pregar as histórias do Antigo Testamento com mais clareza e fidelidade. Serão quatro noites de estudo juntos, com calma e passo a passo. Será uma alegria ter você na turma.”</blockquote>
+      </div>
+      <p class="lead">Você já leu uma história do Antigo Testamento, percebeu que ali havia uma mensagem e ficou em dúvida sobre como chegar até ela sem forçar o texto? A Maratona foi pensada para esse momento.</p>
+      <p>São quatro noites, online e gratuitas, para quem prega, ensina ou estuda a Bíblia. Em vez de receber respostas prontas, você pratica um caminho de análise: observar o texto, entender o seu contexto, reconhecer como a história foi contada e, só então, chegar à mensagem que ela carrega para hoje. Cada noite trabalha uma narrativa diferente e acrescenta uma ferramenta nova. No fim da semana, você terá o esboço de um sermão narrativo feito por você, passo a passo.</p>
+      <span class="eyebrow" style="color:var(--accent);display:block;margin-top:22px">Se você ainda está pensando se participa</span>
+      <ul class="duvida">
+        <li><b>Não precisa ter formação em teologia</b>Basta gostar de estudar a Bíblia e querer pregar ou ensinar com mais segurança. O caminho é apresentado do começo.</li>
+        <li><b>Cabe na rotina</b>São 70 minutos de aula às 20h, de segunda a quinta, e cerca de 1 hora por dia para leitura e tarefa.</li>
+        <li><b>Nada a pagar</b>A inscrição, as aulas, a apostila e o certificado de quem concluir são gratuitos.</li>
+        <li><b>Você não estuda sozinho</b>A turma tem um grupo para avisos e dúvidas, e o professor avalia o esboço que você entregar no fim.</li>
+      </ul>
     </div>
 
     <style>
@@ -368,6 +402,35 @@ body:not(.sub) main.wrap, body:not(.sub) nav.tabs .wrap, body:not(.sub) .foot .w
           <div class="acts"><a class="btn ig" href="share/maratona-feed-1080x1350.png" download>Arte do feed (1080×1350)</a><a class="btn ig" href="share/maratona-stories-1080x1920.png" download>Arte dos stories (1080×1920)</a></div></div>
         <div class="share-card"><h3>Link da página</h3><p>Copie o endereço para colar em qualquer lugar.</p>
           <div class="acts"><button type="button" class="btn" id="sh-copy">Copiar link</button><button type="button" class="btn" id="sh-native" hidden>Compartilhar…</button></div><span class="copied" id="sh-ok" hidden>Link copiado.</span></div>
+      </div>
+    </div>
+
+    <div class="sec prof-sec" id="professores">
+      <span class="eyebrow">Professores</span>
+      <h2>Formação dos professores</h2>
+      <div class="prof">
+        <div class="card"><h3>Alexandre Fonseca do Prado Beloni</h3><ul>
+          <li>Pós-graduado em Homilética Contemporânea e Pregação Bíblica Pentecostal</li>
+          <li>Pós-graduado em Teologia do Antigo Testamento</li>
+          <li>Pós-graduado em Teologia e Literatura Paulina</li>
+          <li>Pós-graduado em Ciências da Religião com ênfase no Ensino Religioso</li>
+          <li>Coordenador da Especialização em Aprofundamento na Pregação Bíblica Contemporânea (Instituto Wesleyano de Educação)</li>
+          <li>Exegese e Teologia Pastoral (PUC-RJ)</li>
+          <li>Escritor: <span class="livros">Depois do Jaboque</span>; <span class="livros">Quando o poder revela quem somos</span>; <span class="livros">Sobrevivendo ao projeto de pesquisa</span></li>
+        </ul></div>
+        <div class="card"><h3>Cássio Motta</h3><ul>
+          <li>Curso Ministerial Teológico: IWE</li>
+          <li>Especialização em Missões: Agemiw/IWE</li>
+          <li>Comunicação Social, Publicidade e Propaganda: UniCarioca</li>
+        </ul></div>
+        <div class="card"><h3>Alexander Pereira</h3><ul>
+          <li>Pós-graduação em História da Igreja</li>
+          <li>Pós-graduação no Novo Testamento</li>
+          <li>Pós-graduação em História de Israel</li>
+          <li>Bacharel em Teologia</li>
+          <li>Licenciatura em Filosofia</li>
+          <li>Licenciatura em História (concluindo)</li>
+        </ul></div>
       </div>
     </div>
   </section>
