@@ -722,14 +722,14 @@ function renderArticle(sectionId, tplId, head, aula, i) {
   const sec = document.getElementById(sectionId);
   const locked = false;
   sec.innerHTML = `<p style="margin:0"><a href="#inicio">← Voltar às aulas</a></p>${head}` + (locked ? `<p>Este conteúdo abre ${aula ? aula.day.toLowerCase() + ', ' + aula.date : 'segunda, 4/1'}, às 12h.</p>` :
-    (aula ? `<article id="art"></article>` : `<div class="reader"><button class="btn primary" id="speak" type="button">▶ Ouvir</button><button class="btn" id="stop" type="button" hidden>■ Parar</button><select id="ouvvoz" aria-label="Voz" title="Voz"></select><select id="ouvrit" aria-label="Ritmo da leitura" title="Ritmo"><option value="0.95">Calmo</option><option value="1.05">Normal</option><option value="1.2">Animado</option><option value="1.35">Rápido</option></select><span class="note" id="speaknote">Leitura em voz alta. As vozes com ★ são as mais naturais do seu aparelho.</span>${btn('Baixar PDF', DATA.pdf.p2)}</div><article id="art"></article>`));
+    (`<div class="reader"><button class="btn primary" id="speak" type="button">▶ Ouvir</button><button class="btn" id="stop" type="button" hidden>■ Parar</button><select id="ouvvoz" aria-label="Voz" title="Voz"></select><select id="ouvrit" aria-label="Ritmo da leitura" title="Ritmo"><option value="0.95">Calmo</option><option value="1.05">Normal</option><option value="1.2">Animado</option><option value="1.35">Rápido</option></select><span class="note" id="speaknote">Leitura em voz alta. As vozes com ★ são as mais naturais do seu aparelho.</span>${aula ? '' : btn('Baixar PDF', DATA.pdf.p2)}</div><article id="art"></article>`));
   if (locked) return;
   const art = document.getElementById('art');
   art.append(document.getElementById(tplId).content.cloneNode(true));
   if (aula && now() < aula.open && !PREVIEW_UNLOCK) art.querySelectorAll('.lockbox .acts').forEach(x => x.innerHTML = btn('Abrir a aula completa (PDF)', '', 'primary', `Abre ${aula.day.toLowerCase()}, ${aula.date}, às 12h`) + `<span class="note" style="align-self:center">A aula completa abre ${aula.day.toLowerCase()}, ${aula.date}, às 12h.</span>`);
   if (now() >= OPEN) art.querySelectorAll('.insc-only').forEach(x => x.remove());
   if (aula) art.querySelectorAll('.task-slot').forEach(s => s.outerHTML = taskHTML(aula, i));
-  if (!aula) setupSpeech(art);
+  setupSpeech(art);
 }
 const PREVIEW_UNLOCK = PREVIEW;
 const OUVIR = (() => {
@@ -748,7 +748,7 @@ const OUVIR = (() => {
   const ABR = Object.keys(LIVROS).sort((a, b) => b.length - a.length).map(esc).join('|');
   const NOM = NOMES.slice().sort((a, b) => b.length - a.length).map(esc).join('|');
   const NUMLIST = '\\d+(?:\\s*[–-]\\s*\\d+)?(?:\\s*,\\s*\\d+(?:\\s*[–-]\\s*\\d+)?)*';
-  const REF = new RegExp(`(^|[^${L}])(?:([123])\\s?)?(${ABR}|${NOM})\\.?\\s?(\\d+)(?:([.:])(${NUMLIST}))?(?:\\s*[–-]\\s*(\\d+)(?![.:]\\d))?(?![${L}])`, 'gu');
+  const REF = new RegExp(`(^|[^${L}])(?:([123])\\s?)?(${ABR}|${NOM})\\.?\\s?(\\d+)(?:([.:])(${NUMLIST}))?(?:(?:\\s*[–-]\\s*|\\s+a\\s+)(\\d+)(?![.:]\\d))?(?![${L}])`, 'gu');
   const lista = arr => arr.length > 1 ? arr.slice(0, -1).join(', ') + ' e ' + arr[arr.length - 1] : arr[0];
   function versos(txt) {
     const partes = txt.split(/\s*,\s*/).map(p => p.replace(/\s*[–-]\s*/, ' a '));
