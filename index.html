@@ -741,7 +741,7 @@ const OUVIR = (() => {
   const NOMES = ['Gênesis', 'Êxodo', 'Levítico', 'Números', 'Deuteronômio', 'Josué', 'Juízes', 'Rute', 'Samuel', 'Reis', 'Crônicas', 'Esdras', 'Neemias', 'Ester', 'Jó', 'Salmos', 'Salmo', 'Provérbios', 'Eclesiastes', 'Cantares', 'Isaías', 'Jeremias', 'Lamentações', 'Ezequiel', 'Daniel', 'Oseias', 'Oséias', 'Joel', 'Amós', 'Obadias', 'Jonas', 'Miqueias', 'Miquéias', 'Naum', 'Habacuque', 'Sofonias', 'Ageu', 'Zacarias', 'Malaquias', 'Mateus', 'Marcos', 'Lucas', 'João', 'Atos', 'Romanos', 'Coríntios', 'Gálatas', 'Efésios', 'Filipenses', 'Colossenses', 'Tessalonicenses', 'Timóteo', 'Tito', 'Filemom', 'Hebreus', 'Tiago', 'Pedro', 'Judas', 'Apocalipse'];
   const FEM = new Set(['Coríntios', 'Tessalonicenses', 'Timóteo', 'Pedro', 'João']); // Primeira (carta) ...
   const ORD = { o: ['', 'Primeiro', 'Segundo', 'Terceiro'], a: ['', 'Primeira', 'Segunda', 'Terceira'] };
-  const SIGLAS = { ARC: 'Almeida Revista e Corrigida', ARA: 'Almeida Revista e Atualizada', ACF: 'Almeida Corrigida Fiel', NAA: 'Nova Almeida Atualizada', NVI: 'Nova Versão Internacional', NVT: 'Nova Versão Transformadora', NTLH: 'Nova Tradução na Linguagem de Hoje', AT: 'Antigo Testamento', NT: 'Novo Testamento', IWE: 'i dáblio é', IMW: 'i ême dáblio', PDF: 'pê dê éfe', 'PUC-RJ': 'PUC Rio', 'PUC-Rio': 'PUC Rio', 'PUC-SP': 'PUC São Paulo', ABNT: 'á bê ene tê', QR: 'quiú ár' };
+  const SIGLAS = { ARC: 'Almeida Revista e Corrigida', ARA: 'Almeida Revista e Atualizada', ACF: 'Almeida Corrigida Fiel', NAA: 'Nova Almeida Atualizada', NVI: 'Nova Versão Internacional', NVT: 'Nova Versão Transformadora', NTLH: 'Nova Tradução na Linguagem de Hoje', AT: 'Antigo Testamento', NT: 'Novo Testamento', IWE: 'Instituto Uesleyano de Educação', IMW: 'i ême dáblio', PDF: 'pê dê éfe', 'PUC-RJ': 'PUC Rio', 'PUC-Rio': 'PUC Rio', 'PUC-SP': 'PUC São Paulo', ABNT: 'á bê ene tê', QR: 'quiú ár' };
   const MAIUSC = new Set(['SENHOR', 'DEUS', 'JESUS', 'JEOVÁ', 'CRISTO', 'REI', 'AULA', 'HOJE', 'NOVO', 'VOCÊ', 'ATENÇÃO', 'GRÁTIS']);
   const L = '\\p{L}\\d';
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -807,6 +807,7 @@ const OUVIR = (() => {
     [/(\d)\s*[–-]\s*(\d)/g, '$1 a $2'],
     [/\bFee\b/g, 'Fí'],
     [/\bStuart\b/g, 'Stiúart'],
+    [/\bWesley/g, 'Uesley'],
     [/(^|[^\p{L}])(PUC-RJ|PUC-Rio|PUC-SP)(?![\p{L}])/gu, (m, p, s) => p + SIGLAS[s]],
     [/(^|[^\p{L}])([A-ZÁÉÍÓÚÂÊÔÃÕÇ]{2,})(?![\p{L}])/gu, (m, p, w) => p + (SIGLAS[w] !== undefined ? SIGLAS[w] : (w.length >= 6 || MAIUSC.has(w)) ? w.charAt(0) + w.slice(1).toLowerCase() : w)],
     [/\s*[()[\]]\s*/g, ', '],
