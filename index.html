@@ -1010,7 +1010,7 @@ if (PREVIEW) {
 /* vagas em tempo real (aba "Vagas" publicada na web, só o número) */
 const VAGAS_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTlSDJDd1lMgNDaEZYyoXz09ZeHubAe7QZ2oP5hilrS2hX2rUwWwYAgMkQPtdHk19ovkRwHLfhjCqDq/pub?gid=1105979296&single=true&output=csv';
 let VAGAS = null, LIMITE = 35;
-function limTxt() { return LIMITE >= 70 ? 'últimas vagas' : LIMITE + ' vagas'; }
+function limTxt() { return LIMITE >= 80 ? 'últimas vagas' : LIMITE + ' vagas'; }
 function vagasTxt() {
   if (VAGAS === null) return limTxt();
   if (VAGAS <= 0) return 'vagas esgotadas';
@@ -1023,7 +1023,7 @@ function aplicaVagas() {
     vb.classList.toggle('esg', VAGAS <= 0);
     document.getElementById('vg-num').textContent = VAGAS;
     document.getElementById('vg-top').textContent = VAGAS <= 0 ? 'Vagas esgotadas' : (VAGAS === 1 ? 'Resta' : 'Restam');
-    document.getElementById('vg-sub').textContent = VAGAS <= 0 ? 'todas as vagas foram preenchidas' : (LIMITE >= 70 ? 'são as últimas vagas' : 'das ' + LIMITE + ' vagas');
+    document.getElementById('vg-sub').textContent = VAGAS <= 0 ? 'todas as vagas foram preenchidas' : (LIMITE >= 80 ? 'são as últimas vagas' : 'das ' + LIMITE + ' vagas');
     const le = document.getElementById('lim-eyebrow'); if (le) le.textContent = VAGAS <= 0 ? 'vagas esgotadas' : limTxt();
     if (window.shareMsg) shareMsg();
   }
