@@ -1064,4 +1064,86 @@ route();
   }));
 })();
 </script>
+<!-- VÍDEOS CURTOS: cada Short no cartão da sua aula, na página inicial -->
+<style>
+.ct { display: grid; grid-template-columns: 150px 1fr; gap: 14px; align-items: center; background: var(--soft); border-radius: 12px; padding: 10px; }
+.ct-frame { position: relative; aspect-ratio: 9/16; border-radius: 10px; overflow: hidden; background: #0A1424; }
+.ct-frame .cap { position: absolute; inset: 0; background: center/cover no-repeat; transform: scale(1.35); transition: opacity .4s; }
+.ct-frame .yt, .ct-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.ct-frame .shield { position: absolute; inset: 0; z-index: 2; border: 0; padding: 0; background: transparent; cursor: pointer; }
+.ct-frame .play { position: absolute; z-index: 3; inset: 0; margin: auto; width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,.94); color: #14233C; display: grid; place-items: center; font-size: 18px; pointer-events: none; }
+.ct-frame .mudo { position: absolute; z-index: 3; left: 6px; right: 6px; bottom: 6px; text-align: center; font: 700 11.5px var(--text); color: #14233C; background: rgba(255,255,255,.94); border-radius: 99px; padding: 6px 4px; pointer-events: none; }
+.ct-frame .bar { position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: 3px; background: rgba(255,255,255,.25); }
+.ct-frame .bar i { display: block; height: 100%; width: 0; background: var(--lampada); }
+.ct.tocando .play, .ct.som .mudo { display: none; }
+.ct.tocando .cap { opacity: 0; }
+.ct .eyebrow { color: var(--accent); font-size: 11px; }
+.ct h4 { margin: 4px 0 6px; font-family: var(--display); font-size: 17px; line-height: 1.2; }
+.ct p { margin: 0; font-size: 13.5px; color: var(--muted); }
+.ct .full { margin-top: 10px; font: 700 13px var(--display); padding: 7px 10px; }
+@media (min-width: 860px) { .ct { grid-template-columns: 170px 1fr; } }
+</style>
+<script>
+(function(){
+  var CURTOS = {
+    'aula-1': {id:'vbtSQrvTa4M', titulo:'O desafio do orvalho'},
+    'aula-2': {id:'Zs6VVLj5dds', titulo:'O presente que virou sentença'},
+    'aula-3': {id:'uK7EKaeDm-Y', titulo:'A escolha mais arriscada de Rute'},
+    'aula-4': {id:'HhQW303xfHo', titulo:'A fuga que custou a liberdade de José'}
+  };
+  var economia = (navigator.connection && navigator.connection.saveData) || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var players = [], atual = null, apiPedida = false, fila = [];
+  function api(cb){ if (window.YT && YT.Player) return cb(); fila.push(cb); if (apiPedida) return; apiPedida = true;
+    window.onYouTubeIframeAPIReady = function(){ fila.splice(0).forEach(function(f){ f(); }); };
+    var s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s); }
+  function montar(card, v){
+    var box = document.createElement('div'); box.className = 'ct';
+    box.innerHTML = '<div class="ct-frame"><span class="cap"></span><div class="yt"></div><span class="bar"><i></i></span><button class="shield" type="button"></button><span class="play">▶</span><span class="mudo">🔇 Toque para ouvir</span></div>'
+      + '<div><span class="eyebrow">Vídeo curto</span><h4></h4><p>Um vídeo curto para despertar a pergunta antes da aula.</p></div>';
+    box.querySelector('.cap').style.backgroundImage = 'url(https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg)';
+    box.querySelector('h4').textContent = v.titulo;
+    box.querySelector('.shield').setAttribute('aria-label', 'Assistir com som: ' + v.titulo);
+    var ref = card.querySelector('.ref'); ref.insertAdjacentElement('afterend', box);
+    var st = { box: box, v: v, p: null, pronto: false, som: false, usuarioPausou: false };
+    players.push(st);
+    box.querySelector('.shield').onclick = function(){ tocar(st, true); };
+    if (!economia) new IntersectionObserver(function(es){ es.forEach(function(e){
+      if (e.intersectionRatio >= .6 && !st.usuarioPausou) { if (!atual || atual === st || !atual.som) tocar(st, false); }
+      else if (e.intersectionRatio < .2 && st.pronto) st.p.pauseVideo();
+    }); }, { threshold: [0, .2, .6] }).observe(box);
+  }
+  function tocar(st, comSom){
+    players.forEach(function(o){ if (o !== st && o.pronto) o.p.pauseVideo(); });
+    atual = st;
+    if (st.pronto) {
+      if (comSom && st.som && st.p.getPlayerState() === 1) { st.p.pauseVideo(); st.usuarioPausou = true; return; }
+      if (comSom) { st.som = true; st.box.classList.add('som'); st.p.unMute(); st.p.setVolume(100); }
+      st.usuarioPausou = false; st.p.playVideo(); return;
+    }
+    if (st.criando) return; st.criando = true;
+    if (comSom) { st.som = true; st.box.classList.add('som'); }
+    api(function(){
+      st.p = new YT.Player(st.box.querySelector('.yt'), { host: 'https://www.youtube-nocookie.com', videoId: st.v.id,
+        playerVars: { autoplay: 1, mute: st.som ? 0 : 1, playsinline: 1, controls: 0, rel: 0, modestbranding: 1, iv_load_policy: 3, fs: 0, disablekb: 1, loop: 1, playlist: st.v.id },
+        events: {
+          onReady: function(){ st.pronto = true; if (st.som) st.p.unMute(); else st.p.mute(); if (atual === st) st.p.playVideo();
+            setTimeout(function(){ if (st.som && st.p.getPlayerState() !== 1) { st.p.mute(); st.p.playVideo(); st.som = false; st.box.classList.remove('som'); } }, 1500); },
+          onStateChange: function(e){ st.box.classList.toggle('tocando', e.data === 1 || e.data === 3 || (e.data === 2 && st.som)); }
+        } });
+      setInterval(function(){ if (st.pronto && st.p.getDuration) st.box.querySelector('.bar i').style.width = (100 * st.p.getCurrentTime() / (st.p.getDuration() || 1)) + '%'; }, 250);
+    });
+  }
+  function injetar(){
+    var cards = document.querySelectorAll('#cards .card');
+    cards.forEach(function(card){
+      if (card.querySelector('.ct')) return;
+      var a = card.querySelector('a[href^="#aula-"]'); if (!a) return;
+      var v = CURTOS[a.getAttribute('href').slice(1)]; if (v) montar(card, v);
+    });
+  }
+  var alvo = document.getElementById('cards');
+  if (alvo) { new MutationObserver(function(){ players = players.filter(function(o){ return document.contains(o.box); }); injetar(); }).observe(alvo, { childList: true }); injetar(); }
+})();
+</script>
+
 </body></html>
