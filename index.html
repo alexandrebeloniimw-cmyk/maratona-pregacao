@@ -289,7 +289,7 @@ body:not(.sub) main.wrap, body:not(.sub) nav.tabs .wrap, body:not(.sub) .foot .w
       <div><dt>Carga horária</dt><dd>10 horas</dd></div>
       <div><dt>Professores</dt><dd>Alexandre Beloni<br>Cássio Motta<br>Alexander Pereira</dd></div>
       <div><dt>Secretaria</dt><dd>Luciano Santos<br>Anna Karoline<br>Cíntia Zanella</dd></div>
-      <div><dt>Certificado</dt><dd>Sim, para quem concluir</dd></div>
+      <div><dt>Certificado</dt><dd>Sim, de participação</dd></div>
       <div><dt>Investimento</dt><dd>Gratuito</dd></div>
     </dl>
   </div>
@@ -313,7 +313,7 @@ body:not(.sub) main.wrap, body:not(.sub) nav.tabs .wrap, body:not(.sub) .foot .w
       <ul class="duvida">
         <li><b>Não precisa ter formação em teologia</b>Basta gostar de estudar a Bíblia e querer pregar ou ensinar com mais segurança. O caminho é apresentado do começo.</li>
         <li><b>Cabe na rotina</b>São 70 minutos de aula às 20h, de segunda a quinta, e cerca de 1 hora por dia para leitura e tarefa.</li>
-        <li><b>Nada a pagar</b>A inscrição, as aulas, a apostila e o certificado de quem concluir são gratuitos.</li>
+        <li><b>Nada a pagar</b>A inscrição, as aulas, a apostila e o certificado de participação são gratuitos.</li>
         <li><b>Você não estuda sozinho</b>A turma tem um grupo para avisos e dúvidas, e o professor avalia o esboço que você entregar no fim.</li>
       </ul>
     </div>
@@ -393,14 +393,14 @@ body:not(.sub) main.wrap, body:not(.sub) nav.tabs .wrap, body:not(.sub) .foot .w
 
     <div class="sec">
       <span class="eyebrow">Certificado</span>
-      <h2>Certificado de conclusão de 10 horas</h2>
+      <h2>Certificado de participação de 10 horas</h2>
       <div class="cert">
         <div>
-          <p style="margin-top:0">Quem concluir a Maratona recebe um certificado de <b>10 horas</b>, emitido por <b>Alexandre Fonseca do Prado</b>, com data de 8 de janeiro de 2027.</p>
+          <p style="margin-top:0">Quem cumprir as regras de presença e tarefas recebe um certificado de <b>participação</b> de <b>10 horas</b>, emitido por <b>Alexandre Fonseca do Prado</b>, com data de 8 de janeiro de 2027.</p>
           <p style="margin-bottom:0">Ele pode ser apresentado como comprovante por quem precisa cumprir <b>atividades complementares ou curriculares</b>. A aceitação e a contagem das horas dependem das regras da sua instituição; confira com ela antes.</p>
         </div>
         <div>
-          <span class="eyebrow" style="color:var(--accent)">Para concluir</span>
+          <span class="eyebrow" style="color:var(--accent)">Para receber o certificado</span>
           <ul>
             <li>Participar ao vivo de pelo menos 3 das 4 aulas.</li>
             <li>Entregar as tarefas no prazo, incluindo o esboço final até sexta, 8/1, às 12h.</li>
@@ -1046,7 +1046,7 @@ route();
 (function () {
   const URL_ = 'https://alexandrebeloniimw-cmyk.github.io/maratona-pregacao/';
   window.shareMsg = function () {
-  const MSG = '*MARATONA PREGAÇÃO BÍBLICA*\nLer, interpretar e pregar as histórias do Antigo Testamento\n\nCurso online e gratuito, ao vivo pelo Google Meet\n📅 4 a 7 de janeiro de 2027, das 20h às 21h10\n📖 Juízes 6 · Gênesis 37 · Rute 1 · Gênesis 39\n🎓 ' + (VAGAS !== null && VAGAS <= 0 ? 'Vagas esgotadas' : limTxt().replace(/^./, c => c.toUpperCase())) + ', com certificado para quem concluir\n\nInscrição: ' + URL_;
+  const MSG = '*MARATONA PREGAÇÃO BÍBLICA*\nLer, interpretar e pregar as histórias do Antigo Testamento\n\nCurso online e gratuito, ao vivo pelo Google Meet\n📅 4 a 7 de janeiro de 2027, das 20h às 21h10\n📖 Juízes 6 · Gênesis 37 · Rute 1 · Gênesis 39\n🎓 ' + (VAGAS !== null && VAGAS <= 0 ? 'Vagas esgotadas' : limTxt().replace(/^./, c => c.toUpperCase())) + ', com certificado de participação\n\nInscrição: ' + URL_;
   ['sh-wa', 'sh-wa-top'].forEach(id => { const wa = document.getElementById(id); if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(MSG); });
   };
   shareMsg();
