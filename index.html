@@ -1146,4 +1146,315 @@ route();
 })();
 </script>
 
+<!-- APP CELULAR: abas na base, acordeões, aulas deslizáveis, botões fixos (só até 859px de largura; o computador fica como está) -->
+<style>
+.mbar, .fab-insc, .fab-top, .m-only, .acc-h, .vmodal { display: none; }
+@media (max-width: 859px) {
+  body.app { padding-bottom: calc(130px + env(safe-area-inset-bottom, 0px)); }
+  body.app nav.tabs { display: none; }
+  body.app .reader { top: calc(env(safe-area-inset-top, 0px) + 6px); }
+  body.app main { padding-block: 14px 24px; }
+  body.app .m-only { display: block; }
+  /* topo enxuto no Início */
+  body.app:not(.sub) .hero { padding-top: calc(env(safe-area-inset-top, 0px) + 18px); padding-bottom: 18px; }
+  body.app .hero .facts, body.app .hero .trail { display: none; }
+  body.app:not(.sub) .hero .grid-hero > div:first-child { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  body.app:not(.sub) .hero .grid-hero > div:first-child > * { grid-column: 1 / -1; margin: 0; }
+  body.app:not(.sub) .hero .grid-hero > div:first-child > .eyebrow { order: 1; }
+  body.app:not(.sub) .hero h1 { order: 2; font-size: clamp(34px, 10.5vw, 46px); margin: 2px 0 0 !important; }
+  body.app:not(.sub) .hero .grid-hero > div:first-child > p:not(.grupo-aviso) { order: 3; font-size: 16px; }
+  body.app:not(.sub) .hero .m-when { order: 4; display: flex; flex-wrap: wrap; gap: 4px 12px; font-family: var(--display); font-weight: 700; font-size: 15px; margin-top: 4px !important; }
+  body.app:not(.sub) .hero .m-when span { white-space: nowrap; }
+  body.app:not(.sub) .hero .vagas-box { order: 5; grid-column: auto; display: flex; gap: 10px; padding: 10px 12px; border-radius: 14px; align-items: center; }
+  body.app:not(.sub) .hero .vagas-box[hidden] { display: none; }
+  body.app:not(.sub) .hero .vagas-box b { font-size: 40px; }
+  body.app:not(.sub) .hero .vg-lbl { font-size: 12px; } body.app:not(.sub) .hero .vg-sub { font-size: 13.5px; line-height: 1.25; }
+  body.app:not(.sub) .hero .count { order: 6; grid-column: auto; margin: 0; }
+  body.app:not(.sub) .hero .vagas-box[hidden] + p + p + .count { grid-column: 1 / -1; }
+  body.app:not(.sub) .hero .count-box { display: flex; gap: 10px; padding: 10px 12px; width: 100%; height: 100%; }
+  body.app:not(.sub) .hero .count-box b { font-size: 40px; }
+  body.app:not(.sub) .hero .count-lbl { font-size: 11px; } body.app:not(.sub) .hero .count-sub { font-size: 13.5px; line-height: 1.25; }
+  body.app:not(.sub) .hero .count-when { display: none; }
+  body.app:not(.sub) .hero .cta { order: 7; margin-top: 4px !important; }
+  body.app:not(.sub) .hero .cta .btn.big { flex: 1 1 100%; justify-content: center; font-size: 19px; padding: 15px; }
+  body.app:not(.sub) .hero .cta > span#vagas-hero { display: none; }
+  body.app:not(.sub) .hero .grupo-aviso { order: 8; font-size: 13.5px; padding: 8px 12px; color: var(--band-fg); }
+  body.app.m-pre .now { display: none; }
+  body.app.sub .hero .m-when { display: none; }
+  /* cada aba mostra só a sua parte */
+  body.app #v-inicio { display: flex; flex-direction: column; }
+  body.app #v-inicio > .sec { border-top: 0; padding-block: 8px 10px; }
+  body.app #v-inicio > .sec > h2 { margin-bottom: 10px; }
+  body.app[data-tab="inicio"] #v-inicio > :not([data-tab~="inicio"]),
+  body.app[data-tab="aulas"] #v-inicio > :not([data-tab~="aulas"]),
+  body.app[data-tab="tarefas"] #v-inicio > :not([data-tab~="tarefas"]),
+  body.app[data-tab="inscricao"] #v-inicio > :not([data-tab~="inscricao"]) { display: none; }
+  /* acordeões */
+  body.app .has-acc > .eyebrow, body.app .has-acc > h2 { display: none; }
+  body.app .acc-h { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; text-align: left; background: var(--card); color: var(--fg); border: 1px solid var(--line); border-left: 5px solid var(--lampada); border-radius: 12px; padding: 14px 14px; font: inherit; cursor: pointer; }
+  body.app .acc-h b { display: block; font-family: var(--display); font-size: 17px; line-height: 1.2; }
+  body.app .acc-h small { display: block; color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+  body.app .acc-h i { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--soft); position: relative; transition: transform .2s; }
+  body.app .acc-h i::before { content: ""; position: absolute; left: 10px; top: 8px; width: 8px; height: 8px; border-right: 2.5px solid var(--fg); border-bottom: 2.5px solid var(--fg); transform: rotate(45deg); }
+  body.app .acc.open > .acc-h i { transform: rotate(180deg); }
+  body.app .acc.open > .acc-h { border-radius: 12px 12px 0 0; }
+  body.app .acc > .acc-b { display: none; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 12px 12px; padding: 14px; }
+  body.app .acc.open > .acc-b { display: block; }
+  body.app .acc-b .m-hide { display: none; }
+  body.app .acc-b > p:first-child { margin-top: 0; }
+  body.app .bv { padding: 14px; gap: 10px; margin-bottom: 14px; }
+  body.app .bv img { width: 64px; height: 64px; }
+  body.app .bv blockquote { font-size: 15.5px; line-height: 1.5; }
+  body.app .lead { font-size: 17px; }
+  /* atalhos */
+  body.app .m-short { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 4px 0 6px; }
+  body.app .m-short a { display: grid; gap: 2px; text-decoration: none; color: var(--fg); background: var(--soft); border-radius: 12px; padding: 12px; font-family: var(--display); font-weight: 800; font-size: 15px; line-height: 1.2; }
+  body.app .m-short a small { font-family: var(--text); font-weight: 400; color: var(--muted); font-size: 12.5px; }
+  body.app .m-short a span { font-size: 20px; }
+  .facts-l { margin: 0; display: grid; }
+  .facts-l div { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .facts-l div:last-child { border-bottom: 0; }
+  .facts-l dt { color: var(--muted); } .facts-l dd { margin: 0; font-family: var(--display); font-weight: 700; text-align: right; }
+  /* aulas deslizáveis */
+  body.app .sec[data-tab~="aulas"] > .card:not(.m-only) { display: none; }
+  body.app #cards { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 4px 16px 10px; scroll-padding: 0 16px; scrollbar-width: none; overscroll-behavior-x: contain; align-items: flex-start; }
+  body.app #cards::-webkit-scrollbar { display: none; }
+  body.app #cards > .card { display: grid; flex: 0 0 86%; scroll-snap-align: start; align-content: start; }
+  body.app #cards .ct { grid-template-columns: 112px 1fr; gap: 10px; padding: 8px; }
+  body.app #cards .ct h4 { font-size: 15px; } body.app #cards .ct p { font-size: 12.5px; }
+  body.app #cards .card .acts .btn { font-size: 14px; padding: 9px 12px; }
+  body.app .m-acts { display: flex !important; flex-wrap: wrap; gap: 8px; }
+  body.app .m-acts .btn { font-size: 14px; padding: 9px 12px; }
+  body.app .m-dots { display: flex; justify-content: center; gap: 8px; margin: 4px 0 2px; }
+  body.app .m-dots button { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 0; background: var(--line); cursor: pointer; }
+  body.app .m-dots button.on { background: var(--lampada); width: 24px; border-radius: 99px; }
+  body.app .m-hint { text-align: center; font-size: 13px; color: var(--muted); margin: 2px 0 0; }
+  /* tarefas em cartões */
+  body.app .sched, body.app .sched tbody { min-width: 0; display: grid; gap: 10px; }
+  body.app .sched thead { display: none; }
+  body.app .sched tr { display: grid; background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--caminho); border-radius: 12px; padding: 10px 12px; }
+  body.app .sched td { border: 0; padding: 2px 0; }
+  body.app .sched td.due::before { content: "Entrega até "; font-weight: 400; color: var(--muted); }
+  body.app .tw { overflow: visible; }
+  /* inscrição */
+  body.app .m-insc { background: var(--band); color: var(--band-fg); border-radius: 16px; padding: 18px; display: grid !important; gap: 12px; }
+  body.app .m-insc .eyebrow { color: var(--lampada); }
+  body.app .m-insc h2 { margin: 0; font-size: 26px; color: #fff; }
+  body.app .m-insc .vg { display: flex; align-items: center; gap: 14px; }
+  body.app .m-insc .vg b { font-family: var(--display); font-weight: 800; font-size: 56px; line-height: 1; color: var(--lampada); }
+  body.app .m-insc .vg span { display: grid; } body.app .m-insc .vg .l { font-family: var(--display); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: 13px; color: var(--lampada); } body.app .m-insc .vg .s { font-family: var(--display); font-weight: 700; }
+  body.app .m-insc .btn.big { justify-content: center; font-size: 19px; }
+  body.app .m-insc p { margin: 0; color: var(--band-muted); font-size: 15px; }
+  /* barra de abas na base */
+  body.app .mbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--bg); border-top: 1px solid var(--line); padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -6px 20px rgba(20,35,60,.10); }
+  body.app .mbar a { display: grid; justify-items: center; gap: 2px; text-decoration: none; color: var(--muted); font-family: var(--display); font-weight: 700; font-size: 11.5px; padding: 4px 0; border-radius: 12px; position: relative; }
+  body.app .mbar a svg { width: 24px; height: 24px; }
+  body.app .mbar a[aria-current="page"] { color: var(--fg); }
+  body.app .mbar a[aria-current="page"] svg { background: var(--lampada); color: #14233C; border-radius: 99px; padding: 2px 14px; width: 52px; box-sizing: content-box; height: 22px; margin: 0 -14px; }
+  body.app .mbar a.mid { color: var(--fg); }
+  body.app .mbar a.mid svg, body.app .mbar a.mid[aria-current="page"] svg { width: 26px; height: 26px; padding: 12px; margin: -26px 0 0; box-sizing: content-box; border-radius: 50%; background: var(--caminho); color: #fff; border: 4px solid var(--bg); box-shadow: 0 4px 14px rgba(15,110,110,.35); }
+  body.app .mbar a.mid[aria-current="page"] svg { background: var(--lampada); color: #14233C; }
+  body.app .mbar a.mid .qt { position: absolute; top: -30px; right: calc(50% - 38px); background: var(--lampada); color: #14233C; font: 800 11px var(--display); border-radius: 99px; padding: 2px 6px; border: 2px solid var(--bg); }
+  body.app .mbar a .lk { position: absolute; top: 0; right: calc(50% - 22px); font-size: 10px; }
+  /* botões fixos */
+  body.app .fab-insc { display: inline-flex; position: fixed; z-index: 19; left: 16px; bottom: calc(78px + env(safe-area-inset-bottom, 0px)); align-items: center; gap: 8px; background: var(--lampada); color: #14233C; text-decoration: none; font-family: var(--display); font-weight: 800; letter-spacing: .06em; font-size: 15px; padding: 12px 18px; border-radius: 99px; box-shadow: 0 6px 18px rgba(0,0,0,.25); transition: opacity .2s, transform .2s; }
+  body.app .fab-insc small { font-weight: 700; letter-spacing: 0; font-size: 12px; opacity: .85; }
+  body.app .fab-top { display: grid; place-items: center; position: fixed; z-index: 19; right: 16px; bottom: calc(78px + env(safe-area-inset-bottom, 0px)); width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--fg); box-shadow: 0 6px 18px rgba(0,0,0,.18); cursor: pointer; transition: opacity .2s, transform .2s; }
+  body.app .fab-insc.esc, body.app .fab-top.esc { opacity: 0; transform: translateY(14px); pointer-events: none; }
+  /* janela do vídeo introdutório */
+  body.app .vmodal { position: fixed; inset: 0; z-index: 40; background: rgba(8,14,26,.92); display: grid; place-items: center; padding: 16px; }
+  body.app .vmodal[hidden] { display: none; }
+  body.app .vmodal .vm { width: 100%; max-width: 720px; display: grid; gap: 10px; }
+  body.app .vmodal .vm-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: #fff; font-family: var(--display); font-weight: 800; }
+  body.app .vmodal .vm-top button { background: #fff; color: #14233C; border: 0; border-radius: 99px; padding: 8px 14px; font: 700 14px var(--display); cursor: pointer; }
+  body.app .vmodal .vm-f { position: relative; aspect-ratio: 16/9; background: #000; border-radius: 12px; overflow: hidden; }
+  body.app .vmodal iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+}
+@media (min-width: 860px) { .m-only { display: none !important; } }
+</style>
+<nav class="mbar" id="mbar" aria-label="Seções da página"></nav>
+<a class="fab-insc esc" id="fab-insc" href="https://docs.google.com/forms/d/e/1FAIpQLScLAbdqZCOQMquN2UOJjT8Uoe8z-fHMR6cY93WG4knj-tzdFQ/viewform" target="_blank" rel="noopener">INSCRIÇÃO <small id="fab-sub">gratuita</small></a>
+<button class="fab-top esc" id="fab-top" type="button" aria-label="Voltar ao topo" title="Voltar ao topo"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l6-6 6 6"/></svg></button>
+<div class="vmodal" id="vmodal" hidden role="dialog" aria-modal="true" aria-label="Vídeo introdutório"><div class="vm"><div class="vm-top"><span id="vm-t"></span><button type="button" id="vm-x">Fechar ✕</button></div><div class="vm-f" id="vm-f"></div></div></div>
+<script>
+(function () {
+  var MQ = matchMedia('(max-width: 859px)');
+  var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScLAbdqZCOQMquN2UOJjT8Uoe8z-fHMR6cY93WG4knj-tzdFQ/viewform';
+  var MINHAS = ['aulas', 'tarefas', 'inscricao'];
+  var ini = document.getElementById('v-inicio');
+  var secs = Array.prototype.slice.call(ini.querySelectorAll(':scope > .sec'));
+  function porTitulo(t) { return secs.find(function (s) { var h = s.querySelector(':scope > h2'); return h && h.textContent.indexOf(t) >= 0; }); }
+  var S = { sobre: porTitulo('Um caminho'), turma: document.getElementById('turma'), aulas: porTitulo('Uma abertura'), met: porTitulo('Como você'),
+    tar: porTitulo('Uma tarefa'), cert: porTitulo('Certificado'), grupo: porTitulo('Grupo da turma'), share: document.getElementById('compartilhar'), prof: document.getElementById('professores') };
+  function el(html) { var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
+  // ordem e aba de cada parte (só vale no celular)
+  function marca(node, tab, ordem) { if (!node) return; node.setAttribute('data-tab', tab); node.style.order = ordem; }
+  // acordeão: no computador o botão some e o conteúdo fica igual
+  function acc(sec, nodes, titulo, sub, inteira) {
+    var box = document.createElement('div'); box.className = 'acc';
+    var h = document.createElement('button'); h.type = 'button'; h.className = 'acc-h'; h.setAttribute('aria-expanded', 'false');
+    h.innerHTML = '<span><b></b>' + (sub ? '<small></small>' : '') + '</span><i aria-hidden="true"></i>';
+    h.querySelector('b').textContent = titulo; if (sub) h.querySelector('small').textContent = sub;
+    var b = document.createElement('div'); b.className = 'acc-b';
+    nodes[0].before(box); box.append(h, b); nodes.forEach(function (n) { b.append(n); });
+    if (inteira) sec.classList.add('has-acc');
+    h.onclick = function () { var o = box.classList.toggle('open'); h.setAttribute('aria-expanded', o); if (o) setTimeout(function () { h.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 30); };
+  }
+  function filhos(sec) { return Array.prototype.slice.call(sec.children).filter(function (n) { return !(n.matches('.eyebrow:first-child') || n.tagName === 'H2'); }); }
+
+  // Início
+  var sobreRest = Array.prototype.slice.call(S.sobre.querySelectorAll(':scope > .lead ~ *'));
+  if (sobreRest.length) { sobreRest.forEach(function (n) { if (n.classList.contains('eyebrow')) n.classList.add('m-hide'); }); acc(S.sobre, sobreRest, 'Se você ainda está pensando se participa', '4 respostas rápidas', false); }
+  marca(S.sobre, 'inicio', 1);
+  var atalhos = el('<div class="sec m-only"><div class="m-short">'
+    + '<a href="#aulas"><span>📖</span>As 4 aulas<small>Vídeos, resumo e esboço</small></a>'
+    + '<a href="#tarefas"><span>✅</span>Tarefas e prazos<small>Uma por noite</small></a>'
+    + '<a href="#inscricao"><span>👥</span>Inscritos<small>Procure seu nome na turma</small></a>'
+    + '<a href="#arquivos"><span>🔒</span>Arquivos<small>Somente para inscritos</small></a></div></div>');
+  ini.append(atalhos); marca(atalhos, 'inicio', 2);
+  var facts = document.querySelector('.hero .facts');
+  var dados = el('<div class="sec m-only has-acc"></div>'); var dl = facts.cloneNode(true); dl.className = 'facts-l'; dl.removeAttribute('aria-label');
+  dados.append(dl); ini.append(dados); acc(dados, [dl], 'Dados do curso', 'Datas, horário, formato e carga horária', true); marca(dados, 'inicio', 3);
+  if (S.met) { acc(S.met, filhos(S.met), 'Como você vai aprender', 'Metodologia em 6 pontos', true); marca(S.met, 'inicio', 4); }
+  if (S.cert) { acc(S.cert, filhos(S.cert), 'Certificado de participação', '10 horas · quem recebe e o que é preciso', true); marca(S.cert, 'inicio', 5); }
+  if (S.prof) {
+    var sec = el('<div class="card m-only"><div class="prof-head"><h3>Secretaria</h3></div><ul><li>Luciano Santos</li><li>Anna Karoline</li><li>Cíntia Zanella</li></ul></div>');
+    S.prof.querySelector('.prof').append(sec);
+    acc(S.prof, filhos(S.prof), 'Professores e secretaria', 'Fotos e formação', true); marca(S.prof, 'inicio', 6);
+  }
+  if (S.share) { acc(S.share, filhos(S.share), 'Compartilhe a Maratona', 'WhatsApp, Instagram ou link', true); marca(S.share, 'inicio', 7); }
+
+  // Aulas
+  marca(S.aulas, 'aulas', 1);
+  S.aulas.querySelector('#cards').insertAdjacentHTML('afterend', '<div class="m-dots m-only" id="m-dots"></div><p class="m-hint m-only">Deslize para o lado para ver as outras aulas →</p>');
+  var abCard = S.aulas.querySelector(':scope > .card');
+
+  // Tarefas
+  marca(S.tar, 'tarefas', 1);
+  var mat = el('<div class="sec m-only"><div class="card"><span class="eyebrow" style="color:var(--accent)">Para as tarefas</span><h3>Apostila e ficha de análise</h3><p class="note" style="margin:0">A ficha abre na segunda, 4/1, às 12h, e a apostila completa na quinta, 7/1, às 12h. Só para inscritos.</p><div class="acts"><a class="btn primary" href="#materiais">Ver materiais</a></div></div></div>');
+  ini.append(mat); marca(mat, 'tarefas', 2);
+
+  // Inscrição / turma
+  var insc = el('<div class="sec m-only"><div class="m-insc"><span class="eyebrow">Inscrição gratuita</span><h2>Garanta sua vaga</h2>'
+    + '<div class="vg" id="mi-vg"><b id="mi-n"></b><span><span class="l" id="mi-l"></span><span class="s" id="mi-s"></span></span></div>'
+    + '<a class="btn go big" href="' + FORM + '" target="_blank" rel="noopener">INSCRIÇÃO</a>'
+    + '<p>4 a 7 de janeiro de 2027 · 20h às 21h10 · Google Meet · com certificado</p></div></div>');
+  ini.append(insc); marca(insc, 'inscricao', 2);
+  marca(S.turma, 'inscricao', 1); marca(S.grupo, 'inscricao', 3);
+
+  // data e hora no topo
+  var sub = document.querySelector('.hero .grid-hero > div:first-child > p');
+  sub.insertAdjacentHTML('afterend', '<div class="m-when m-only"><span>📅 4 a 7 de janeiro de 2027</span><span>🕗 20h às 21h10</span><span>💻 Google Meet</span></div>');
+
+  // barra de abas
+  var IC = {
+    inicio: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+    aulas: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7"/>',
+    tarefas: '<path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',
+    arquivos: '<path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    inscricao: '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+    turma: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>'
+  };
+  function svg(p) { return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>'; }
+  function esgotado() { return typeof VAGAS !== 'undefined' && VAGAS !== null && VAGAS <= 0; }
+  function inscAberta() { return now() < OPEN && !esgotado(); }
+  function barra(tab) {
+    var itens = [['inicio', 'Início', IC.inicio], ['aulas', 'Aulas', IC.aulas], ['inscricao', 'Inscritos', IC.turma], ['tarefas', 'Tarefas', IC.tarefas], ['arquivos', 'Arquivos', IC.arquivos]];
+    var tn = (document.getElementById('turma-n') || {}).textContent || '', qn = (tn.match(/\d+/) || [''])[0];
+    document.getElementById('mbar').innerHTML = itens.map(function (it) {
+      return '<a href="#' + it[0] + '"' + (it[0] === tab ? ' aria-current="page"' : '') + (it[0] === 'inscricao' ? ' class="mid"' : '') + '>' + (it[0] === 'inscricao' && qn ? '<span class="qt">' + qn + '</span>' : '')
+        + (it[0] === 'arquivos' ? '<span class="lk" aria-hidden="true">🔒</span>' : '') + svg(it[2]) + '<span>' + it[1] + '</span></a>';
+    }).join('');
+  }
+
+  // cartões das aulas: abertura como primeiro cartão + Ouvir + vídeo introdutório
+  function cartoes() {
+    var cards = document.getElementById('cards');
+    if (!cards.querySelector('.ab-slide') && abCard) { var c = abCard.cloneNode(true); c.classList.add('m-only', 'ab-slide'); c.style.marginBottom = '0'; cards.prepend(c); }
+    Array.prototype.forEach.call(cards.querySelectorAll('.card'), function (card) {
+      if (card.querySelector('.m-acts')) return;
+      var a = card.querySelector('a[href^="#aula-"], a[href="#abertura"]'); if (!a) return;
+      var id = a.getAttribute('href').slice(1);
+      var v = (typeof VIDEOS !== 'undefined' && VIDEOS[id]) ? VIDEOS[id].youtube : '';
+      var acts = el('<div class="m-acts m-only"></div>');
+      var ouv = el('<button type="button" class="btn">🔊 Ouvir</button>'); ouv.onclick = function () { ouvir(id); }; acts.append(ouv);
+      if (v) { var vb = el('<button type="button" class="btn">▶ Vídeo da história</button>'); vb.onclick = function () { video(v, card.querySelector('h3').textContent); }; acts.append(vb); }
+      card.append(acts);
+    });
+    var n = cards.querySelectorAll(':scope > .card').length, dots = document.getElementById('m-dots');
+    if (dots.children.length !== n) {
+      dots.innerHTML = Array.apply(null, Array(n)).map(function (_, i) { return '<button type="button" aria-label="Cartão ' + (i + 1) + '"></button>'; }).join('');
+      Array.prototype.forEach.call(dots.children, function (b, i) { b.onclick = function () { var k = cards.children[i]; cards.scrollTo({ left: k.offsetLeft - cards.children[0].offsetLeft, behavior: 'smooth' }); }; });
+    }
+    pontos();
+  }
+  function pontos() {
+    var cards = document.getElementById('cards'), dots = document.getElementById('m-dots'); if (!dots.children.length) return;
+    var w = cards.children[0] ? cards.children[0].offsetWidth + 12 : 1, k = Math.round(cards.scrollLeft / w);
+    if (cards.scrollLeft + cards.clientWidth >= cards.scrollWidth - 4) k = dots.children.length - 1;
+    Array.prototype.forEach.call(dots.children, function (b, i) { b.classList.toggle('on', i === k); });
+  }
+  document.getElementById('cards').addEventListener('scroll', function () { requestAnimationFrame(pontos); }, { passive: true });
+
+  // Ouvir: abre a aula e já começa a leitura (no mesmo toque, para o celular permitir a voz)
+  function ouvir(id) {
+    history.pushState(null, '', '#' + id);
+    route(); if (typeof aplicaVagas === 'function') aplicaVagas(); sync(); window.scrollTo(0, 0);
+    var sp = document.getElementById('speak'); if (sp && !sp.hidden) sp.click();
+  }
+  // vídeo introdutório numa janela por cima
+  var vm = document.getElementById('vmodal');
+  function video(id, titulo) {
+    document.getElementById('vm-t').textContent = titulo;
+    document.getElementById('vm-f').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="' + titulo.replace(/"/g, '') + '"></iframe>';
+    vm.hidden = false; document.getElementById('vm-x').focus();
+  }
+  function fecha() { vm.hidden = true; document.getElementById('vm-f').innerHTML = ''; }
+  document.getElementById('vm-x').onclick = fecha;
+  vm.addEventListener('click', function (e) { if (e.target === vm) fecha(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !vm.hidden) fecha(); });
+
+  // botões fixos
+  var fab = document.getElementById('fab-insc'), topo = document.getElementById('fab-top'), heroBtn = document.querySelector('.hero .cta .btn.go'), heroVis = true;
+  if ('IntersectionObserver' in window && heroBtn) new IntersectionObserver(function (es) { heroVis = es[0].isIntersecting; botoes(); }).observe(heroBtn);
+  topo.onclick = function () { window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  function botoes() {
+    var tab = document.body.getAttribute('data-tab');
+    var heroAqui = !document.body.classList.contains('sub') && heroVis;
+    fab.classList.toggle('esc', !(MQ.matches && inscAberta() && tab !== 'inscricao' && !heroAqui));
+    topo.classList.toggle('esc', !(MQ.matches && window.scrollY > 700));
+  }
+  window.addEventListener('scroll', botoes, { passive: true });
+
+  function espelhaVagas() {
+    var box = document.getElementById('vagas-box'), mi = document.getElementById('mi-vg');
+    if (box && !box.hidden) {
+      mi.hidden = false;
+      document.getElementById('mi-n').textContent = esgotado() ? '' : document.getElementById('vg-num').textContent;
+      document.getElementById('mi-l').textContent = document.getElementById('vg-top').textContent;
+      document.getElementById('mi-s').textContent = document.getElementById('vg-sub').textContent;
+      document.getElementById('fab-sub').textContent = (typeof VAGAS !== 'undefined' && VAGAS !== null) ? (VAGAS === 1 ? 'resta 1 vaga' : 'restam ' + VAGAS) : 'gratuita';
+    } else mi.hidden = true;
+  }
+
+  function sync() {
+    var mob = MQ.matches;
+    document.body.classList.toggle('app', mob);
+    document.body.classList.toggle('m-pre', now() < OPEN);
+    var h = (location.hash || '#inicio').slice(1);
+    var tab = MINHAS.indexOf(h) >= 0 ? h : h === 'arquivos' ? 'arquivos' : (h.indexOf('aula-') === 0 || h === 'abertura') ? 'aulas' : h === 'materiais' ? 'tarefas' : 'inicio';
+    document.body.setAttribute('data-tab', tab);
+    if (mob && MINHAS.indexOf(h) >= 0) document.body.classList.add('sub');
+    if (!mob && MINHAS.indexOf(h) >= 0) document.body.classList.remove('sub');
+    barra(tab); cartoes(); espelhaVagas(); botoes();
+  }
+  window.addEventListener('hashchange', sync);
+  MQ.addEventListener ? MQ.addEventListener('change', sync) : MQ.addListener(sync);
+  var ultQ = '';
+  setInterval(function () { espelhaVagas(); botoes(); var q = (document.getElementById('turma-n') || {}).textContent || ''; if (q !== ultQ) { ultQ = q; barra(document.body.getAttribute('data-tab')); } }, 3000);
+  sync();
+})();
+</script>
+<!-- /APP CELULAR -->
+
 </body></html>
