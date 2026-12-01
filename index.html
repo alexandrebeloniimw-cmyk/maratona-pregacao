@@ -136,6 +136,7 @@ td { border-top: 1px solid var(--line); padding: 8px 10px; vertical-align: top; 
 /* article (aula digital) */
 .reader { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 54px); z-index: 4; background: var(--soft); border-radius: 10px; padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 18px; }
 .reader .note { flex: 1 1 180px; }
+.reader select { font: inherit; font-size: 14px; padding: 9px 8px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--bg); color: var(--fg); max-width: 11em; }
 article { min-width: 0; }
 article h2 { font-size: 21px; margin: 26px 0 8px; }
 article h3 { font-size: 17px; color: var(--accent); margin: 18px 0 6px; }
@@ -721,7 +722,7 @@ function renderArticle(sectionId, tplId, head, aula, i) {
   const sec = document.getElementById(sectionId);
   const locked = false;
   sec.innerHTML = `<p style="margin:0"><a href="#inicio">← Voltar às aulas</a></p>${head}` + (locked ? `<p>Este conteúdo abre ${aula ? aula.day.toLowerCase() + ', ' + aula.date : 'segunda, 4/1'}, às 12h.</p>` :
-    (aula ? `<article id="art"></article>` : `<div class="reader"><button class="btn primary" id="speak" type="button">▶ Ouvir</button><button class="btn" id="stop" type="button" hidden>■ Parar</button><span class="note" id="speaknote">Lê o texto em voz alta com a voz do seu aparelho.</span>${btn('Baixar PDF', DATA.pdf.p2)}</div><article id="art"></article>`));
+    (aula ? `<article id="art"></article>` : `<div class="reader"><button class="btn primary" id="speak" type="button">▶ Ouvir</button><button class="btn" id="stop" type="button" hidden>■ Parar</button><select id="ouvvoz" aria-label="Voz" title="Voz"></select><select id="ouvrit" aria-label="Ritmo da leitura" title="Ritmo"><option value="0.95">Calmo</option><option value="1.05">Normal</option><option value="1.2">Animado</option><option value="1.35">Rápido</option></select><span class="note" id="speaknote">Leitura em voz alta. As vozes com ★ são as mais naturais do seu aparelho.</span>${btn('Baixar PDF', DATA.pdf.p2)}</div><article id="art"></article>`));
   if (locked) return;
   const art = document.getElementById('art');
   art.append(document.getElementById(tplId).content.cloneNode(true));
@@ -731,29 +732,179 @@ function renderArticle(sectionId, tplId, head, aula, i) {
   if (!aula) setupSpeech(art);
 }
 const PREVIEW_UNLOCK = PREVIEW;
+const OUVIR = (() => {
+  const MESES = ['', 'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  // abreviação -> [nome, gênero do ordinal (o/a) se for livro numerado]
+  const LIVROS = { Gn: 'Gênesis', Gên: 'Gênesis', Ex: 'Êxodo', Êx: 'Êxodo', Lv: 'Levítico', Nm: 'Números', Dt: 'Deuteronômio', Js: 'Josué', Jz: 'Juízes', Rt: 'Rute', Sm: 'Samuel', Rs: 'Reis', Cr: 'Crônicas', Ed: 'Esdras', Ne: 'Neemias', Et: 'Ester', Jó: 'Jó', Sl: 'Salmo', Pv: 'Provérbios', Ec: 'Eclesiastes', Ct: 'Cantares', Is: 'Isaías', Jr: 'Jeremias', Lm: 'Lamentações', Ez: 'Ezequiel', Dn: 'Daniel', Os: 'Oseias', Jl: 'Joel', Am: 'Amós', Ob: 'Obadias', Jn: 'Jonas', Mq: 'Miqueias', Na: 'Naum', Hc: 'Habacuque', Sf: 'Sofonias', Ag: 'Ageu', Zc: 'Zacarias', Ml: 'Malaquias', Mt: 'Mateus', Mc: 'Marcos', Lc: 'Lucas', Jo: 'João', At: 'Atos', Rm: 'Romanos', Co: 'Coríntios', Gl: 'Gálatas', Ef: 'Efésios', Fp: 'Filipenses', Cl: 'Colossenses', Ts: 'Tessalonicenses', Tm: 'Timóteo', Tt: 'Tito', Fm: 'Filemom', Hb: 'Hebreus', Tg: 'Tiago', Pe: 'Pedro', Jd: 'Judas', Ap: 'Apocalipse' };
+  // abreviações que também são palavras comuns: só valem com capítulo.versículo
+  const AMBIGUAS = new Set(['Os', 'Is', 'Am', 'Na', 'Ag', 'Ed', 'Et', 'At', 'Ap', 'Jo', 'Ex', 'Co', 'Pe', 'Ct']);
+  const NOMES = ['Gênesis', 'Êxodo', 'Levítico', 'Números', 'Deuteronômio', 'Josué', 'Juízes', 'Rute', 'Samuel', 'Reis', 'Crônicas', 'Esdras', 'Neemias', 'Ester', 'Jó', 'Salmos', 'Salmo', 'Provérbios', 'Eclesiastes', 'Cantares', 'Isaías', 'Jeremias', 'Lamentações', 'Ezequiel', 'Daniel', 'Oseias', 'Oséias', 'Joel', 'Amós', 'Obadias', 'Jonas', 'Miqueias', 'Miquéias', 'Naum', 'Habacuque', 'Sofonias', 'Ageu', 'Zacarias', 'Malaquias', 'Mateus', 'Marcos', 'Lucas', 'João', 'Atos', 'Romanos', 'Coríntios', 'Gálatas', 'Efésios', 'Filipenses', 'Colossenses', 'Tessalonicenses', 'Timóteo', 'Tito', 'Filemom', 'Hebreus', 'Tiago', 'Pedro', 'Judas', 'Apocalipse'];
+  const FEM = new Set(['Coríntios', 'Tessalonicenses', 'Timóteo', 'Pedro', 'João']); // Primeira (carta) ...
+  const ORD = { o: ['', 'Primeiro', 'Segundo', 'Terceiro'], a: ['', 'Primeira', 'Segunda', 'Terceira'] };
+  const SIGLAS = { ARC: 'Almeida Revista e Corrigida', ARA: 'Almeida Revista e Atualizada', ACF: 'Almeida Corrigida Fiel', NAA: 'Nova Almeida Atualizada', NVI: 'Nova Versão Internacional', NVT: 'Nova Versão Transformadora', NTLH: 'Nova Tradução na Linguagem de Hoje', AT: 'Antigo Testamento', NT: 'Novo Testamento', IWE: 'i dáblio é', IMW: 'i ême dáblio', PDF: 'pê dê éfe', 'PUC-RJ': 'PUC Rio', 'PUC-Rio': 'PUC Rio', 'PUC-SP': 'PUC São Paulo', ABNT: 'á bê ene tê', QR: 'quiú ár' };
+  const MAIUSC = new Set(['SENHOR', 'DEUS', 'JESUS', 'JEOVÁ', 'CRISTO', 'REI', 'AULA', 'HOJE', 'NOVO', 'VOCÊ', 'ATENÇÃO', 'GRÁTIS']);
+  const L = '\\p{L}\\d';
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const ABR = Object.keys(LIVROS).sort((a, b) => b.length - a.length).map(esc).join('|');
+  const NOM = NOMES.slice().sort((a, b) => b.length - a.length).map(esc).join('|');
+  const NUMLIST = '\\d+(?:\\s*[–-]\\s*\\d+)?(?:\\s*,\\s*\\d+(?:\\s*[–-]\\s*\\d+)?)*';
+  const REF = new RegExp(`(^|[^${L}])(?:([123])\\s?)?(${ABR}|${NOM})\\.?\\s?(\\d+)(?:([.:])(${NUMLIST}))?(?:\\s*[–-]\\s*(\\d+)(?![.:]\\d))?(?![${L}])`, 'gu');
+  const lista = arr => arr.length > 1 ? arr.slice(0, -1).join(', ') + ' e ' + arr[arr.length - 1] : arr[0];
+  function versos(txt) {
+    const partes = txt.split(/\s*,\s*/).map(p => p.replace(/\s*[–-]\s*/, ' a '));
+    const plural = partes.length > 1 || /\sa\s/.test(partes[0]);
+    return (plural ? 'versículos ' : 'versículo ') + lista(partes);
+  }
+  function ref(m, pre, n, livro, cap, sep, vs, capFim) {
+    const ehAbr = Object.prototype.hasOwnProperty.call(LIVROS, livro);
+    if (ehAbr && AMBIGUAS.has(livro) && !vs) return m;
+    let nome = ehAbr ? LIVROS[livro] : livro;
+    if (nome === 'Salmos' || nome === 'Salmo') nome = 'Salmo';
+    if (n) {
+      if (!/^(Samuel|Reis|Crônicas|Coríntios|Tessalonicenses|Timóteo|Pedro|João)$/.test(nome)) return m;
+      nome = ORD[FEM.has(nome) ? 'a' : 'o'][+n] + ' ' + nome;
+    }
+    if (nome === 'Salmo') return `${pre}Salmo ${cap}${vs ? ', ' + versos(vs) : ''}${capFim ? ' a ' + capFim : ''}`;
+    if (capFim && !vs) return `${pre}${nome}, capítulos ${cap} a ${capFim}`;
+    if (!vs) return `${pre}${nome}, capítulo ${cap}`;
+    return `${pre}${nome}, capítulo ${cap}, ${versos(vs)}`;
+  }
+  function hora(h, m) {
+    h = +h; m = m ? +m : 0;
+    let t = h === 12 && !m ? 'meio-dia' : h === 0 && !m ? 'meia-noite' : h === 1 ? 'uma hora' : `${h} horas`;
+    if (m) t += ` e ${m}`;
+    return t;
+  }
+  function data(d, mo, a) {
+    d = +d; mo = +mo;
+    return `${d === 1 ? 'primeiro' : d} de ${MESES[mo]}${a ? ' de ' + (a.length === 2 ? '20' + a : a) : ''}`;
+  }
+  const REGRAS = [
+    [/[\u00a0\s]+/g, ' '],
+    [/(\d)\s*ª\s*ed\./g, (m, n) => ({ 1: 'primeira', 2: 'segunda', 3: 'terceira', 4: 'quarta', 5: 'quinta' }[n] || n + 'ª') + ' edição'],
+    [REF, ref],
+    [/\bcaps\.\s*/g, 'capítulos '],
+    [/\bcap\.\s*/g, 'capítulo '],
+    [/\bpp?\.\s*(\d+)\s*[–-]\s*(\d+)/g, 'páginas $1 a $2'],
+    [/\bpp?\.\s*(\d+)/g, 'página $1'],
+    [/\bvv?\.\s*(\d+(?:\s*(?:[–-]|e|,)\s*\d+)+)/g, (m, l) => 'versículos ' + l.replace(/\s*[–-]\s*/g, ' a ').replace(/\s*,\s*/g, ', ')],
+    [/\bv\.\s*(\d+)/g, 'versículo $1'],
+    [/\bed\.\s/g, 'edição '],
+    [/\bvol\.\s*/gi, 'volume '],
+    [/\bséc\.\s*/g, 'século '],
+    [/\bex\.:?\s*/gi, 'por exemplo, '],
+    [/\betc\./g, 'etcétera.'],
+    [/\bobs\.:?\s*/gi, 'observação: '],
+    [/\bProfa?\.\s*/g, m => /a\./.test(m) ? 'Professora ' : 'Professor '],
+    [/\bPra?\.\s*/g, m => /a\./.test(m) ? 'Pastora ' : 'Pastor '],
+    [/\bRev\.\s*/g, 'Reverendo '],
+    [/\bDra?\.\s*/g, m => /a\./.test(m) ? 'Doutora ' : 'Doutor '],
+    [/\bn[º°]\s*/g, 'número '],
+    [/\ba\.\s?C\./g, 'antes de Cristo'],
+    [/\bd\.\s?C\./g, 'depois de Cristo'],
+    [/\b(\d{1,2})h(\d{2})?\b/g, (m, h, mi) => hora(h, mi)],
+    [/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?\b/g, (m, d, mo, a) => (+mo >= 1 && +mo <= 12 && +d >= 1 && +d <= 31) ? data(d, mo, a) : m],
+    [/(\d)\s*[–-]\s*(\d)/g, '$1 a $2'],
+    [/\bFee\b/g, 'Fí'],
+    [/\bStuart\b/g, 'Stiúart'],
+    [/(^|[^\p{L}])(PUC-RJ|PUC-Rio|PUC-SP)(?![\p{L}])/gu, (m, p, s) => p + SIGLAS[s]],
+    [/(^|[^\p{L}])([A-ZÁÉÍÓÚÂÊÔÃÕÇ]{2,})(?![\p{L}])/gu, (m, p, w) => p + (SIGLAS[w] !== undefined ? SIGLAS[w] : (w.length >= 6 || MAIUSC.has(w)) ? w.charAt(0) + w.slice(1).toLowerCase() : w)],
+    [/\s*[()[\]]\s*/g, ', '],
+    [/\s+[–—]\s+/g, ', '],
+    [/\s*[·•|]\s*/g, '. '],
+    [/[“”"«»]/g, ''],
+    [/\s*→\s*/g, ', depois, '],
+    [/\s*\/\s*/g, ' ou '],
+    [/,\s*([.,;:!?])/g, '$1'],
+    [/^\s*,\s*/, ''],
+    [/[,\s]+$/, ''],
+    [/\s{2,}/g, ' ']
+  ];
+  function falar(t) { for (const [re, rep] of REGRAS) t = t.replace(re, rep); return t.trim(); }
+  function frases(t) {
+    // divide em frases curtas: evita cortes do Chrome em falas longas e dá respiro natural
+    const out = [];
+    t.replace(/([.!?;:])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ“"(0-9])/gu, '$1\u0001').split('\u0001').forEach(s => {
+      while (s.length > 220) { const k = s.lastIndexOf(', ', 200); if (k < 60) break; out.push(s.slice(0, k + 1)); s = s.slice(k + 2); }
+      if (s.trim()) out.push(s.trim());
+    });
+    return out;
+  }
+  function nota(v) {
+    let s = 0; const n = v.name;
+    if (/^pt[-_]BR/i.test(v.lang)) s += 100; else if (/^pt/i.test(v.lang)) s += 40; else return -1;
+    if (/natural|neural/i.test(n)) s += 70;
+    if (/online/i.test(n)) s += 40;
+    if (/premium/i.test(n)) s += 60;
+    if (/enhanced|aprimorad|melhorad|avançad/i.test(n)) s += 50;
+    if (/google/i.test(n)) s += 30;
+    if (/francisca|thalita|antonio|luciana|felipe|fernanda|joana|catarina/i.test(n)) s += 10;
+    if (/microsoft (maria|daniel)\b/i.test(n) && !/online|natural/i.test(n)) s -= 20;
+    if (/compact|eloquence|espeak|grandma|grandpa|rocko|shelley|reed|sandy|flo\b|eddy|vovó|vovô/i.test(n)) s -= 60;
+    return s;
+  }
+  function vozes() { return speechSynthesis.getVoices().filter(v => nota(v) >= 0).sort((a, b) => nota(b) - nota(a)); }
+  function natural(v) { return v && /natural|neural|online|premium|enhanced|aprimorad/i.test(v.name); }
+  return { falar, frases, vozes, natural };
+})();
 let speech = null;
 function setupSpeech(art) {
   const go = document.getElementById('speak'), stop = document.getElementById('stop'), note = document.getElementById('speaknote');
-  if (!('speechSynthesis' in window)) { go.hidden = true; note.textContent = 'Seu navegador não tem leitura em voz alta. Tente pelo Chrome ou Safari.'; return; }
-  const blocks = [...art.querySelectorAll('h2, h3, p, li')].filter(el => el.innerText.trim() && !el.closest('.task'));
-  let idx = 0, playing = false;
-  const voice = () => speechSynthesis.getVoices().find(v => /^pt(-|_)BR/i.test(v.lang)) || speechSynthesis.getVoices().find(v => /^pt/i.test(v.lang));
-  function clear() { blocks.forEach(b => b.classList.remove('speaking')); }
-  function next() {
-    clear();
-    if (!playing || idx >= blocks.length) { playing = false; go.textContent = '▶ Ouvir'; stop.hidden = true; idx = idx >= blocks.length ? 0 : idx; return; }
-    const el = blocks[idx]; el.classList.add('speaking'); el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    const u = new SpeechSynthesisUtterance(el.innerText); u.lang = 'pt-BR'; const v = voice(); if (v) u.voice = v; u.rate = 0.95;
-    u.onend = () => { idx++; next(); }; u.onerror = () => { playing = false; clear(); };
-    speechSynthesis.speak(u);
+  const selV = document.getElementById('ouvvoz'), selR = document.getElementById('ouvrit');
+  const S = window.speechSynthesis;
+  if (!S) { go.hidden = true; selV.hidden = selR.hidden = true; note.textContent = 'Seu navegador não tem leitura em voz alta. Tente pelo Chrome ou Safari.'; return; }
+  const guarda = (k, v) => { try { v === undefined ? (v = localStorage.getItem(k)) : localStorage.setItem(k, v); } catch (e) { v = null; } return v; };
+  // monta a fila de falas: títulos com pausa maior, frase em negrito como chamada, tabela lida linha a linha
+  const fila = [];
+  const add = (el, txt, pausa, ritmo) => OUVIR.frases(OUVIR.falar(txt)).forEach((f, k, arr) => fila.push({ el, txt: f, pausa: k === arr.length - 1 ? pausa : 120, ritmo }));
+  [...art.querySelectorAll('h2, h3, p, li, tr')].filter(el => el.innerText.trim() && !el.closest('.task, .lockbox, .esb-cta, thead') && !el.parentElement.closest('h2, h3, p, li, tr')).forEach(el => {
+    if (/^H/.test(el.tagName)) return add(el, el.innerText, 750, 0.94);
+    if (el.tagName === 'TR') {
+      const cab = [...(el.closest('table').querySelectorAll('thead th') || [])].map(th => th.innerText.trim());
+      return add(el, [...el.cells].map((c, k) => { const t = c.innerText.trim(); return k ? (cab[k] ? cab[k].toLowerCase() + ' ' : '') + t : t.replace(/^(\d+)\.\s+/, '$1, '); }).join('; ') + '.', 450, 1);
+    }
+    const b = el.firstElementChild, ini = el.innerText.trim();
+    if (b && /^(B|STRONG)$/.test(b.tagName) && ini.startsWith(b.innerText.trim()) && b.innerText.trim().length < ini.length) {
+      const lead = b.innerText.trim();
+      add(el, lead, 320, 0.96);
+      return add(el, ini.slice(lead.length), el.tagName === 'LI' ? 300 : 480, 1);
+    }
+    add(el, ini, el.tagName === 'LI' ? 300 : 480, 1);
+  });
+  let idx = 0, playing = false, atual = null, timer = 0, lista = [];
+  function preencher() {
+    lista = OUVIR.vozes();
+    if (!lista.length) { selV.hidden = true; return; }
+    const salva = guarda('mpb-voz');
+    selV.innerHTML = lista.map((v, k) => `<option value="${k}">${v.name.replace(/\s*\(.*?\)\s*/g, ' ').replace(/Microsoft|Google|online|natural/gi, '').replace(/\s*[-–]\s*.*$/, '').trim() || v.name}${OUVIR.natural(v) ? ' ★' : ''}</option>`).join('');
+    const k = lista.findIndex(v => v.name === salva);
+    selV.value = k >= 0 ? k : 0;
+    selV.hidden = lista.length < 2;
+  }
+  preencher(); S.addEventListener && S.addEventListener('voiceschanged', preencher);
+  selR.value = guarda('mpb-ritmo') || '1.05';
+  selV.onchange = () => { guarda('mpb-voz', lista[+selV.value] ? lista[+selV.value].name : ''); if (playing) { S.cancel(); clearTimeout(timer); timer = setTimeout(falar, 80); } };
+  selR.onchange = () => { guarda('mpb-ritmo', selR.value); if (playing) { S.cancel(); clearTimeout(timer); timer = setTimeout(falar, 80); } };
+  function clear() { art.querySelectorAll('.speaking').forEach(b => b.classList.remove('speaking')); }
+  function fim() { playing = false; clearTimeout(timer); clear(); go.textContent = '▶ Ouvir'; stop.hidden = true; }
+  function falar() {
+    if (!playing) return;
+    if (idx >= fila.length) { idx = 0; return fim(); }
+    const it = fila[idx];
+    if (!it.el.classList.contains('speaking')) { clear(); it.el.classList.add('speaking'); it.el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+    const u = new SpeechSynthesisUtterance(it.txt), v = lista[+selV.value] || OUVIR.vozes()[0];
+    u.lang = v ? v.lang : 'pt-BR'; if (v) u.voice = v;
+    u.rate = +selR.value * it.ritmo; u.pitch = OUVIR.natural(v) ? 1 : 1.06;
+    u.onend = () => { if (atual !== u || !playing) return; idx++; timer = setTimeout(falar, it.pausa); };
+    u.onerror = e => { if (atual === u && playing && e.error !== 'interrupted' && e.error !== 'canceled') { idx++; timer = setTimeout(falar, 200); } };
+    atual = u; S.speak(u);
   }
   go.onclick = () => {
-    if (playing && !speechSynthesis.paused) { speechSynthesis.pause(); go.textContent = '▶ Continuar'; return; }
-    if (playing && speechSynthesis.paused) { speechSynthesis.resume(); go.textContent = '❚❚ Pausar'; return; }
-    playing = true; go.textContent = '❚❚ Pausar'; stop.hidden = false; speechSynthesis.cancel(); next();
+    if (playing) { playing = false; atual = null; clearTimeout(timer); S.cancel(); go.textContent = '▶ Continuar'; return; }
+    playing = true; go.textContent = '❚❚ Pausar'; stop.hidden = false; S.cancel(); falar();
   };
-  stop.onclick = () => { playing = false; speechSynthesis.cancel(); idx = 0; clear(); go.textContent = '▶ Ouvir'; stop.hidden = true; };
-  speech = () => { playing = false; speechSynthesis.cancel(); clear(); };
+  stop.onclick = () => { atual = null; S.cancel(); idx = 0; fim(); };
+  speech = () => { atual = null; S.cancel(); fim(); };
 }
 const TABS = [['inicio', 'Início'], ['abertura', 'Abertura'], ...A.map(a => [a.id, 'Aula ' + a.n]), ['materiais', 'Materiais'], ['arquivos', 'Arquivos <small>(somente para inscritos)</small>']];
 function route() {
