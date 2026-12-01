@@ -1152,6 +1152,7 @@ route();
 </script>
 
 
+
 <!-- APP CELULAR: abas na base, acordeões, aulas deslizáveis, botões fixos (só até 859px de largura; o computador fica como está) -->
 <style>
 .mbar, .fab-insc, .fab-top, .m-only, .acc-h, .vmodal, .isheet { display: none; }
@@ -1334,7 +1335,17 @@ route();
   var fechado = false; try { fechado = localStorage.getItem('mpb-inst-x') === '1'; } catch (e) {}
   if (instalado() || fechado) inst.hidden = true;
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); pedido = e; });
-  window.addEventListener('appinstalled', function () { inst.hidden = true; });
+  // contagem anônima de instalações: 1 registro por aparelho (sem nome, e-mail ou qualquer dado pessoal)
+  var CONTA = { form: 'https://docs.google.com/forms/d/e/1FAIpQLScP2a_ap0o0Y69hoT1C8i1AbO5hvD4v3w1YctKPEO7_D0sfEA/formResponse', campo: 'entry.1705369065' }; // formResponse do formulário "Maratona · Instalações do app" e o entry.N da pergunta "aparelho"
+  function conta(como) {
+    if (!CONTA.form) return;
+    try { if (localStorage.getItem('mpb-app-contado') === '1') return; localStorage.setItem('mpb-app-contado', '1'); } catch (e) { return; }
+    var tipo = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? 'iPhone' : /Android/.test(ua) ? 'Android' : 'Outro';
+    var d = new URLSearchParams(); d.append(CONTA.campo, tipo + ' · ' + como);
+    fetch(CONTA.form, { method: 'POST', mode: 'no-cors', body: d }).catch(function () { try { localStorage.removeItem('mpb-app-contado'); } catch (e) {} });
+  }
+  window.addEventListener('appinstalled', function () { inst.hidden = true; conta('instalou'); });
+  if (instalado()) conta('abriu o app');
   document.getElementById('inst-x').onclick = function () { inst.hidden = true; try { localStorage.setItem('mpb-inst-x', '1'); } catch (e) {} };
   var sheet = document.getElementById('isheet');
   document.getElementById('is-ok').onclick = function () { sheet.hidden = true; };
