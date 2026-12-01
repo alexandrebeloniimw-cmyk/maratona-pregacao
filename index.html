@@ -3,7 +3,12 @@
 <link rel="canonical" href="https://alexandrebeloniimw-cmyk.github.io/maratona-pregacao/">
 <meta name="theme-color" content="#14233C">
 <link rel="icon" type="image/png" sizes="32x32" href="share/favicon-32.png">
-<link rel="apple-touch-icon" href="share/apple-touch-icon.png">
+<link rel="manifest" href="maratona.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Maratona">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="share/app-icon-180.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Pavimentando o Caminho">
@@ -1146,9 +1151,10 @@ route();
 })();
 </script>
 
+
 <!-- APP CELULAR: abas na base, acordeões, aulas deslizáveis, botões fixos (só até 859px de largura; o computador fica como está) -->
 <style>
-.mbar, .fab-insc, .fab-top, .m-only, .acc-h, .vmodal { display: none; }
+.mbar, .fab-insc, .fab-top, .m-only, .acc-h, .vmodal, .isheet { display: none; }
 @media (max-width: 859px) {
   body.app { padding-bottom: calc(130px + env(safe-area-inset-bottom, 0px)); }
   body.app nav.tabs { display: none; }
@@ -1269,6 +1275,23 @@ route();
   body.app .vmodal .vm-top button { background: #fff; color: #14233C; border: 0; border-radius: 99px; padding: 8px 14px; font: 700 14px var(--display); cursor: pointer; }
   body.app .vmodal .vm-f { position: relative; aspect-ratio: 16/9; background: #000; border-radius: 12px; overflow: hidden; }
   body.app .vmodal iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  /* instalar como aplicativo */
+  body.app .m-inst { display: grid !important; grid-template-columns: 44px 1fr auto; align-items: center; gap: 10px 12px; background: var(--soft); border: 1px solid var(--line); border-left: 5px solid var(--caminho); border-radius: 12px; padding: 10px 12px; margin: 0 0 12px; }
+  body.app .m-inst[hidden] { display: none !important; }
+  body.app .m-inst img { width: 44px; height: 44px; border-radius: 10px; flex: none; }
+  body.app .m-inst div { min-width: 0; line-height: 1.25; }
+  body.app .m-inst b { font-family: var(--display); font-size: 15px; display: block; }
+  body.app .m-inst small { color: var(--muted); font-size: 12.5px; }
+  body.app .m-inst .btn { grid-column: 1 / -1; grid-row: 2; justify-content: center; font-size: 15px; padding: 11px 12px; }
+  body.app .m-inst .x { background: none; border: 0; color: var(--muted); font-size: 18px; padding: 4px; cursor: pointer; flex: none; }
+  body.app .isheet { position: fixed; inset: 0; z-index: 45; background: rgba(8,14,26,.6); display: flex; align-items: flex-end; }
+  body.app .isheet[hidden] { display: none; }
+  body.app .isheet .is { background: var(--bg); color: var(--fg); width: 100%; border-radius: 20px 20px 0 0; padding: 20px 18px calc(20px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 12px; }
+  body.app .isheet h3 { margin: 0; font-size: 21px; display: flex; align-items: center; gap: 12px; }
+  body.app .isheet h3 img { width: 48px; height: 48px; border-radius: 11px; }
+  body.app .isheet ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; font-size: 16px; }
+  body.app .isheet .note { margin: 0; }
+  body.app .isheet .kbd { display: inline-block; border: 1.5px solid var(--line); border-radius: 6px; padding: 0 6px; font-weight: 700; }
 }
 @media (min-width: 860px) { .m-only { display: none !important; } }
 </style>
@@ -1276,6 +1299,7 @@ route();
 <a class="fab-insc esc" id="fab-insc" href="https://docs.google.com/forms/d/e/1FAIpQLScLAbdqZCOQMquN2UOJjT8Uoe8z-fHMR6cY93WG4knj-tzdFQ/viewform" target="_blank" rel="noopener">INSCRIÇÃO <small id="fab-sub">gratuita</small></a>
 <button class="fab-top esc" id="fab-top" type="button" aria-label="Voltar ao topo" title="Voltar ao topo"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l6-6 6 6"/></svg></button>
 <div class="vmodal" id="vmodal" hidden role="dialog" aria-modal="true" aria-label="Vídeo introdutório"><div class="vm"><div class="vm-top"><span id="vm-t"></span><button type="button" id="vm-x">Fechar ✕</button></div><div class="vm-f" id="vm-f"></div></div></div>
+<div class="isheet" id="isheet" hidden role="dialog" aria-modal="true" aria-label="Instalar aplicativo"><div class="is"><h3><img src="share/app-icon-192.png" alt="">Instalar o app da Maratona</h3><div id="is-passos"></div><button type="button" class="btn primary" id="is-ok" style="justify-content:center">Entendi</button></div></div>
 <script>
 (function () {
   var MQ = matchMedia('(max-width: 859px)');
@@ -1301,6 +1325,31 @@ route();
     h.onclick = function () { var o = box.classList.toggle('open'); h.setAttribute('aria-expanded', o); if (o) setTimeout(function () { h.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 30); };
   }
   function filhos(sec) { return Array.prototype.slice.call(sec.children).filter(function (n) { return !(n.matches('.eyebrow:first-child') || n.tagName === 'H2'); }); }
+
+  // instalar como aplicativo (atalho na tela inicial, abre sem a barra do navegador)
+  var inst = el('<div class="m-inst m-only" id="m-inst"><img src="share/app-icon-192.png" alt=""><div><b>Instale o app da Maratona</b><small>Abra direto da tela do celular, como um aplicativo.</small></div><button type="button" class="btn primary" id="inst-go">Instalar aplicativo</button><button type="button" class="x" id="inst-x" aria-label="Agora não">✕</button></div>');
+  ini.append(inst); marca(inst, 'inicio', 0);
+  var pedido = null, ua = navigator.userAgent || '';
+  var instalado = function () { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; };
+  var fechado = false; try { fechado = localStorage.getItem('mpb-inst-x') === '1'; } catch (e) {}
+  if (instalado() || fechado) inst.hidden = true;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); pedido = e; });
+  window.addEventListener('appinstalled', function () { inst.hidden = true; });
+  document.getElementById('inst-x').onclick = function () { inst.hidden = true; try { localStorage.setItem('mpb-inst-x', '1'); } catch (e) {} };
+  var sheet = document.getElementById('isheet');
+  document.getElementById('is-ok').onclick = function () { sheet.hidden = true; };
+  sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.hidden = true; });
+  document.getElementById('inst-go').onclick = function () {
+    if (pedido) { pedido.prompt(); pedido.userChoice.then(function (r) { if (r.outcome === 'accepted') inst.hidden = true; pedido = null; }); return; }
+    var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var dentro = /Instagram|FBAN|FBAV|FB_IAB|Line\//.test(ua);
+    var p = '';
+    if (dentro) p += '<p class="note"><b>Antes:</b> abra esta página no ' + (ios ? 'Safari' : 'Chrome') + ' (toque em <span class="kbd">⋯</span> e em “Abrir no navegador”).</p>';
+    if (ios) p += '<ol><li>No Safari, toque no botão <b>Compartilhar</b> <span class="kbd">⬆︎</span> (na barra de baixo ou de cima).</li><li>Role e toque em <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b>. O ícone da Maratona aparece na sua tela.</li></ol>';
+    else p += '<ol><li>Toque nos três pontinhos <span class="kbd">⋮</span> no canto de cima do Chrome.</li><li>Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li><li>Confirme. O ícone da Maratona aparece na sua tela.</li></ol>';
+    p += '<p class="note">É só um atalho para esta página: não ocupa espaço e não pede nenhuma permissão.</p>';
+    document.getElementById('is-passos').innerHTML = p; sheet.hidden = false;
+  };
 
   // Início
   var sobreRest = Array.prototype.slice.call(S.sobre.querySelectorAll(':scope > .lead ~ *'));
