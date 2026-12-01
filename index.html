@@ -151,6 +151,9 @@ article .meta p { margin: 0 0 8px; }
 .b-sin { background: var(--tinta); color: #fff; } .b-sin .lbl { color: var(--lampada); } .b-sin h2 { color: #fff; }
 .task { border: 2px solid var(--lampada); border-radius: 12px; padding: 16px; margin: 22px 0; display: grid; gap: 8px; }
 .task h2 { margin: 0; font-size: 20px; }
+.arq-head .eyebrow { color: var(--accent); }
+.arq-list { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+nav.tabs a.arq small { font-weight: 500; font-size: 12px; opacity: .8; }
 .lockbox { border: 1px solid var(--line, #d9d4c7); background: var(--soft, rgba(20,35,60,.04)); border-radius: 12px; padding: 16px; margin: 18px 0; display: grid; gap: 8px; }
 .lockbox h3 { margin: 0; font-size: 20px; }
 .lockbox p { margin: 0; }
@@ -452,6 +455,16 @@ body:not(.sub) main.wrap, body:not(.sub) nav.tabs .wrap, body:not(.sub) .foot .w
     </div>
     <p class="note" style="margin-top:16px">As citações bíblicas seguem a Almeida Revista e Corrigida (ARC). A apostila resume ideias de <i>Entendes o que lês?</i>, de Gordon Fee e Douglas Stuart; ela não substitui o livro.</p>
   </section>
+  <section class="view" id="v-arquivos" hidden>
+    <div class="arq-head"><span class="eyebrow">Somente para inscritos</span><h2 style="margin:6px 0 10px">Arquivos</h2></div>
+    <p style="margin:0 0 6px">Aqui ficam, em versão para consulta e sem personalização, os materiais que você recebeu por e-mail. Guarde, releia e, se quiser, compartilhe as artes com quem também prega ou ensina.</p>
+    <div class="lockbox"><span class="eyebrow" style="color:var(--accent)">Acesso com o e-mail da inscrição</span><h3>Abrir a pasta de arquivos</h3><p>A pasta fica no Google Drive e abre apenas para os e-mails da lista de inscrição. Entre na conta Google com o <b>mesmo e-mail que você usou ao se inscrever</b> e toque no botão.</p><div class="acts"><a class="btn primary" href="https://drive.google.com/drive/folders/1c_SvIKJPbKRZrIkY8mFgJSozvSleqFCl" target="_blank" rel="noopener">Abrir a pasta no Google Drive</a></div><p class="note">Se aparecer “Você precisa de permissão”, confira no canto da tela se está no e-mail da inscrição. Se estiver certo, toque em “Solicitar acesso”: a coordenação confere a inscrição e libera.</p></div>
+    <div class="grid">
+      <div class="card"><span class="eyebrow" style="color:var(--accent)">Pasta 1</span><h3>Boas-vindas</h3><ul class="arq-list note"><li>Arte de boas-vindas (imagem e PDF)</li><li>Texto do e-mail de boas-vindas (PDF)</li></ul><div class="acts"><a class="btn" href="https://drive.google.com/drive/folders/1ggm4ObFIBtEp-Wy_wE71dPOvUXdygL2D" target="_blank" rel="noopener">Abrir</a></div></div>
+      <div class="card"><span class="eyebrow" style="color:var(--accent)">Pasta 2</span><h3>Partilhando o pão · 8 pílulas</h3><ul class="arq-list note"><li>As 8 artes, uma por bloco da Bíblia (imagens)</li><li>As 8 pílulas juntas num PDF só</li><li>Texto do e-mail de apresentação (PDF)</li></ul><div class="acts"><a class="btn" href="https://drive.google.com/drive/folders/1_Ui81SR-40i6vysABp1IE9AE-gq9zZFH" target="_blank" rel="noopener">Abrir</a></div></div>
+    </div>
+    <p class="note" style="margin-top:16px">Quem se inscreve depois recebe o acesso à pasta junto com a confirmação da inscrição.</p>
+  </section>
 </main>
 
 <footer class="foot"><div class="wrap">Maratona Pregação Bíblica · uma iniciativa <b>PAVIMENTANDO O CAMINHO</b></div></footer>
@@ -742,7 +755,7 @@ function setupSpeech(art) {
   stop.onclick = () => { playing = false; speechSynthesis.cancel(); idx = 0; clear(); go.textContent = '▶ Ouvir'; stop.hidden = true; };
   speech = () => { playing = false; speechSynthesis.cancel(); clear(); };
 }
-const TABS = [['inicio', 'Início'], ['abertura', 'Abertura'], ...A.map(a => [a.id, 'Aula ' + a.n]), ['materiais', 'Materiais']];
+const TABS = [['inicio', 'Início'], ['abertura', 'Abertura'], ...A.map(a => [a.id, 'Aula ' + a.n]), ['materiais', 'Materiais'], ['arquivos', 'Arquivos <small>(somente para inscritos)</small>']];
 function route() {
   if (speech) { speech(); speech = null; }
   const h = (location.hash || '#inicio').slice(1);
@@ -761,6 +774,8 @@ function route() {
   } else if (h === 'abertura') {
     renderArticle('v-abertura', 't-abertura', `<span class="eyebrow" style="color:var(--accent)">Já disponível · leia antes da primeira aula</span><h2 style="font-size:30px;margin:6px 0 14px">Abertura: por que interpretar?</h2>`, null);
     document.getElementById('v-abertura').hidden = false;
+  } else if (h === 'arquivos') {
+    document.getElementById('v-arquivos').hidden = false;
   } else if (h === 'materiais') {
     document.getElementById('v-materiais').hidden = false;
   } else { renderHome(); document.getElementById('v-inicio').hidden = false; }
