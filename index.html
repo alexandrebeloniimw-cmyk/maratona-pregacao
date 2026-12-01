@@ -230,6 +230,9 @@ body:not(.sub) main.wrap, body:not(.sub) nav.tabs .wrap, body:not(.sub) .foot .w
 .prof ul { margin: 0; padding-left: 18px; font-size: 15px; color: var(--muted); line-height: 1.5; }
 .prof li { margin: 3px 0; }
 .prof .livros { font-style: italic; }
+.prof-head { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
+.prof-head img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 3px solid var(--lampada); flex: none; }
+.prof-head h3 { margin: 0; }
 @media (min-width: 860px) {
   .bv { grid-template-columns: 220px 1fr; padding: 22px 26px; }
   .bv-who { flex-direction: column; align-items: flex-start; }
@@ -410,7 +413,7 @@ body:not(.sub) main.wrap, body:not(.sub) nav.tabs .wrap, body:not(.sub) .foot .w
       <span class="eyebrow">Professores</span>
       <h2>Formação dos professores</h2>
       <div class="prof">
-        <div class="card"><h3>Alexandre Fonseca do Prado Beloni</h3><ul>
+        <div class="card"><div class="prof-head"><img src="share/professor-alexandre.jpg" alt="Foto do professor Alexandre Fonseca do Prado Beloni" width="72" height="72" loading="eager"><h3>Alexandre Fonseca do Prado Beloni</h3></div><ul>
           <li>Bacharel em Teologia</li>
           <li>Pós-graduado em Homilética Contemporânea e Pregação Bíblica Pentecostal</li>
           <li>Pós-graduado em Teologia do Antigo Testamento</li>
@@ -421,13 +424,13 @@ body:not(.sub) main.wrap, body:not(.sub) nav.tabs .wrap, body:not(.sub) .foot .w
           <li>Exegese e Teologia Pastoral (PUC-RJ)</li>
           <li>Escritor: <span class="livros">Depois do Jaboque</span>; <span class="livros">Quando o poder revela quem somos</span>; <span class="livros">Sobrevivendo ao projeto de pesquisa</span></li>
         </ul></div>
-        <div class="card"><h3>Cássio Motta</h3><ul>
+        <div class="card"><div class="prof-head"><img src="share/professor-cassio.jpg" alt="Foto do professor Cássio Motta" width="72" height="72" loading="eager"><h3>Cássio Motta</h3></div><ul>
           <li>Professor da Especialização em Aprofundamento na Pregação Bíblica Contemporânea (Instituto Wesleyano de Educação)</li>
           <li>Curso Ministerial Teológico: IWE</li>
           <li>Especialização em Missões: Agemiw/IWE</li>
           <li>Comunicação Social, Publicidade e Propaganda: UniCarioca</li>
         </ul></div>
-        <div class="card"><h3>Alexander Pereira</h3><ul>
+        <div class="card"><div class="prof-head"><img src="share/professor-alexander.jpg" alt="Foto do professor Alexander Pereira" width="72" height="72" loading="eager"><h3>Alexander Pereira</h3></div><ul>
           <li>Professor da Especialização em Aprofundamento na Pregação Bíblica Contemporânea (Instituto Wesleyano de Educação)</li>
           <li>Pós-graduação em História da Igreja</li>
           <li>Pós-graduação no Novo Testamento</li>
