@@ -308,6 +308,7 @@ body:not(.sub) main.wrap, body:not(.sub) nav.tabs .wrap, body:not(.sub) .foot .w
 
 <main class="wrap" id="main">
   <section class="view" id="v-inicio">
+    <section class="video-aula curto" data-video="abertura" aria-label="Vídeo de abertura" id="video-inicio" hidden><div class="v-head"><span class="eyebrow">Vídeo de abertura</span><h3>Bem-vindo à Maratona</h3><p>Um vídeo curto para começar. Toque para assistir.</p></div><div class="v-frame"><button class="v-play" type="button" aria-label="Assistir ao vídeo da abertura"><span class="v-circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span class="v-t">Assistir ao vídeo</span><span class="v-s">Vídeo curto · toque para carregar</span></button></div><div class="v-foot"><span>O vídeo só carrega quando você toca. Economiza seus dados.</span><a class="v-ext" href="#" target="_blank" rel="noopener" hidden>Abrir em outra janela</a></div></section>
     <div class="sec">
       <span class="eyebrow">Sobre a Maratona</span>
       <h2>Um caminho para ler e pregar as narrativas com fidelidade</h2>
@@ -1524,4 +1525,5 @@ route();
 </script>
 <!-- /APP CELULAR -->
 
+<script>try { setupVideos(document.getElementById('v-inicio')); } catch (e) {}</script>
 </body></html>
