@@ -1338,6 +1338,7 @@ route();
   // instalar como aplicativo (atalho na tela inicial, abre sem a barra do navegador)
   var inst = el('<div class="m-inst m-only" id="m-inst"><img src="share/app-icon-192.png" alt=""><div><b>Instale o app da Maratona</b><small>Abra direto da tela do celular, como um aplicativo.</small></div><button type="button" class="btn primary" id="inst-go">Instalar aplicativo</button><button type="button" class="x" id="inst-x" aria-label="Agora não">✕</button></div>');
   ini.append(inst); marca(inst, 'inicio', 0);
+  marca(document.getElementById('video-inicio'), 'inicio', 0);
   var pedido = null, ua = navigator.userAgent || '';
   var instalado = function () { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; };
   var fechado = false; try { fechado = localStorage.getItem('mpb-inst-x') === '1'; } catch (e) {}
