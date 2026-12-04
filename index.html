@@ -258,6 +258,9 @@ body:not(.sub) main.wrap, body:not(.sub) nav.tabs .wrap, body:not(.sub) .foot .w
 .video-aula .v-head h3 { margin: 0; font-size: clamp(20px, 5.4vw, 26px); line-height: 1.15; }
 .video-aula .v-head p { margin: 0; color: var(--muted); font-size: 15px; }
 .v-frame { position: relative; aspect-ratio: 16 / 9; background: #14233C; }
+.video-aula.curto .v-frame { aspect-ratio: 9 / 16; max-width: 360px; margin: 0 auto; border-radius: 12px; overflow: hidden; }
+.video-aula.curto { background: var(--card); }
+.video-aula.curto .v-foot { justify-content: center; text-align: center; }
 .v-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .v-play { position: absolute; inset: 0; width: 100%; border: 0; cursor: pointer; color: #fff; font: inherit; display: grid; place-items: center; align-content: center; gap: 10px; padding: 16px;
   background: radial-gradient(120% 90% at 50% 40%, #1d3a5c 0%, #14233C 70%); }
@@ -599,6 +602,7 @@ sucesso. É o SENHOR que estava com José, na casa de Potifar e na
 prisão.</p>
 </div><div class="esb-cta insc-only"><p><b>Quer aprender a chegar num esboço assim, direto do texto?</b> Nas quatro noites da Maratona você aprende o caminho, passo a passo, e sai com o seu próprio esboço. Gratuito, com certificado.</p><a class="btn go" href="https://docs.google.com/forms/d/e/1FAIpQLScLAbdqZCOQMquN2UOJjT8Uoe8z-fHMR6cY93WG4knj-tzdFQ/viewform" target="_blank" rel="noopener">Quero me inscrever</a></div></section><div class="lockbox"><span class="eyebrow" style="color:var(--accent)">Aula completa · só para inscritos</span><h3>Abrir a aula completa (PDF)</h3><p>A aula completa fica no Google Drive e abre apenas para os e-mails da lista de inscrição. Entre na conta Google com o <b>mesmo e-mail que você usou ao se inscrever</b> e toque no botão.</p><div class="acts"><a class="btn primary" href="https://drive.google.com/file/d/16BLM_O9ZyhPk2t8HhG0y1i_etnN4Btmr/view" target="_blank" rel="noopener">Abrir a aula completa (PDF)</a></div><p class="note">Se aparecer “Você precisa de permissão”, confira no canto da tela se está no e-mail da inscrição. Se estiver certo, toque em “Solicitar acesso”: a coordenação confere a inscrição e libera.</p></div><div class="task-slot"></div></template><template id="t-abertura"><p><em>Leia antes da primeira aula, que é na segunda-feira, 4 de janeiro, às 20h. Cerca de
 20 minutos.</em></p>
+<section class="video-aula curto" data-video="abertura" aria-label="Vídeo da abertura" hidden><div class="v-head"><span class="eyebrow">Vídeo · Abertura</span><h3>Antes de começar a leitura</h3><p>Um vídeo curto para abrir a semana. Assista e depois siga com a leitura abaixo.</p></div><div class="v-frame"><button class="v-play" type="button" aria-label="Assistir ao vídeo da abertura"><span class="v-circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span class="v-t">Assistir ao vídeo</span><span class="v-s">Vídeo curto · toque para carregar</span></button></div><div class="v-foot"><span>O vídeo só carrega quando você toca. Economiza seus dados.</span><a class="v-ext" href="#" target="_blank" rel="noopener" hidden>Abrir em outra janela</a></div></section>
 <p><strong>A pergunta da semana.</strong> Como ler, interpretar e pregar
 as histórias do Antigo Testamento sem fazer o texto dizer o que ele não
 diz?</p>
@@ -762,7 +766,7 @@ function renderArticle(sectionId, tplId, head, aula, i) {
 }
 
 // Vídeos das aulas: preencher youtube (id do vídeo) OU drive (id do arquivo). Vazio = seção escondida.
-const VIDEOS = { 'aula-1': { youtube: '0QakiEp43lM', drive: '' }, 'aula-2': { youtube: 'K9Y7QZ2xTOI', drive: '' }, 'aula-3': { youtube: 'gljwP_YjE4U', drive: '' }, 'aula-4': { youtube: 'LPjb3diw3R8', drive: '' } };
+const VIDEOS = { 'aula-1': { youtube: '0QakiEp43lM', drive: '' }, 'aula-2': { youtube: 'K9Y7QZ2xTOI', drive: '' }, 'aula-3': { youtube: 'gljwP_YjE4U', drive: '' }, 'aula-4': { youtube: 'LPjb3diw3R8', drive: '' }, 'abertura': { youtube: '8WNK-2p9SiI', drive: '' } };
 function setupVideos(root) {
   root.querySelectorAll('.video-aula').forEach(box => {
     const v = VIDEOS[box.dataset.video] || {};
@@ -771,7 +775,7 @@ function setupVideos(root) {
     if (!src) { box.remove(); return; }
     box.hidden = false;
     const ext = box.querySelector('.v-ext');
-    ext.href = v.youtube ? `https://www.youtube.com/watch?v=${v.youtube}` : `https://drive.google.com/file/d/${v.drive}/view`;
+    ext.href = v.youtube ? (box.classList.contains('curto') ? `https://www.youtube.com/shorts/${v.youtube}` : `https://www.youtube.com/watch?v=${v.youtube}`) : `https://drive.google.com/file/d/${v.drive}/view`;
     ext.hidden = false;
     box.querySelector('.v-play').addEventListener('click', e => {
       try { speechSynthesis.cancel(); } catch (_) {}
