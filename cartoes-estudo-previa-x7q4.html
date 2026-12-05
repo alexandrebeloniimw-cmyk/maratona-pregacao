@@ -1,7 +1,7 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>Prévia · Quiz bíblico · Maratona Pregação Bíblica</title>
+<title>Prévia · Cartões de estudo: livros históricos · Maratona Pregação Bíblica</title>
 <link rel="icon" type="image/png" sizes="32x32" href="share/favicon-32.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&display=swap">
 <style>
@@ -48,14 +48,14 @@ blockquote cite{display:block;margin-top:6px;font-style:normal;font-weight:700;f
 footer{color:var(--muted);font-size:13px;text-align:center;padding:0 16px 30px}
 </style></head><body>
 <div class="pv">PRÉVIA para aprovação · página oculta, fora do Google · ainda não faz parte do site</div>
-<header><div class="wrap"><div class="eyebrow">Maratona Pregação Bíblica</div><h1>Quiz bíblico: livros históricos</h1><p>De Josué a Ester · personagens e situações · nível fácil</p></div></header>
+<header><div class="wrap"><div class="eyebrow">Maratona Pregação Bíblica</div><h1>Cartões de estudo: livros históricos</h1><p>De Josué a Ester · personagens e situações · nível fácil</p></div></header>
 <main class="wrap">
 
 <section id="inicio" class="card">
   <span class="tag">Certo ou errado?</span>
   <p class="q" style="font-size:20px">Teste o que você lembra das histórias de Josué a Ester.</p>
   <ul class="how">
-    <li>Cada rodada tem <b>20 fichas</b>, sorteadas de um banco de <b>50</b>.</li>
+    <li>Cada rodada tem <b>20 cartões</b>, sorteadas de um banco de <b>50</b>.</li>
     <li>Leia a frase e toque em <b>CERTO</b> ou <b>ERRADO</b>.</li>
     <li>A resposta aparece na hora, com o versículo na Almeida Revista e Corrigida.</li>
     <li>No fim você vê o seu placar e pode jogar de novo com outras fichas.</li>
@@ -64,7 +64,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:0 16px 30px}
 </section>
 
 <section id="jogo" class="card" hidden>
-  <div class="top"><span id="cont">Ficha 1 de 20</span><span id="pts">0 acertos</span></div>
+  <div class="top"><span id="cont">Cartão 1 de 20</span><span id="pts">0 acertos</span></div>
   <div class="bar"><i id="barra"></i></div>
   <span class="tag" id="livro"></span>
   <p class="q" id="afirm"></p>
@@ -73,7 +73,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:0 16px 30px}
     <button class="ans" data-v="0">ERRADO</button>
   </div>
   <div id="fb" class="fb" hidden aria-live="polite"><b class="r" id="fbr"></b><span id="fbe"></span><blockquote><span id="fbv"></span><cite id="fbref"></cite></blockquote></div>
-  <button class="btn main next" id="prox" hidden>Próxima ficha</button>
+  <button class="btn main next" id="prox" hidden>Próximo cartão</button>
 </section>
 
 <section id="fim" class="card score" hidden>
@@ -81,7 +81,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:0 16px 30px}
   <div class="big" id="placar">0/20</div>
   <p class="msg" id="msg"></p>
   <div class="stack">
-    <button class="btn main" id="refazer">Jogar de novo (outras 20 fichas)</button>
+    <button class="btn main" id="refazer">Jogar de novo (outros 20 cartões)</button>
   </div>
   <div class="rev" id="rev" hidden><h2>Para rever</h2><div id="revl"></div></div>
 </section>
@@ -97,7 +97,7 @@ function sortear(){ const a = FICHAS.slice(); for(let k=a.length-1;k>0;k--){cons
 function iniciar(){ rodada = sortear(); i = 0; acertos = 0; erros = []; $('inicio').hidden = true; $('fim').hidden = true; $('jogo').hidden = false; mostrar(); }
 function mostrar(){
   const f = rodada[i];
-  $('cont').textContent = `Ficha ${i+1} de ${N}`; $('pts').textContent = `${acertos} ${acertos===1?'acerto':'acertos'}`;
+  $('cont').textContent = `Cartão ${i+1} de ${N}`; $('pts').textContent = `${acertos} ${acertos===1?'acerto':'acertos'}`;
   $('barra').style.width = (i/N*100)+'%';
   $('livro').textContent = f.livro; $('afirm').textContent = f.a;
   document.querySelectorAll('.ans').forEach(b=>{b.disabled=false;b.className='ans';});
@@ -113,12 +113,12 @@ function responder(v, btn){
   $('fbr').textContent = (certo?'Você acertou! ':'Não foi dessa vez. ') + 'A frase está ' + (f.c?'CERTA.':'ERRADA.');
   $('fbe').textContent = f.e; $('fbv').textContent = '“' + f.v + '”'; $('fbref').textContent = f.ref + ' (ARC)';
   $('pts').textContent = `${acertos} ${acertos===1?'acerto':'acertos'}`;
-  $('prox').textContent = (i+1<N) ? 'Próxima ficha' : 'Ver meu placar'; $('prox').hidden = false; $('prox').focus({preventScroll:true});
+  $('prox').textContent = (i+1<N) ? 'Próximo cartão' : 'Ver meu placar'; $('prox').hidden = false; $('prox').focus({preventScroll:true});
 }
 function fim(){
   $('jogo').hidden = true; $('fim').hidden = false;
   $('placar').textContent = `${acertos}/${N}`;
-  $('msg').textContent = acertos>=18 ? 'Excelente! Você conhece bem essas histórias.' : acertos>=14 ? 'Muito bom! Reveja as fichas abaixo e tente outra rodada.' : acertos>=10 ? 'Bom começo! Vale reler essas histórias e jogar de novo.' : 'Que tal reler essas passagens e tentar outra rodada?';
+  $('msg').textContent = acertos>=18 ? 'Excelente! Você conhece bem essas histórias.' : acertos>=14 ? 'Muito bom! Reveja os cartões abaixo e tente outra rodada.' : acertos>=10 ? 'Bom começo! Vale reler essas histórias e jogar de novo.' : 'Que tal reler essas passagens e tentar outra rodada?';
   $('rev').hidden = !erros.length;
   $('revl').innerHTML = erros.map(f=>`<div class="it">${esc(f.a)}<br><b>${f.c?'Certo':'Errado'}.</b> ${esc(f.e)} <i>(${esc(f.ref)})</i></div>`).join('');
   window.scrollTo({top:0,behavior:'smooth'});
