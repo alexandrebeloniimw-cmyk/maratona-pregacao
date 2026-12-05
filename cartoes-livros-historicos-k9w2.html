@@ -118,7 +118,7 @@ function responder(v, btn){
 function fim(){
   $('jogo').hidden = true; $('fim').hidden = false;
   $('placar').textContent = `${acertos}/${N}`;
-  $('msg').textContent = acertos>=18 ? 'Excelente! Você conhece bem essas histórias.' : acertos>=14 ? 'Muito bom! Reveja os cartões abaixo e tente outra rodada.' : acertos>=10 ? 'Bom começo! Vale reler essas histórias e jogar de novo.' : 'Que tal reler essas passagens e tentar outra rodada?';
+  $('msg').textContent = acertos>=18 ? 'Excelente! Você conhece bem essas histórias.' : acertos>=14 ? 'Muito bom! Reveja os cartões abaixo e tente outra rodada.' : acertos>=10 ? 'Bom começo! Vale reler essas histórias e fazer um novo desafio.' : 'Que tal reler essas passagens e tentar outra rodada?';
   $('rev').hidden = !erros.length;
   $('revl').innerHTML = erros.map(f=>`<div class="it">${esc(f.a)}<br><b>${f.c?'Certo':'Errado'}.</b> ${esc(f.e)} <i>(${esc(f.ref)})</i></div>`).join('');
   window.scrollTo({top:0,behavior:'smooth'});
