@@ -1018,6 +1018,8 @@ if (PREVIEW) {
 /* vagas em tempo real (aba "Vagas" publicada na web, só o número) */
 const VAGAS_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTlSDJDd1lMgNDaEZYyoXz09ZeHubAe7QZ2oP5hilrS2hX2rUwWwYAgMkQPtdHk19ovkRwHLfhjCqDq/pub?gid=1105979296&single=true&output=csv';
 let VAGAS = null, LIMITE = 35;
+/* lista de espera: link público do formulário da lista (vazio = só mostra 'Vagas esgotadas') */
+const LISTA_ESPERA = '';
 function limTxt() { return LIMITE >= 120 ? 'últimas vagas' : LIMITE + ' vagas'; }
 function vagasTxt() {
   if (VAGAS === null) return limTxt();
@@ -1031,14 +1033,17 @@ function aplicaVagas() {
     vb.classList.toggle('esg', VAGAS <= 0);
     document.getElementById('vg-num').textContent = VAGAS;
     document.getElementById('vg-top').textContent = VAGAS <= 0 ? 'Vagas esgotadas' : (VAGAS === 1 ? 'Resta' : 'Restam');
-    document.getElementById('vg-sub').textContent = VAGAS <= 0 ? 'todas as vagas foram preenchidas' : (LIMITE >= 120 ? 'são as últimas vagas' : 'das ' + LIMITE + ' vagas');
+    document.getElementById('vg-sub').textContent = VAGAS <= 0 ? (LISTA_ESPERA ? 'todas as vagas foram preenchidas · há lista de espera' : 'todas as vagas foram preenchidas') : (LIMITE >= 120 ? 'são as últimas vagas' : 'das ' + LIMITE + ' vagas');
     const le = document.getElementById('lim-eyebrow'); if (le) le.textContent = VAGAS <= 0 ? 'vagas esgotadas' : limTxt();
     if (window.shareMsg) shareMsg();
   }
   const h = document.getElementById('vagas-hero');
-  if (h && VAGAS !== null) h.innerHTML = VAGAS <= 0 ? '<b>Vagas esgotadas</b>' : 'Inscrição gratuita';
+  if (h && VAGAS !== null) h.innerHTML = VAGAS <= 0 ? (LISTA_ESPERA ? '<b>Vagas esgotadas</b> · entre na lista de espera: se abrir vaga, chamamos por ordem de chegada, por e-mail' : '<b>Vagas esgotadas</b>') : 'Inscrição gratuita';
   document.querySelectorAll('a[href*="1FAIpQLScLAbdqZCOQMquN2UOJjT8Uoe8z-fHMR6cY93WG4knj-tzdFQ"]').forEach(a => {
-    if (VAGAS !== null && VAGAS <= 0) { a.classList.add('off'); a.setAttribute('aria-disabled','true'); a.removeAttribute('href'); a.textContent = 'VAGAS ESGOTADAS'; }
+    if (VAGAS !== null && VAGAS <= 0) {
+      if (LISTA_ESPERA) { a.href = LISTA_ESPERA; a.textContent = 'ENTRAR NA LISTA DE ESPERA'; a.classList.add('espera'); }
+      else { a.classList.add('off'); a.setAttribute('aria-disabled','true'); a.removeAttribute('href'); a.textContent = 'VAGAS ESGOTADAS'; }
+    }
   });
   const nl = document.getElementById('now'); if (nl && typeof nowLine === 'function') nl.innerHTML = nowLine();
 }
