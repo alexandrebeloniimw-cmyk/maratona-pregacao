@@ -454,6 +454,123 @@ details.faq .fa p { margin: 0 0 8px; }
 @media (min-width: 960px) { .m-inst { display: none !important; } }
 .isheet .is ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; font-size: 16px; }
 .kbd { display: inline-block; border: 1.5px solid var(--line); border-radius: 6px; padding: 0 6px; font-weight: 700; }
+
+/* ===================== TEMA PREMIUM ESCURO (referência enviada por ele, adaptada à marca) ===================== */
+:root, :root * { color-scheme: dark; }
+:root {
+  --bg: #070E1C; --fg: #EAF0F7; --muted: #A3B2C6; --line: rgba(255,255,255,.10); --card: rgba(255,255,255,.045); --soft: rgba(255,255,255,.06);
+  --accent: #6FB6FF; --ok: #5CC2C2; --warn: #F1C36B; --warn-bg: rgba(224,160,48,.14); --off: #8A97A8; --live: #FF9A5C;
+  --blue: #2F7BFF; --blue2: #49B0FF; --glow: 0 0 0 1px rgba(73,176,255,.35), 0 10px 40px rgba(47,123,255,.35);
+  --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 12px 30px rgba(0,0,0,.35); --shadow-up: 0 20px 50px rgba(0,0,0,.5);
+}
+body { background:
+  radial-gradient(900px 600px at 85% -5%, rgba(47,123,255,.22), transparent 60%),
+  radial-gradient(700px 500px at -10% 30%, rgba(15,110,110,.18), transparent 60%),
+  radial-gradient(800px 700px at 50% 110%, rgba(47,123,255,.12), transparent 60%), var(--bg); background-attachment: fixed; }
+.card, .tile, .wk, .lockbox, .task, .resumo, .video-aula, .esboco, details.faq, .duvida li, .turma-grid li, .pager a, .reader, .filter, .tl .nd, .steps .go, .mov li, .toc a, .btn { -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.card, .tile, .wk, .lockbox, .resumo, .video-aula, .esboco, details.faq, .pager a, .reader { border-color: rgba(255,255,255,.10); background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.025)); }
+.btn { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.16); color: var(--fg); }
+.btn.primary, .btn.blue { background: linear-gradient(90deg, var(--blue), var(--blue2)); border-color: transparent; color: #fff; box-shadow: 0 8px 24px rgba(47,123,255,.35); }
+.btn.go { box-shadow: 0 8px 24px rgba(224,160,48,.3); }
+.btn:hover { box-shadow: var(--glow); }
+.topbar { background: rgba(7,14,28,.72); border-bottom-color: rgba(255,255,255,.07); }
+.dnav a[aria-current="page"] { background: transparent; color: #fff; box-shadow: inset 0 -2px 0 var(--blue2); border-radius: 0; }
+.dnav a { border-radius: 0; }
+.eyebrow { color: var(--accent); }
+mark { background: rgba(73,176,255,.35); }
+.hero { background: transparent; overflow: visible; }
+.hero::after { display: none; }
+.hero .hc { display: grid; justify-items: center; text-align: center; padding-block: 40px 30px; gap: 0; grid-template-columns: 1fr; }
+.kicker { display: flex; align-items: center; gap: 14px; color: var(--blue2); font: 700 13px var(--display); letter-spacing: .18em; text-transform: uppercase; }
+.kicker i, .motto i { width: 44px; height: 1.5px; background: linear-gradient(90deg, transparent, var(--blue2)); }
+.kicker i:last-child, .motto i:last-child { transform: scaleX(-1); }
+.hero h1 { font-size: clamp(40px, 10.5vw, 92px); line-height: .95; margin: 16px 0 14px; letter-spacing: -.02em; }
+.hero h1 br.m { display: none; }
+.hero h1 em { font-style: normal; background: linear-gradient(90deg, #F5C45E, var(--lampada) 45%, #FFDFA0); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 30px rgba(224,160,48,.35)); }
+.hero .sub { max-width: 40ch; font-size: clamp(17px, 2.4vw, 21px); color: #C9D6E6; }
+.glowline { display: flex; align-items: center; gap: 10px; margin: 18px 0 4px; }
+.glowline i { width: 90px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--blue2)); box-shadow: 0 0 12px var(--blue2); }
+.glowline b { width: 6px; height: 6px; border-radius: 50%; background: var(--blue2); box-shadow: 0 0 10px var(--blue2); }
+.pills { justify-content: center; }
+.pills span { background: rgba(255,255,255,.06); }
+.screen { width: 100%; max-width: 880px; margin-top: 28px; border-radius: 22px; border: 1px solid rgba(255,255,255,.14); background: linear-gradient(180deg, rgba(20,35,60,.85), rgba(10,20,38,.85)); box-shadow: 0 40px 90px rgba(0,0,0,.55), 0 0 0 6px rgba(255,255,255,.03), 0 0 80px rgba(47,123,255,.18); overflow: hidden; text-align: left; position: relative; }
+.screen::before { content: ""; position: absolute; inset: 0; background: radial-gradient(600px 220px at 80% 0%, rgba(73,176,255,.18), transparent 70%); pointer-events: none; }
+.scr-bar { display: flex; align-items: center; gap: 7px; padding: 11px 16px; border-bottom: 1px solid rgba(255,255,255,.08); background: rgba(0,0,0,.2); }
+.scr-bar .d { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.18); }
+.scr-bar .d:first-child { background: var(--lampada); }
+.scr-t { margin-left: 10px; font: 700 12.5px var(--display); color: var(--muted); letter-spacing: .04em; }
+.scr-body { position: relative; display: grid; gap: 18px; padding: 20px; }
+.scr-r { display: grid; gap: 14px; align-content: center; }
+.scr-r .lbl, .cd .lbl { font: 700 12px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.cd { background: transparent; border: 0; padding: 0; }
+.cd .nums div { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); }
+.cd .nums b { color: #fff; text-shadow: 0 0 24px rgba(73,176,255,.5); }
+.track::before { background: linear-gradient(90deg, var(--blue), var(--lampada)); opacity: .5; }
+.track i { background: #0B1628; }
+.hsearch { margin: 0; max-width: none; background: rgba(255,255,255,.06); color: var(--muted); border: 1px solid rgba(255,255,255,.12); box-shadow: none; padding: 12px 14px; font-size: 15px; }
+.hsearch .ic { color: var(--blue2); }
+.hsearch kbd { border-color: rgba(255,255,255,.2); color: var(--muted); }
+.stats { margin-top: 22px; width: 100%; max-width: 880px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-radius: 20px; border: 1px solid rgba(255,255,255,.12); background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); overflow: hidden; }
+.stats div { padding: 16px 10px; display: grid; gap: 2px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.stats div:nth-child(odd) { border-right: 1px solid rgba(255,255,255,.08); }
+.stats b { font: 800 clamp(26px, 6vw, 34px)/1 var(--display); color: #fff; }
+.stats small { color: var(--muted); font-size: 13.5px; }
+.stats .btn { grid-column: 1 / -1; margin: 12px; padding: 14px; font-size: 16px; border-radius: 14px; }
+.closed { justify-content: center; margin-top: 18px; }
+.closed a { color: var(--blue2); }
+.motto { margin-top: 26px; display: flex; align-items: center; gap: 14px; font: 600 clamp(15px, 3.6vw, 19px) var(--display); letter-spacing: .14em; color: #DDE6F2; }
+.motto span { color: var(--blue2); }
+.now { margin-top: 10px; }
+.now .card { border-left: 0; box-shadow: var(--shadow-up); background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03)); }
+.now .card::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 4px; border-radius: 0 4px 4px 0; background: linear-gradient(180deg, var(--blue2), var(--lampada)); }
+.now .card { position: relative; }
+.steps li { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.06); }
+.steps .ck { background: transparent; border-color: rgba(255,255,255,.25); }
+.steps li.ok .ck { background: linear-gradient(135deg, var(--blue), var(--blue2)); border-color: transparent; box-shadow: 0 0 14px rgba(73,176,255,.5); }
+.prog .bar i { background: linear-gradient(90deg, var(--blue), var(--lampada)); }
+.tile { text-align: center; justify-items: center; padding: 20px 14px; min-height: 150px; }
+.tile .ti { width: 52px; height: 52px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, rgba(73,176,255,.35), rgba(47,123,255,.12)); color: #fff; box-shadow: 0 0 0 1px rgba(73,176,255,.35), 0 8px 24px rgba(47,123,255,.3); }
+.tile.lock .ti { background: radial-gradient(circle at 30% 30%, rgba(224,160,48,.45), rgba(224,160,48,.12)); color: #fff; box-shadow: 0 0 0 1px rgba(224,160,48,.4), 0 8px 24px rgba(224,160,48,.25); }
+.tile::after { content: "• • •"; color: var(--blue2); letter-spacing: 2px; font-size: 12px; opacity: .8; }
+.tile:first-child { background: linear-gradient(180deg, rgba(47,123,255,.35), rgba(16,40,90,.5)); border-color: rgba(73,176,255,.5); box-shadow: var(--glow); }
+.tile:hover { border-color: rgba(73,176,255,.5); box-shadow: var(--glow); }
+.wk .dt, .ac .tool, .ct { }
+.wk .dt { background: rgba(255,255,255,.06); }
+.wk.today .dt { background: var(--lampada); }
+.ac::before { background: linear-gradient(90deg, var(--blue), var(--lampada)); }
+.ac.feat { background: linear-gradient(135deg, rgba(47,123,255,.22), rgba(255,255,255,.03)); border-color: rgba(73,176,255,.35); }
+.ct { background: rgba(0,0,0,.2); }
+.rhead { background: transparent; border-bottom: 1px solid rgba(255,255,255,.07); }
+.toc { background: rgba(7,14,28,.75); }
+.toc a { background: rgba(255,255,255,.05); }
+.toc a.on { background: linear-gradient(90deg, var(--blue), var(--blue2)); border-color: transparent; }
+.chip { background: rgba(255,255,255,.07); }
+.chip.open { background: rgba(92,194,194,.14); }
+.tl::before { background: linear-gradient(180deg, var(--blue2), rgba(255,255,255,.08)); }
+.tl .nd { background: #0B1628; border-color: rgba(255,255,255,.2); }
+.tl li.done .nd { background: linear-gradient(135deg, var(--blue), var(--blue2)); border-color: transparent; }
+.pasta .pn .ti { background: radial-gradient(circle at 30% 30%, rgba(224,160,48,.45), rgba(224,160,48,.12)); color: #fff; }
+.turma-grid li { border-left-color: var(--blue2); }
+.foot { border-top-color: rgba(255,255,255,.07); }
+.sbox { background: #0E1A2E; border: 1px solid rgba(255,255,255,.12); }
+.sres a.sel, .sres a:hover { background: rgba(73,176,255,.12); }
+.sheet .sh { background: #0B1628; }
+.mbar { background: rgba(7,14,28,.85) !important; border-top-color: rgba(255,255,255,.08) !important; }
+.mbar .mid .ic { background: linear-gradient(135deg, var(--blue), var(--blue2)) !important; border-color: #070E1C !important; box-shadow: 0 6px 20px rgba(47,123,255,.5) !important; }
+.mbar a[aria-current="page"] .ic { background: rgba(73,176,255,.2) !important; color: #fff !important; }
+.b-ess { background: rgba(255,255,255,.05); }
+.esb-body ol li { background: rgba(255,255,255,.05); }
+.reader select { background: #0B1628; }
+@media (min-width: 760px) {
+  .scr-body { grid-template-columns: 1.1fr 1fr; padding: 26px 28px; gap: 28px; }
+  .stats { grid-template-columns: repeat(4, 1fr) auto; align-items: center; }
+  .stats div { border-bottom: 0; border-right: 1px solid rgba(255,255,255,.08); padding: 18px 12px; }
+  .stats .btn { grid-column: auto; margin: 0 14px; white-space: nowrap; }
+}
+.hero .hc > * { max-width: 100%; min-width: 0; }
+.scr-body > * { min-width: 0; }
+.cd .nums div { min-width: 0; }
+@media (max-width: 520px) { .hero .hc { padding-top: 26px; } .kicker .k2 { display: none; } .scr-body { padding: 16px; } .cd .nums b { font-size: 30px; } .hero h1 br.m { display: inline; } .kicker i { width: 22px; } .kicker { font-size: 11.5px; letter-spacing: .12em; } }
 </style>
 </head>
 <body>
@@ -475,23 +592,36 @@ details.faq .fa p { margin: 0 0 8px; }
 <!-- ================= INÍCIO ================= -->
 <section class="view" id="v-inicio">
   <div class="hero">
-    <div class="wrap">
-      <div>
-        <div class="eyebrow">Curso online gratuito · com certificado</div>
-        <h1>MARATONA<br>PREGAÇÃO <span>BÍBLICA</span></h1>
-        <p class="sub">Ler, interpretar e pregar as histórias do Antigo Testamento</p>
-        <div class="pills"><span>📅 4 a 7 de janeiro de 2027</span><span>🕗 20h às 21h10</span><span>💻 Google Meet</span><span>🎓 10 horas</span></div>
-        <button class="hsearch" type="button" data-search><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>O que você procura? Prazo, esboço, certificado…</span><kbd>/</kbd></button>
-        <div class="closed"><b>Inscrições encerradas</b><span class="dot"></span><span id="turma-mini">Turma completa</span><span class="dot"></span><a href="https://forms.gle/xXsSaC8myMrrwU2T8" target="_blank" rel="noopener" data-espera>Lista de espera</a></div>
-      </div>
-      <div class="hside">
-        <div class="cd" id="cd">
-          <div class="lbl" id="cd-lbl">Faltam para a primeira aula</div>
-          <div class="nums"><div><b id="cd-d">0</b><small>dias</small></div><div><b id="cd-h">0</b><small>horas</small></div><div><b id="cd-m">0</b><small>min</small></div></div>
-          <div class="when" id="cd-when">Segunda, 4 de janeiro, às 20h</div>
+    <div class="wrap hc">
+      <div class="kicker"><i></i><span>Curso online gratuito<span class="k2"> · com certificado</span></span><i></i></div>
+      <h1>MARATONA <br class="m">PREGAÇÃO<br><em>BÍBLICA</em></h1>
+      <p class="sub">Ler, interpretar e pregar as histórias do Antigo Testamento</p>
+      <div class="glowline"><i></i><b></b></div>
+      <div class="pills"><span>📅 4 a 7 de janeiro de 2027</span><span>🕗 20h às 21h10</span><span>💻 Google Meet</span></div>
+      <div class="screen">
+        <div class="scr-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="scr-t">Maratona · ao vivo pelo Google Meet</span></div>
+        <div class="scr-body">
+          <div class="cd" id="cd">
+            <div class="lbl" id="cd-lbl">Faltam para a primeira aula</div>
+            <div class="nums"><div><b id="cd-d">0</b><small>dias</small></div><div><b id="cd-h">0</b><small>horas</small></div><div><b id="cd-m">0</b><small>min</small></div></div>
+            <div class="when" id="cd-when">Segunda, 4 de janeiro, às 20h</div>
+          </div>
+          <div class="scr-r">
+            <span class="lbl">As quatro noites</span>
+            <nav class="track" id="track" aria-label="As quatro noites"></nav>
+            <button class="hsearch" type="button" data-search><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>O que você procura? Prazo, esboço…</span><kbd>/</kbd></button>
+          </div>
         </div>
-        <nav class="track" id="track" aria-label="As quatro noites"></nav>
       </div>
+      <div class="stats">
+        <div><b>4</b><small>noites ao vivo</small></div>
+        <div><b>70</b><small>min por aula</small></div>
+        <div><b>10h</b><small>certificado</small></div>
+        <div><b>R$ 0</b><small>gratuito</small></div>
+        <a class="btn blue" href="#aulas">Ver as aulas <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="closed"><b>Inscrições encerradas</b><span class="dot"></span><span id="turma-mini">Turma completa</span><span class="dot"></span><a href="https://forms.gle/xXsSaC8myMrrwU2T8" target="_blank" rel="noopener" data-espera>Lista de espera</a></div>
+      <div class="motto"><i></i>Ler <span>•</span> Interpretar <span>•</span> Pregar<i></i></div>
     </div>
   </div>
 
