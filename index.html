@@ -308,6 +308,13 @@ body:not(.sub) main.wrap, body:not(.sub) nav.tabs .wrap, body:not(.sub) .foot .w
 
 <main class="wrap" id="main">
   <section class="view" id="v-inicio">
+    <section class="cassio" id="video-cassio" aria-label="Vídeo: Invista em Missões no Maranhão">
+      <h3 class="cassio-t">Invista em Missões no Maranhão</h3>
+      <div class="cassio-palco">
+        <img class="cassio-mapa" src="share/mapa-maranhao.png" alt="" aria-hidden="true">
+        <div class="cassio-cel"><div class="cassio-tela"><div class="yt"></div><button class="shield" type="button" aria-label="Ligar o som do vídeo: Invista em Missões no Maranhão"></button><span class="mudo">🔇 Toque para ouvir</span></div></div>
+      </div>
+    </section>
     <section class="video-aula curto" data-video="abertura" aria-label="Vídeo de abertura" id="video-inicio" hidden><div class="v-head"><span class="eyebrow">Vídeo de abertura</span><h3>Bem-vindo à Maratona</h3><p>Um vídeo curto para começar. Toque para assistir.</p></div><div class="v-frame"><button class="v-play" type="button" aria-label="Assistir ao vídeo da abertura"><span class="v-circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span class="v-t">Assistir ao vídeo</span><span class="v-s">Vídeo curto · toque para carregar</span></button></div><div class="v-foot"><span>O vídeo só carrega quando você toca. Economiza seus dados.</span><a class="v-ext" href="#" target="_blank" rel="noopener" hidden>Abrir em outra janela</a></div></section>
     <div class="sec">
       <span class="eyebrow">Sobre a Maratona</span>
@@ -1083,6 +1090,45 @@ route();
   }));
 })();
 </script>
+
+<!-- VÍDEO DO CÁSSIO: celular sobre o mapa do Maranhão, toca mudo ao abrir; toque liga o som -->
+<style>
+.cassio { margin: 22px 0; text-align: center; }
+.cassio-t { margin: 0 0 6px; font-family: var(--display); font-size: clamp(22px, 5.6vw, 30px); line-height: 1.15; }
+.cassio-palco { position: relative; display: grid; place-items: center; padding: 34px 0 30px; overflow: hidden; }
+.cassio-mapa { position: absolute; z-index: 0; inset: 6px 0; width: 100%; height: calc(100% - 12px); object-fit: contain; opacity: .95; pointer-events: none; filter: drop-shadow(0 6px 12px rgba(20,35,60,.22)); }
+.cassio-cel { position: relative; z-index: 1; width: min(250px, 52vw); aspect-ratio: 9 / 19; background: #0B0F17; border-radius: 34px; padding: 10px; box-shadow: 0 0 0 2px #2A3242, 0 18px 40px rgba(10,20,36,.45); }
+.cassio-cel::before { content: ""; position: absolute; z-index: 4; top: 16px; left: 50%; width: 30%; height: 16px; transform: translateX(-50%); background: #0B0F17; border-radius: 99px; }
+.cassio-tela { position: relative; width: 100%; height: 100%; border-radius: 25px; overflow: hidden; background: #000; }
+.cassio-tela .yt, .cassio-tela iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.cassio-tela .shield { position: absolute; inset: 0; z-index: 2; border: 0; padding: 0; background: transparent; cursor: pointer; }
+.cassio-tela .mudo { position: absolute; z-index: 3; left: 10px; right: 10px; bottom: 14px; font: 700 12.5px var(--text); color: #14233C; background: rgba(255,255,255,.94); border-radius: 99px; padding: 7px 4px; pointer-events: none; }
+.cassio.som .mudo { display: none; }
+@media (min-width: 860px) { .cassio { margin: 30px 0 70px; } .cassio-t { margin-bottom: 44px; } .cassio-palco { overflow: visible; padding: 50px 0 40px; } .cassio-mapa { transform: scale(1.16); } }
+</style>
+<script>
+(function(){
+  var ID = 'kpgsnFPCSfI';
+  var box = document.getElementById('video-cassio'); if (!box) return;
+  var p = null, pronto = false, som = false;
+  function criar(){
+    p = new YT.Player(box.querySelector('.yt'), { host: 'https://www.youtube-nocookie.com', videoId: ID,
+      playerVars: { autoplay: 1, mute: 1, playsinline: 1, controls: 0, rel: 0, modestbranding: 1, iv_load_policy: 3, fs: 0, disablekb: 1, loop: 1, playlist: ID },
+      events: { onReady: function(){ pronto = true; p.mute(); p.playVideo(); } } });
+  }
+  if (window.YT && YT.Player) criar();
+  else {
+    if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) { var s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s); }
+    var t = setInterval(function(){ if (window.YT && YT.Player) { clearInterval(t); criar(); } }, 200);
+  }
+  box.querySelector('.shield').onclick = function(){
+    if (!pronto) return;
+    if (!som) { som = true; box.classList.add('som'); p.unMute(); p.setVolume(100); p.seekTo(0, true); p.playVideo(); return; }
+    if (p.getPlayerState() === 1) p.pauseVideo(); else p.playVideo();
+  };
+})();
+</script>
+
 <!-- VÍDEOS CURTOS: cada Short no cartão da sua aula, na página inicial -->
 <style>
 .ct { display: grid; grid-template-columns: 150px 1fr; gap: 14px; align-items: center; background: var(--soft); border-radius: 12px; padding: 10px; }
@@ -1345,6 +1391,7 @@ route();
   var inst = el('<div class="m-inst m-only" id="m-inst"><img src="share/app-icon-192.png" alt=""><div><b>Instale o app da Maratona</b><small>Abra direto da tela do celular, como um aplicativo.</small></div><button type="button" class="btn primary" id="inst-go">Instalar aplicativo</button><button type="button" class="x" id="inst-x" aria-label="Agora não">✕</button></div>');
   ini.append(inst); marca(inst, 'inicio', 0);
   marca(document.getElementById('video-inicio'), 'inicio', 0);
+  marca(document.getElementById('video-cassio'), 'inicio', -1);
   var pedido = null, ua = navigator.userAgent || '';
   var instalado = function () { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; };
   var fechado = false; try { fechado = localStorage.getItem('mpb-inst-x') === '1'; } catch (e) {}
