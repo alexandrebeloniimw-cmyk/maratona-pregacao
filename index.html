@@ -308,14 +308,13 @@ body:not(.sub) main.wrap, body:not(.sub) nav.tabs .wrap, body:not(.sub) .foot .w
 
 <main class="wrap" id="main">
   <section class="view" id="v-inicio">
-    <section class="cassio" id="video-cassio" aria-label="Vídeo: Invista em Missões no Maranhão">
-      <h3 class="cassio-t">Invista em Missões no Maranhão</h3>
+    <section class="cassio" id="video-cassio" aria-label="Vídeo: Invista em Missões na Paraíba e no Rio Grande do Norte">
+      <div class="cassio-mosaico" aria-hidden="true"><span style="background-image:url(share/nordeste-sabores.jpg)"></span><span style="background-image:url(share/mapa-nordeste.png)" class="png"></span><span style="background-image:url(share/nordeste-gibao.jpg)"></span><span style="background-image:url(share/nordeste-regiao.jpg)"></span><span style="background-image:url(share/nordeste-gibao.jpg)"></span><span style="background-image:url(share/nordeste-regiao.jpg)"></span><span style="background-image:url(share/nordeste-sabores.jpg)"></span><span style="background-image:url(share/mapa-nordeste.png)" class="png"></span><span style="background-image:url(share/mapa-nordeste.png)" class="png"></span><span style="background-image:url(share/nordeste-sabores.jpg)"></span><span style="background-image:url(share/nordeste-regiao.jpg)"></span><span style="background-image:url(share/nordeste-gibao.jpg)"></span><span style="background-image:url(share/nordeste-regiao.jpg)"></span><span style="background-image:url(share/nordeste-gibao.jpg)"></span><span style="background-image:url(share/mapa-nordeste.png)" class="png"></span><span style="background-image:url(share/nordeste-sabores.jpg)"></span><span style="background-image:url(share/nordeste-sabores.jpg)"></span><span style="background-image:url(share/mapa-nordeste.png)" class="png"></span><span style="background-image:url(share/nordeste-gibao.jpg)"></span><span style="background-image:url(share/nordeste-regiao.jpg)"></span><span style="background-image:url(share/nordeste-gibao.jpg)"></span><span style="background-image:url(share/nordeste-regiao.jpg)"></span><span style="background-image:url(share/nordeste-sabores.jpg)"></span><span style="background-image:url(share/mapa-nordeste.png)" class="png"></span><span style="background-image:url(share/mapa-nordeste.png)" class="png"></span><span style="background-image:url(share/nordeste-sabores.jpg)"></span><span style="background-image:url(share/nordeste-regiao.jpg)"></span><span style="background-image:url(share/nordeste-gibao.jpg)"></span><span style="background-image:url(share/nordeste-regiao.jpg)"></span><span style="background-image:url(share/nordeste-gibao.jpg)"></span><span style="background-image:url(share/mapa-nordeste.png)" class="png"></span><span style="background-image:url(share/nordeste-sabores.jpg)"></span></div>
+      <h3 class="cassio-t">Invista em Missões na Paraíba e no Rio Grande do Norte</h3>
       <div class="cassio-palco">
-        <img class="cassio-mapa" src="share/mapa-maranhao.png" alt="" aria-hidden="true">
-        <div class="cassio-cel"><div class="cassio-tela"><div class="yt"></div><button class="shield" type="button" aria-label="Ligar o som do vídeo: Invista em Missões no Maranhão"></button><span class="mudo">🔇 Toque para ouvir</span></div></div>
+        <div class="cassio-cel"><div class="cassio-tela"><div class="yt"></div><button class="shield" type="button" aria-label="Ligar o som do vídeo: Invista em Missões na Paraíba e no Rio Grande do Norte"></button><span class="mudo">🔇 Toque para ouvir</span></div></div>
       </div>
     </section>
-    <section class="video-aula curto" data-video="abertura" aria-label="Vídeo de abertura" id="video-inicio" hidden><div class="v-head"><span class="eyebrow">Vídeo de abertura</span><h3>Bem-vindo à Maratona</h3><p>Um vídeo curto para começar. Toque para assistir.</p></div><div class="v-frame"><button class="v-play" type="button" aria-label="Assistir ao vídeo da abertura"><span class="v-circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span class="v-t">Assistir ao vídeo</span><span class="v-s">Vídeo curto · toque para carregar</span></button></div><div class="v-foot"><span>O vídeo só carrega quando você toca. Economiza seus dados.</span><a class="v-ext" href="#" target="_blank" rel="noopener" hidden>Abrir em outra janela</a></div></section>
     <div class="sec">
       <span class="eyebrow">Sobre a Maratona</span>
       <h2>Um caminho para ler e pregar as narrativas com fidelidade</h2>
@@ -1091,20 +1090,24 @@ route();
 })();
 </script>
 
-<!-- VÍDEO DO CÁSSIO: celular sobre o mapa do Maranhão, toca mudo ao abrir; toque liga o som -->
+<!-- VÍDEO DO CÁSSIO: celular sobre o mapa do Nordeste, toca mudo ao abrir; toque liga o som -->
 <style>
-.cassio { margin: 22px 0; text-align: center; }
-.cassio-t { margin: 0 0 6px; font-family: var(--display); font-size: clamp(22px, 5.6vw, 30px); line-height: 1.15; }
-.cassio-palco { position: relative; display: grid; place-items: center; padding: 34px 0 30px; overflow: hidden; }
-.cassio-mapa { position: absolute; z-index: 0; inset: 6px 0; width: 100%; height: calc(100% - 12px); object-fit: contain; opacity: .95; pointer-events: none; filter: drop-shadow(0 6px 12px rgba(20,35,60,.22)); }
-.cassio-cel { position: relative; z-index: 1; width: min(250px, 52vw); aspect-ratio: 9 / 19; background: #0B0F17; border-radius: 34px; padding: 10px; box-shadow: 0 0 0 2px #2A3242, 0 18px 40px rgba(10,20,36,.45); }
+.cassio { position: relative; overflow: hidden; margin: 22px 0; padding: 26px 14px 30px; border-radius: 18px; text-align: center; background: #0E1A2E; isolation: isolate; }
+.cassio-mosaico { position: absolute; z-index: -2; inset: -40px; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 150px; gap: 6px; transform: rotate(-6deg); }
+.cassio-mosaico span { background: #F3EBDD center / cover no-repeat; border-radius: 6px; }
+.cassio-mosaico span.png { background-size: contain; background-color: #EEF2F5; }
+.cassio::after { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(ellipse at center, rgba(14,26,46,.25) 0%, rgba(14,26,46,.62) 80%); }
+.cassio-t { margin: 0 auto 18px; max-width: 760px; font-family: var(--display); font-size: clamp(22px, 5.6vw, 32px); line-height: 1.15; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.55); background: rgba(14,26,46,.72); padding: 10px 16px; border-radius: 14px; width: fit-content; }
+.cassio-palco { position: relative; display: grid; place-items: center; }
+.cassio-cel { position: relative; z-index: 1; width: min(250px, 62vw); aspect-ratio: 9 / 19; background: #0B0F17; border-radius: 34px; padding: 10px; box-shadow: 0 0 0 2px #2A3242, 0 22px 50px rgba(0,0,0,.6); }
 .cassio-cel::before { content: ""; position: absolute; z-index: 4; top: 16px; left: 50%; width: 30%; height: 16px; transform: translateX(-50%); background: #0B0F17; border-radius: 99px; }
 .cassio-tela { position: relative; width: 100%; height: 100%; border-radius: 25px; overflow: hidden; background: #000; }
 .cassio-tela .yt, .cassio-tela iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .cassio-tela .shield { position: absolute; inset: 0; z-index: 2; border: 0; padding: 0; background: transparent; cursor: pointer; }
 .cassio-tela .mudo { position: absolute; z-index: 3; left: 10px; right: 10px; bottom: 14px; font: 700 12.5px var(--text); color: #14233C; background: rgba(255,255,255,.94); border-radius: 99px; padding: 7px 4px; pointer-events: none; }
 .cassio.som .mudo { display: none; }
-@media (min-width: 860px) { .cassio { margin: 30px 0 70px; } .cassio-t { margin-bottom: 44px; } .cassio-palco { overflow: visible; padding: 50px 0 40px; } .cassio-mapa { transform: scale(1.16); } }
+@media (max-width: 859px) { .cassio-mosaico { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 120px; } }
+@media (min-width: 860px) { .cassio { padding: 40px 20px 48px; } .cassio-mosaico { grid-template-columns: repeat(5, 1fr); grid-auto-rows: 170px; } .cassio-cel { width: 270px; } }
 </style>
 <script>
 (function(){
