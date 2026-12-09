@@ -308,6 +308,7 @@ body:not(.sub) main.wrap, body:not(.sub) nav.tabs .wrap, body:not(.sub) .foot .w
 
 <main class="wrap" id="main">
   <section class="view" id="v-inicio">
+    <section class="video-aula" data-video="cassio" aria-label="Vídeo: Invista em Missões no Maranhão" id="video-cassio" hidden><div class="v-head"><span class="eyebrow">Cássio Motta</span><h3>Invista em Missões no Maranhão</h3></div><div class="v-frame"><button class="v-play" type="button" aria-label="Assistir ao vídeo: Invista em Missões no Maranhão"><span class="v-circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span class="v-t">Assistir ao vídeo</span><span class="v-s">Toque para carregar</span></button></div><div class="v-foot"><span>O vídeo só carrega quando você toca. Economiza seus dados.</span><a class="v-ext" href="#" target="_blank" rel="noopener" hidden>Abrir em outra janela</a></div></section>
     <section class="video-aula curto" data-video="abertura" aria-label="Vídeo de abertura" id="video-inicio" hidden><div class="v-head"><span class="eyebrow">Vídeo de abertura</span><h3>Bem-vindo à Maratona</h3><p>Um vídeo curto para começar. Toque para assistir.</p></div><div class="v-frame"><button class="v-play" type="button" aria-label="Assistir ao vídeo da abertura"><span class="v-circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span class="v-t">Assistir ao vídeo</span><span class="v-s">Vídeo curto · toque para carregar</span></button></div><div class="v-foot"><span>O vídeo só carrega quando você toca. Economiza seus dados.</span><a class="v-ext" href="#" target="_blank" rel="noopener" hidden>Abrir em outra janela</a></div></section>
     <div class="sec">
       <span class="eyebrow">Sobre a Maratona</span>
@@ -768,7 +769,7 @@ function renderArticle(sectionId, tplId, head, aula, i) {
 }
 
 // Vídeos das aulas: preencher youtube (id do vídeo) OU drive (id do arquivo). Vazio = seção escondida.
-const VIDEOS = { 'aula-1': { youtube: '0QakiEp43lM', drive: '' }, 'aula-2': { youtube: 'K9Y7QZ2xTOI', drive: '' }, 'aula-3': { youtube: 'gljwP_YjE4U', drive: '' }, 'aula-4': { youtube: 'LPjb3diw3R8', drive: '' }, 'abertura': { youtube: '8WNK-2p9SiI', drive: '' } };
+const VIDEOS = { 'aula-1': { youtube: '0QakiEp43lM', drive: '' }, 'aula-2': { youtube: 'K9Y7QZ2xTOI', drive: '' }, 'aula-3': { youtube: 'gljwP_YjE4U', drive: '' }, 'aula-4': { youtube: 'LPjb3diw3R8', drive: '' }, 'abertura': { youtube: '8WNK-2p9SiI', drive: '' }, 'cassio': { youtube: '', drive: '' } };
 function setupVideos(root) {
   root.querySelectorAll('.video-aula').forEach(box => {
     const v = VIDEOS[box.dataset.video] || {};
@@ -1345,6 +1346,7 @@ route();
   var inst = el('<div class="m-inst m-only" id="m-inst"><img src="share/app-icon-192.png" alt=""><div><b>Instale o app da Maratona</b><small>Abra direto da tela do celular, como um aplicativo.</small></div><button type="button" class="btn primary" id="inst-go">Instalar aplicativo</button><button type="button" class="x" id="inst-x" aria-label="Agora não">✕</button></div>');
   ini.append(inst); marca(inst, 'inicio', 0);
   marca(document.getElementById('video-inicio'), 'inicio', 0);
+  marca(document.getElementById('video-cassio'), 'inicio', -1);
   var pedido = null, ua = navigator.userAgent || '';
   var instalado = function () { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; };
   var fechado = false; try { fechado = localStorage.getItem('mpb-inst-x') === '1'; } catch (e) {}
