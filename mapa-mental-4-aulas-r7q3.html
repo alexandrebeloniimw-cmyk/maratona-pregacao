@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roteiro das 4 aulas · mapa mental</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="claude:search" content="Mapa mental interativo com o roteiro de quatro aulas de um curso sobre como ler, interpretar e pregar as histórias do Antigo Testamento. Cada aula é um ramo colorido que se abre para mostrar a ferramenta do dia, o que o aluno aprende, a ideia central e o que recebe naquele dia. Os nós expandem e recolhem, o mapa se arrasta e aproxima, e há uma vista em lista para o celular.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sereno e didático, como um mapa de estudo bem feito para um aluno de teologia.
+   IDEA: um mapa de trilhas que parte da Maratona e se abre em quatro caminhos, um por noite.
+   PICTURE: o próprio mapa mental, grande, com ramos curvos coloridos que crescem ao tocar.
+   COLOUR and TYPE: identidade da Maratona (Tinta, Caminho, Lâmpada, Névoa); Archivo nos títulos, Arial no texto.
+   LAYOUT: título modesto, barra de controles, mapa em tela cheia; no celular, lista recolhível. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F6F8FA,#0D1626);--paper:light-dark(#FFFFFF,#15223A);--ink:light-dark(#14233C,#E9EEF4);--soft:light-dark(#4A5A70,#A9B6C7);
+--line:light-dark(#D5DDE5,#2A3A55);--nevoa:light-dark(#EEF2F5,#1B2A45);--lamp:#E0A030;
+--a1:light-dark(#0F6E6E,#3FB3AE);--a2:light-dark(#B87A0E,#E8B04A);--a3:light-dark(#2D63A8,#6FA2E6);--a4:light-dark(#9A3657,#E07C9C);--g:light-dark(#14233C,#C9D3DE)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,"Liberation Sans",Helvetica,sans-serif;overflow-x:clip}
+h1,h2,.nt,.btn,.chip{font-family:Archivo,Arial,sans-serif}
+header{background:#14233C;color:#fff;padding:22px max(4vw,16px) 18px;border-left:10px solid var(--lamp)}
+.brand{font:700 13px Archivo,Arial;color:var(--lamp);letter-spacing:.04em}
+h1{font-size:clamp(28px,4.2vw,44px);line-height:1.05;margin:6px 0 6px;font-weight:800;text-wrap:balance}
+.sub{color:#DCE3EA;font-size:17px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.meta span{border:1px solid #3B4D6A;border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px max(4vw,16px);background:var(--paper);border-bottom:1px solid var(--line)}
+.chip,.btn{min-height:40px;border-radius:99px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-weight:700;font-size:14px;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.chip[aria-pressed=true] i{background:#fff}
+.btn:hover,.chip:hover{border-color:var(--soft)}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+.sp{flex:1}
+.hint{font-size:13px;color:var(--soft);padding:8px max(4vw,16px) 0}
+.fig{position:relative;height:calc(100vh - 120px);min-height:520px;overflow:hidden;touch-action:none;cursor:grab;
+background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px}
+.fig.drag{cursor:grabbing}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0}
+#links{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.n{position:absolute;left:0;top:0;border-radius:14px;background:var(--paper);border:1.5px solid var(--line);padding:10px 14px;box-shadow:0 1px 0 rgba(20,35,60,.06),0 6px 18px -10px rgba(20,35,60,.35);
+transition:opacity .35s;font-size:14.5px;line-height:1.35;color:var(--ink);text-align:left}
+.n.off{opacity:0;pointer-events:none}
+button.n{cursor:pointer;font-family:inherit}
+button.n:hover{border-color:var(--c)}
+.n .nt{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
+.n .tg{font-size:12.5px;color:var(--soft);margin-top:2px}
+.n .cv{margin-left:auto;flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--nevoa);color:var(--c);font:800 14px Archivo,Arial;transition:transform .3s}
+.n[aria-expanded=true] .cv{transform:rotate(45deg)}
+.d0{background:#14233C;color:#fff;border:0;padding:18px 22px;border-radius:20px;text-align:center}
+.d0 .nt{font-size:20px;font-weight:800;justify-content:center;color:#fff}.d0 .tg{color:var(--lamp);font-size:13px}
+.d1{background:var(--c);border-color:var(--c);color:#fff;padding:12px 16px}
+.d1 .nt{font-size:17px;font-weight:800}.d1 .tg{color:rgba(255,255,255,.88);font-size:13px}
+.d1 .cv{background:rgba(255,255,255,.2);color:#fff}
+.d1 .k{font:800 12px Archivo,Arial;letter-spacing:.06em;opacity:.9}
+.d2 .ic{width:26px;height:26px;border-radius:8px;flex:none;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.d2 .ic svg{width:16px;height:16px}
+.d3{background:color-mix(in srgb,var(--c) 8%,var(--paper));border-color:color-mix(in srgb,var(--c) 30%,var(--line));border-left:4px solid var(--c)}
+.d3 b{color:var(--c)}
+.d3.idea{font-family:Archivo,Arial;font-weight:700;font-size:15.5px;border-left-color:var(--lamp)}
+.zoom{position:absolute;right:14px;bottom:14px;display:flex;flex-direction:column;gap:6px;z-index:3}
+.zoom .btn{width:44px;height:44px;padding:0;justify-content:center;font-size:20px;box-shadow:0 4px 14px -8px rgba(0,0,0,.4)}
+#list{display:none;padding:12px max(4vw,16px) 24px;max-width:860px}
+body.lst #list{display:block}body.lst .fig,body.lst .hint{display:none}
+.li{border-left:3px solid var(--c);margin:8px 0 8px 2px;padding-left:12px}
+.li>button,.li>div{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);font:inherit;padding:8px 0;cursor:pointer}
+.li>button .nt{font-family:Archivo,Arial;font-weight:700;font-size:16px;display:flex;gap:8px;align-items:center}
+.li>button .nt::after{content:"+";margin-left:auto;color:var(--c);font:800 18px Archivo}
+.li>button[aria-expanded=true] .nt::after{content:"−"}
+.li .tg{font-size:13.5px;color:var(--soft)}
+.li .kids{display:none}.li>button[aria-expanded=true]+.kids{display:block}
+.li.l1>button{background:var(--c);color:#fff;border-radius:12px;padding:10px 14px}.li.l1>button .tg{color:rgba(255,255,255,.9)}.li.l1>button .nt::after{color:#fff}
+.li.l1{border:0;padding:0;margin:12px 0}
+.li.leaf{font-size:15px;padding:4px 0 4px 12px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:14px max(4vw,16px) 22px;font-size:13px;color:var(--soft);border-top:1px solid var(--line);background:var(--paper)}
+footer b{font-family:Archivo,Arial;color:var(--ink)}
+@media(max-width:600px){.bar{position:static}header{padding:18px 16px 14px;border-left-width:6px}.sub{font-size:15.5px}.chip,.btn{min-height:44px}.fig{height:70vh}}
+@media(prefers-reduced-motion:reduce){.n,.n .cv{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">MARATONA PREGAÇÃO BÍBLICA</div>
+  <h1>Roteiro das 4 aulas</h1>
+  <p class="sub">Ler, interpretar e pregar as histórias do Antigo Testamento. Toque em cada aula para ver o que você vai aprender e a ferramenta que recebe naquele dia.</p>
+  <div class="meta"><span>4 a 7 de janeiro de 2027</span><span>ao vivo, 20h às 21h10</span><span>gratuito · vagas limitadas</span><span>Bíblia: ARC</span></div>
+</header>
+<div class="bar" role="toolbar" aria-label="Controles do mapa">
+  <span id="chips" style="display:contents"></span>
+  <span class="sp"></span>
+  <button class="btn" id="bAll">Abrir tudo</button>
+  <button class="btn" id="bNone">Recolher</button>
+  <button class="btn" id="bView" aria-pressed="false">Ver em lista</button>
+</div>
+<div class="hint">Toque num ramo para abrir ou fechar. Arraste para mover o mapa; use + e − ou Ctrl + roda do mouse para aproximar.</div>
+<div class="fig" id="fig">
+  <div id="stage"><svg id="links"></svg></div>
+  <div class="zoom"><button class="btn" id="zIn" aria-label="Aproximar">+</button><button class="btn" id="zOut" aria-label="Afastar">−</button><button class="btn" id="zFit" aria-label="Ajustar à tela">⤢</button></div>
+</div>
+<div id="list"></div>
+<footer><span>Base: Fee e Stuart, <i>Entendes o que lês?</i>, cap. 1 e 5 · textos bíblicos na ARC</span><span>uma iniciativa <b>PAVIMENTANDO O CAMINHO</b></span></footer>
+
+<script>
+{
+const IC={
+ fer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.3-.6-.6-2.3z"/></svg>',
+ apr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5 12 3l10 3.5L12 10z"/><path d="M6 8.5V14c0 1.7 2.7 3 6 3s6-1.3 6-3V8.5"/></svg>',
+ aula:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-5a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h5z"/></svg>',
+ ide:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',
+ cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+ rel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>',
+ per:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>',
+ fim:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>'};
+const L=(t,x={})=>Object.assign({t},x);
+const AULAS=[
+ {c:'--a1',k:'AULA 1 · SEG 4/1',t:'Gideão e a lã',r:'Juízes 6.36–40',
+  fer:['Perguntas de contexto e de conteúdo','Fee e Stuart, cap. 1, p. 34–37',[
+   '<b>Contexto histórico:</b> em que época e situação isto aconteceu?','<b>Contexto literário:</b> o que vem antes e o que vem depois? Por que a cena está aqui?','<b>Conteúdo:</b> palavras, costumes ou objetos que pedem explicação (eira, velo de lã, orvalho)','<b>Regra do dia:</b> suas observações primeiro; dicionário e comentário depois']],
+  apr:['Fazer três perguntas antes de aplicar um texto','Descobrir o que a cena significou para os primeiros ouvintes','Separar o que o texto diz de opinião e comentário'],
+  aula:'Responder com Juízes 6: a situação de Israel, o que Deus já tinha dito a Gideão, o que ele já tinha recebido e o que vem depois',
+  ide:'Um texto não pode significar para nós o que nunca significou para eles.',
+  rec:['<b>12h</b> · PDF da Aula 1 e a ficha de estudo','<b>20h</b> · aula ao vivo','<b>21h10</b> · abre a Tarefa 1 · Contexto','<b>Prazo</b> · terça, 5/1, às 20h']},
+ {c:'--a2',k:'AULA 2 · TER 5/1',t:'José vendido pelos irmãos',r:'Gênesis 37',
+  fer:['Como uma narrativa se constrói','Fee e Stuart, cap. 5, p. 110–118',[
+   '<b>Personagens, enredo e desfecho:</b> na história bíblica, o protagonista é Deus','<b>Três níveis:</b> a grande história de Deus, a história de Israel e cada cena','<b>O que a narrativa não é:</b> nem alegoria, nem lição de moral','<b>Narrador e cenas:</b> o narrador escolhe o que contar e raramente comenta','<b>Personagens e diálogo:</b> a primeira fala costuma ser uma pista']],
+  apr:['Reconhecer os três níveis da narrativa','Ler narrador, cenas e a primeira fala de cada personagem','Ver Deus como protagonista, mesmo sem ser citado'],
+  aula:'Dividir Gênesis 37 em seis cenas e anotar o que observar em cada uma',
+  ide:'O narrador mostra mais do que explica; a cena só se entende dentro da história maior.',
+  rec:['<b>12h</b> · PDF da Aula 2','<b>20h</b> · aula ao vivo','<b>21h10</b> · abre a Tarefa 2 · Leitura da narrativa','<b>Prazo</b> · quarta, 6/1, às 20h']},
+ {c:'--a3',k:'AULA 3 · QUA 6/1',t:'Rute e Noemi',r:'Rute 1',
+  fer:['Enredo, estrutura e ensino implícito','Fee e Stuart, cap. 5, p. 118–125',[
+   '<b>Enredo:</b> onde o ritmo desacelera costuma estar o foco do narrador','<b>Estrutura:</b> palavras que se repetem e molduras que abrem e fecham','<b>Deus como herói:</b> a presença de Deus, explícita ou implícita','<b>Ensino implícito:</b> implícito não é secreto']],
+  apr:['Achar conflito, virada, desfecho e onde o ritmo desacelera','Notar palavras que se repetem e molduras do texto','Distinguir ensino implícito de “significado secreto”'],
+  aula:'Três buscas em Rute 1: onde o ritmo desacelera, que palavra se repete e o que é ensinado sem ser dito',
+  ide:'Implícito não é secreto: precisa poder ser mostrado no próprio texto.',
+  rec:['<b>12h</b> · PDF da Aula 3','<b>20h</b> · aula ao vivo','<b>21h10</b> · abre a Tarefa 3 · Enredo e implícito','<b>Prazo</b> · quinta, 7/1, às 20h']},
+ {c:'--a4',k:'AULA 4 · QUI 7/1',t:'José na casa de Potifar',r:'Gênesis 39',
+  fer:['Erros comuns, princípios e o sermão','Fee e Stuart, cap. 5, p. 125–130',[
+   '<b>Nove erros comuns:</b> a lista da “Consulta rápida” para conferir a própria leitura','<b>Três princípios:</b> a narrativa registra o que aconteceu; ilustra o que é ensinado em outros lugares; Deus é o herói','<b>Sermão em seis movimentos:</b> cenário, conflito, desenvolvimento, virada, desfecho e mensagem']],
+  apr:['Conferir a própria leitura contra os nove erros comuns','Aplicar os três princípios de interpretação','Montar um esboço de sermão narrativo fiel ao texto'],
+  aula:'Testar leituras populares de Gênesis 39 e montar com a turma os seis movimentos do texto',
+  ide:'O centro não é José como herói, mas o SENHOR que estava com José.',
+  rec:['<b>12h</b> · PDF da Aula 4 e a apostila completa','<b>20h</b> · aula ao vivo','<b>21h10</b> · abre a Tarefa final · Esboço','<b>Prazo</b> · sexta, 8/1, às 12h']}];
+let uid=0;const mk=(o)=>(o.id='n'+(uid++),o.kids=o.kids||[],o);
+const root=mk({d:0,t:'Maratona',tg:'4 aulas · 4 noites',c:'--g',open:true,kids:[]});
+AULAS.forEach((a,i)=>{
+ const C=a.c,leaf=(t,x)=>mk({d:3,t,c:C,...x}),cat=(ic,t,tg,kids)=>mk({d:2,ic,t,tg,c:C,kids});
+ root.kids.push(mk({d:1,side:1,aula:i,k:a.k,t:a.t,tg:a.r,c:C,open:true,kids:[
+  cat('fer','Ferramenta do dia',a.fer[0],[leaf('<span class="tg">'+a.fer[1]+'</span>'),...a.fer[2].map(x=>leaf(x))]),
+  cat('apr','Você vai aprender a',a.apr.length+' passos',a.apr.map(x=>leaf(x))),
+  cat('aula','Na aula, com o texto','A ferramenta em ação',[leaf(a.aula)]),
+  cat('ide','Ideia para levar','A frase da noite',[leaf(a.ide,{cls:'idea'})]),
+  cat('cal','O que você recebe no dia','Materiais e tarefa',a.rec.map(x=>leaf(x)))]}));
+});
+const G='--g',gl=(t)=>mk({d:3,t,c:G}),gc=(ic,t,tg,kids)=>mk({d:2,ic,t,tg,c:G,kids});
+root.kids.push(mk({d:1,side:-1,k:'TODA NOITE',t:'Cada aula, 70 minutos',tg:'o mesmo roteiro em 6 momentos',c:G,open:true,kids:[
+ gc('rel','Os 6 momentos','da entrada à tarefa',[['Entrada',5,'uma pergunta para despertar a turma'],['Leitura e observação',10,'o texto lido na ARC e as quatro perguntas'],['Ferramenta da vez',15,'o recurso de leitura do dia'],['Ferramenta em ação',20,'a turma aplica a ferramenta ao texto'],['Descoberta',10,'as quatro camadas, com Deus no centro'],['Síntese e tarefa',10,'resumo em frases e a tarefa do dia']].map(([a,m,d],j)=>gl('<b>'+(j+1)+'. '+a+'</b> · '+m+' min<br>'+d))),
+ gc('per','As 4 perguntas de sempre','antes de qualquer conclusão',['Quem está na cena?','Onde e quando?','O que acontece?','O que Deus faz?'].map(gl)),
+ gc('ide','As 4 camadas da descoberta','separar para não misturar',['O que o texto afirma','Interpretação','Inferência','Aplicação fiel'].map(gl))]}));
+root.kids.push(mk({d:1,side:-1,k:'AO FINAL',t:'O que você leva',tg:'esboço e certificado',c:G,open:true,kids:[
+ gc('apr','Seu esboço de sermão','em seis movimentos',[gl('Cenário, conflito, desenvolvimento, virada, desfecho e mensagem'),gl('A pergunta de fundo: o que Deus faz na história?')]),
+ gc('fim','Certificado de participação','para quem cumpre os dois',[gl('Presença ao vivo em pelo menos 3 das 4 aulas'),gl('As 4 tarefas entregues no prazo')])]}));
+
+const all=[];(function w(n,p){n.p=p;all.push(n);n.kids.forEach(k=>w(k,n))})(root,null);
+const vis=n=>{for(let p=n.p;p;p=p.p)if(!p.open)return false;return true};
+const stage=document.getElementById('stage'),svg=document.getElementById('links'),fig=document.getElementById('fig');
+const html=n=>{const cv=n.kids.length?'<span class="cv" aria-hidden="true">+</span>':'';
+ if(n.d===0)return '<div class="nt">'+n.t+'</div><div class="tg">'+n.tg+'</div>';
+ if(n.d===1)return '<div class="k">'+n.k+'</div><div class="nt">'+n.t+cv+'</div><div class="tg">'+n.tg+'</div>';
+ if(n.d===2)return '<div class="nt"><span class="ic">'+IC[n.ic]+'</span><span>'+n.t+'</span>'+cv+'</div><div class="tg">'+n.tg+'</div>';
+ return n.t};
+const MW=[190,236,250,300];
+all.forEach(n=>{const el=document.createElement(n.kids.length?'button':'div');el.className='n d'+n.d+(n.cls?' '+n.cls:'');el.id=n.id;
+ el.style.setProperty('--c','var('+n.c+')');el.style.width=MW[n.d]+'px';el.innerHTML=html(n);
+ if(n.kids.length){el.type='button';el.addEventListener('click',e=>{if(moved)return;toggle(n)})}
+ stage.appendChild(el);n.el=el;n.x=n.y=0});
+function measure(){all.forEach(n=>{n.w=n.el.offsetWidth;n.h=n.el.offsetHeight})}
+const GX=[70,56,44],GY=14;
+function layout(){
+ const sh=n=>{const ks=n.open?n.kids:[];if(!ks.length)return n.sz=n.h;let s=ks.reduce((a,k)=>a+sh(k),0)+GY*(ks.length-1);return n.sz=Math.max(n.h,s)};
+ const place=(n,x,y,dir)=>{n.tx=x;n.ty=y;const ks=n.open?n.kids:[];if(!ks.length)return;
+  let s=ks.reduce((a,k)=>a+k.sz,0)+GY*(ks.length-1),cy=y-s/2;
+  ks.forEach(k=>{const kx=x+dir*(n.w/2+GX[Math.min(n.d,2)]+k.w/2);place(k,kx,cy+k.sz/2,dir);cy+=k.sz+GY})};
+ root.tx=0;root.ty=0;
+ [1,-1].forEach(dir=>{const ks=root.kids.filter(k=>k.side===dir);ks.forEach(sh);
+  const gap=GY*2.2;let s=ks.reduce((a,k)=>a+k.sz,0)+gap*(ks.length-1),cy=-s/2;
+  ks.forEach(k=>{place(k,dir*(root.w/2+90+k.w/2),cy+k.sz/2,dir);cy+=k.sz+gap})});
+ all.forEach(n=>{if(!vis(n)){let p=n.p;while(!vis(p))p=p.p;n.tx=p.tx;n.ty=p.ty}});
+}
+function draw(){let s='';all.forEach(n=>{if(!n.p||n.el.classList.contains('off'))return;const p=n.p,dir=Math.sign(n.x-p.x)||1;
+ const x1=p.x+dir*p.w/2,y1=p.y,x2=n.x-dir*n.w/2,y2=n.y,mx=(x1+x2)/2,w=n.d===1?4:n.d===2?2.6:1.8;
+ s+='<path d="M'+x1+' '+y1+'C'+mx+' '+y1+' '+mx+' '+y2+' '+x2+' '+y2+'" fill="none" stroke="var('+n.c+')" stroke-width="'+w+'" stroke-linecap="round" opacity="'+(n.d===3?.55:.9)+'"/>'});
+ svg.innerHTML=s}
+function pos(){all.forEach(n=>{n.el.style.transform='translate('+(n.x-n.w/2)+'px,'+(n.y-n.h/2)+'px)'})}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let anim=0;
+function render(fit){measure();layout();
+ all.forEach(n=>{n.el.classList.toggle('off',!vis(n));if(n.kids.length)n.el.setAttribute('aria-expanded',!!n.open);n.fx=n.x;n.fy=n.y});
+ cancelAnimationFrame(anim);const t0=performance.now(),D=RM?0:420;
+ const step=t=>{let k=D?Math.min(1,(t-t0)/D):1;k=1-Math.pow(1-k,3);
+  all.forEach(n=>{n.x=n.fx+(n.tx-n.fx)*k;n.y=n.fy+(n.ty-n.fy)*k});pos();draw();if(k<1)anim=requestAnimationFrame(step);else if(fit)fitView()};
+ anim=requestAnimationFrame(step);buildList()}
+/* pan & zoom */
+let V={x:0,y:0,s:1};const apply=()=>stage.style.transform='translate('+V.x+'px,'+V.y+'px) scale('+V.s+')';
+function fitView(only){const ns=all.filter(n=>vis(n)&&(!only||only.includes(n)));let a=1e9,b=1e9,c=-1e9,d=-1e9;
+ ns.forEach(n=>{a=Math.min(a,n.tx-n.w/2);c=Math.max(c,n.tx+n.w/2);b=Math.min(b,n.ty-n.h/2);d=Math.max(d,n.ty+n.h/2)});
+ const W=fig.clientWidth,H=fig.clientHeight,pad=40;V.s=Math.max(.25,Math.min(1.1,(W-pad*2)/(c-a),(H-pad*2)/(d-b)));
+ V.x=W/2-(a+c)/2*V.s;V.y=H/2-(b+d)/2*V.s;stage.style.transition=RM?'':'transform .45s cubic-bezier(.2,.7,.2,1)';apply();setTimeout(()=>stage.style.transition='',480)}
+function zoomAt(f,cx,cy){const ns=Math.max(.25,Math.min(2.2,V.s*f));V.x=cx-(cx-V.x)*ns/V.s;V.y=cy-(cy-V.y)*ns/V.s;V.s=ns;apply()}
+const P=new Map();let moved=false,last=null,pd=0;
+fig.addEventListener('pointerdown',e=>{if(e.target.closest('.zoom'))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;last={x:e.clientX,y:e.clientY};
+ if(P.size===2){const [p,q]=[...P.values()];pd=Math.hypot(p.x-q.x,p.y-q.y)}});
+fig.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});const r=fig.getBoundingClientRect();
+ if(P.size===2){const [p,q]=[...P.values()],nd=Math.hypot(p.x-q.x,p.y-q.y);if(pd)zoomAt(nd/pd,(p.x+q.x)/2-r.left,(p.y+q.y)/2-r.top);pd=nd;moved=true;return}
+ const dx=e.clientX-last.x,dy=e.clientY-last.y;if(!moved&&Math.hypot(dx,dy)<5)return;
+ if(!moved){moved=true;fig.setPointerCapture(e.pointerId);fig.classList.add('drag')}
+ V.x+=dx;V.y+=dy;last={x:e.clientX,y:e.clientY};apply()});
+const up=e=>{P.delete(e.pointerId);pd=0;fig.classList.remove('drag');setTimeout(()=>moved=false,0)};
+fig.addEventListener('pointerup',up);fig.addEventListener('pointercancel',up);
+fig.addEventListener('wheel',e=>{e.preventDefault();const r=fig.getBoundingClientRect();
+ if(e.ctrlKey||e.metaKey)zoomAt(Math.exp(-e.deltaY*.0025),e.clientX-r.left,e.clientY-r.top);else{V.x-=e.deltaX;V.y-=e.deltaY;apply()}},{passive:false});
+document.getElementById('zIn').onclick=()=>zoomAt(1.2,fig.clientWidth/2,fig.clientHeight/2);
+document.getElementById('zOut').onclick=()=>zoomAt(1/1.2,fig.clientWidth/2,fig.clientHeight/2);
+document.getElementById('zFit').onclick=()=>fitView();
+/* actions */
+const aulasN=root.kids.filter(k=>k.aula!==undefined);let focus=-1;
+function toggle(n){n.open=!n.open;if(!n.open)n.kids.forEach(function c(k){k.open=false;k.kids.forEach(c)});render(false)}
+function setAll(v){all.forEach(n=>{if(n.kids.length)n.open=v});root.open=true;if(!v)root.kids.forEach(k=>k.open=true);focus=-1;chipState();render(true)}
+function focusAula(i){focus=focus===i?-1:i;root.kids.forEach((k,j)=>{k.open=focus<0||k.aula===i;k.kids.forEach(c=>{c.open=k.aula===i})});chipState();
+ measure();layout();render(false);setTimeout(()=>fitView(focus<0?null:[aulasN[i],...all.filter(n=>{for(let p=n.p;p;p=p.p)if(p===aulasN[i])return vis(n);return false})]),440)}
+const chips=document.getElementById('chips');
+chips.innerHTML=AULAS.map((a,i)=>'<button class="chip" data-i="'+i+'" aria-pressed="false" style="--c:var('+a.c+')"><i></i>Aula '+(i+1)+'</button>').join('');
+chips.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{if(document.body.classList.contains('lst')){const t=document.querySelector('#list [data-id="'+aulasN[+b.dataset.i].id+'"]');aulasN[+b.dataset.i].open=true;buildList();document.querySelector('#list [data-id="'+aulasN[+b.dataset.i].id+'"]').scrollIntoView({behavior:'smooth',block:'start'});return}focusAula(+b.dataset.i)});
+function chipState(){chips.querySelectorAll('.chip').forEach((b,i)=>b.setAttribute('aria-pressed',i===focus))}
+document.getElementById('bAll').onclick=()=>setAll(true);
+document.getElementById('bNone').onclick=()=>setAll(false);
+const bView=document.getElementById('bView');
+function setView(l){document.body.classList.toggle('lst',l);bView.setAttribute('aria-pressed',l);bView.textContent=l?'Ver como mapa':'Ver em lista';if(!l)render(true)}
+bView.onclick=()=>setView(!document.body.classList.contains('lst'));
+/* list view */
+const list=document.getElementById('list');
+function li(n){const st='style="--c:var('+n.c+')"';
+ if(!n.kids.length)return '<div class="li leaf" '+st+'>'+n.t+'</div>';
+ const head=n.d===1?'<div class="tg" style="font-weight:700">'+n.k+'</div>':'';
+ return '<div class="li l'+n.d+'" '+st+'><button type="button" data-id="'+n.id+'" aria-expanded="'+!!n.open+'">'+head+'<span class="nt">'+n.t+'</span><span class="tg">'+n.tg+'</span></button><div class="kids">'+n.kids.map(li).join('')+'</div></div>'}
+function buildList(){const order=[...aulasN,...root.kids.filter(k=>k.aula===undefined)];list.innerHTML=order.map(li).join('')}
+list.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const n=all.find(x=>x.id===b.dataset.id);n.open=!n.open;b.setAttribute('aria-expanded',n.open)});
+let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!document.body.classList.contains('lst'))fitView()},150)}).observe(fig);
+if(innerWidth<600)setView(true);
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{measure();layout();all.forEach(n=>{n.x=n.tx;n.y=n.ty});render(true)});
+}
+</script>
+</body>
+</html>
