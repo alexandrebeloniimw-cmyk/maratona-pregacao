@@ -310,9 +310,13 @@ body:not(.sub) main.wrap, body:not(.sub) nav.tabs .wrap, body:not(.sub) .foot .w
   <section class="view" id="v-inicio">
     <section class="cassio" id="video-cassio" aria-label="Vídeo: Invista em Missões na Paraíba e no Rio Grande do Norte">
       <h3 class="cassio-t">Invista em Missões na Paraíba e no Rio Grande do Norte</h3>
-      <div class="cassio-palco">
+      <div class="cassio-grid">
+        <div class="cassio-lado esq"><a class="cassio-img" href="share/nordeste-sabores.jpg" target="_blank" rel="noopener"><img src="share/nordeste-sabores.jpg" alt="Mapa ilustrado do Nordeste com as comidas típicas de cada estado" loading="lazy"></a><a class="cassio-img" href="share/nordeste-regiao.jpg" target="_blank" rel="noopener"><img src="share/nordeste-regiao.jpg" alt="Mapa do Brasil com a Região Nordeste em destaque" loading="lazy"></a></div>
+        <div class="cassio-palco">
         <img class="cassio-mapa" src="share/mapa-nordeste.png" alt="" aria-hidden="true">
         <div class="cassio-cel"><div class="cassio-tela"><div class="yt"></div><button class="shield" type="button" aria-label="Ligar o som do vídeo: Invista em Missões na Paraíba e no Rio Grande do Norte"></button><span class="mudo">🔇 Toque para ouvir</span></div></div>
+      </div>
+        <div class="cassio-lado dir"><a class="cassio-img" href="share/nordeste-gibao.jpg" target="_blank" rel="noopener"><img src="share/nordeste-gibao.jpg" alt="Desenho do chapéu de couro do vaqueiro e de um mandacaru sobre o mapa do Nordeste, com o Rio Grande do Norte em destaque" loading="lazy"></a></div>
       </div>
     </section>
     <section class="video-aula curto" data-video="abertura" aria-label="Vídeo de abertura" id="video-inicio" hidden><div class="v-head"><span class="eyebrow">Vídeo de abertura</span><h3>Bem-vindo à Maratona</h3><p>Um vídeo curto para começar. Toque para assistir.</p></div><div class="v-frame"><button class="v-play" type="button" aria-label="Assistir ao vídeo da abertura"><span class="v-circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span class="v-t">Assistir ao vídeo</span><span class="v-s">Vídeo curto · toque para carregar</span></button></div><div class="v-foot"><span>O vídeo só carrega quando você toca. Economiza seus dados.</span><a class="v-ext" href="#" target="_blank" rel="noopener" hidden>Abrir em outra janela</a></div></section>
@@ -1104,6 +1108,17 @@ route();
 .cassio-tela .shield { position: absolute; inset: 0; z-index: 2; border: 0; padding: 0; background: transparent; cursor: pointer; }
 .cassio-tela .mudo { position: absolute; z-index: 3; left: 10px; right: 10px; bottom: 14px; font: 700 12.5px var(--text); color: #14233C; background: rgba(255,255,255,.94); border-radius: 99px; padding: 7px 4px; pointer-events: none; }
 .cassio.som .mudo { display: none; }
+.cassio-grid { display: grid; gap: 14px 12px; grid-template-columns: 1fr 1fr; align-items: center; }
+.cassio-lado { display: contents; }
+.cassio-grid .cassio-palco { grid-column: 1 / -1; order: -1; }
+.cassio-lado.esq .cassio-img:first-child { grid-column: 1 / -1; }
+.cassio-img { display: block; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 6px; box-shadow: 0 6px 18px rgba(20,35,60,.12); }
+.cassio-img img { display: block; width: 100%; height: auto; border-radius: 9px; }
+@media (min-width: 860px) {
+  .cassio-grid { grid-template-columns: 1fr 440px 1fr; align-items: center; gap: 22px; }
+  .cassio-lado { display: grid; gap: 12px; }
+  .cassio-grid .cassio-palco { grid-column: auto; order: 0; }
+}
 @media (min-width: 860px) { .cassio { margin: 30px 0 70px; } .cassio-t { margin-bottom: 44px; } .cassio-palco { overflow: visible; padding: 50px 0 40px; } .cassio-mapa { transform: scale(1.16); } }
 </style>
 <script>
