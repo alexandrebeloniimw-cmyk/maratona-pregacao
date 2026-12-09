@@ -769,7 +769,7 @@ function renderArticle(sectionId, tplId, head, aula, i) {
 }
 
 // Vídeos das aulas: preencher youtube (id do vídeo) OU drive (id do arquivo). Vazio = seção escondida.
-const VIDEOS = { 'aula-1': { youtube: '0QakiEp43lM', drive: '' }, 'aula-2': { youtube: 'K9Y7QZ2xTOI', drive: '' }, 'aula-3': { youtube: 'gljwP_YjE4U', drive: '' }, 'aula-4': { youtube: 'LPjb3diw3R8', drive: '' }, 'abertura': { youtube: '8WNK-2p9SiI', drive: '' }, 'cassio': { youtube: '', drive: '1A8M26ODpC7_Ed-IlgeTUHbhYCWwCrgjY' } };
+const VIDEOS = { 'aula-1': { youtube: '0QakiEp43lM', drive: '' }, 'aula-2': { youtube: 'K9Y7QZ2xTOI', drive: '' }, 'aula-3': { youtube: 'gljwP_YjE4U', drive: '' }, 'aula-4': { youtube: 'LPjb3diw3R8', drive: '' }, 'abertura': { youtube: '8WNK-2p9SiI', drive: '' }, 'cassio': { youtube: 'kpgsnFPCSfI', drive: '' } };
 function setupVideos(root) {
   root.querySelectorAll('.video-aula').forEach(box => {
     const v = VIDEOS[box.dataset.video] || {};
