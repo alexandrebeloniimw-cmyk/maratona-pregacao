@@ -55,9 +55,9 @@ footer{text-align:center;font-size:11px;letter-spacing:.08em;color:#8795a3;paddi
 (function(){
   // Preencher ao ligar: CSV publicado da aba "Grupo" (colunas: Nome, Cidade, Status 1/0),
   // endereço formResponse do formulário "Estou no grupo" e o entry.N do campo e-mail.
-  const CSV_GRUPO = '';
-  const FORM_POST = '';
-  const FORM_CAMPO = '';
+  const CSV_GRUPO = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTlSDJDd1lMgNDaEZYyoXz09ZeHubAe7QZ2oP5hilrS2hX2rUwWwYAgMkQPtdHk19ovkRwHLfhjCqDq/pub?gid=1669768524&single=true&output=csv';
+  const FORM_POST = 'https://docs.google.com/forms/d/e/1FAIpQLSftpisopnq_-IveCg8JE7ALNv3U9mwnUeqBv1TEeGSu7z4bZQ/formResponse';
+  const FORM_CAMPO = 'entry.882143236';
   const DEMO = [['Ana Exemplo Souza','Rio de Janeiro',1],['Bruno Exemplo Lima','Niterói',1],['Carla Exemplo Dias','São Gonçalo',0],['Davi Exemplo Rocha','Duque de Caxias',1],['Eduardo Exemplo','Nova Iguaçu',0],['Fernanda Exemplo','Belford Roxo',1]];
   let DADOS=[], aba=1;
   const $=id=>document.getElementById(id), norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
