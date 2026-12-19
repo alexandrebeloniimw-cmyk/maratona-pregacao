@@ -32,12 +32,15 @@ li b{font-weight:normal;font-size:15px;display:block}li span.c{font-size:12.5px;
 .ok{color:var(--caminho);font-weight:bold;font-size:13px;white-space:nowrap}.no{color:#8A5A00;font-weight:bold;font-size:13px;white-space:nowrap}
 .vazio{color:#6b7a89;font-size:14px;padding:14px 2px}
 .foot{font-size:12.5px;color:#6b7a89;margin-top:18px;line-height:1.45}
+.aviso{background:#FFF3DC;color:#5a3d00;font-size:14.5px;line-height:1.45;padding:12px 14px;border-radius:12px;margin:0 0 14px;border-left:5px solid var(--lampada)}
+.dica.erro{color:#a33;font-weight:bold}
 .demo{background:#FFF3DC;color:#8A5A00;font-size:13px;padding:8px 12px;border-radius:8px;margin-bottom:12px}
 footer{text-align:center;font-size:11px;letter-spacing:.08em;color:#8795a3;padding:0 0 24px}
 </style></head><body>
 <header><div class="in"><small>MARATONA PREGAÇÃO BÍBLICA</small><h1>Lista de presença do grupo</h1><p>Você já está no grupo da turma no WhatsApp? Confirme em 30 segundos com o e-mail da sua inscrição.</p></div></header>
 <main class="in">
   <div class="demo" id="demo" hidden>Prévia com nomes fictícios. A lista real aparece quando a planilha for ligada.</div>
+  <div class="aviso"><b>Importante:</b> a partir de <b>sábado, 26/12, às 8h</b>, os materiais da Maratona (pasta Arquivos e PDFs das aulas) e os e-mails do curso ficam <b>só para quem confirmou presença</b> nesta lista. Quem confirmar depois recebe o acesso de volta automaticamente.</div>
   <div class="cnt">Já confirmaram<br><b id="n-ok">–</b> <span id="n-tot"></span><div class="bar"><i id="bar"></i></div></div>
   <form class="conf" id="conf">
     <label for="em"><b>Confirme sua presença no grupo</b></label>
@@ -59,7 +62,10 @@ footer{text-align:center;font-size:11px;letter-spacing:.08em;color:#8795a3;paddi
   const FORM_POST = 'https://docs.google.com/forms/d/e/1FAIpQLSftpisopnq_-IveCg8JE7ALNv3U9mwnUeqBv1TEeGSu7z4bZQ/formResponse';
   const FORM_CAMPO = 'entry.882143236';
   const DEMO = [['Ana Exemplo Souza','Rio de Janeiro',1],['Bruno Exemplo Lima','Niterói',1],['Carla Exemplo Dias','São Gonçalo',0],['Davi Exemplo Rocha','Duque de Caxias',1],['Eduardo Exemplo','Nova Iguaçu',0],['Fernanda Exemplo','Belford Roxo',1]];
-  let DADOS=[], aba=1;
+  const SAL = 'maratona-2027:';
+  let DADOS=[], CODIGOS=null, aba=1;
+  const chave=e=>{e=e.trim().toLowerCase();const p=e.split('@');if(p.length===2&&(p[1]==='gmail.com'||p[1]==='googlemail.com'))e=p[0].replace(/\./g,'').replace(/\+.*$/,'')+'@gmail.com';return e;};
+  async function codigo(e){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(SAL+chave(e)));return Array.from(new Uint8Array(b)).slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('');}
   const $=id=>document.getElementById(id), norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
   function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++;}else q=false;}else f+=c;}else if(c=='"')q=true;else if(c==','){r.push(f);f='';}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);rows.push(r);r=[];f='';}else f+=c;}if(f||r.length){r.push(f);rows.push(r);}return rows;}
   function desenha(){
@@ -74,15 +80,24 @@ footer{text-align:center;font-size:11px;letter-spacing:.08em;color:#8795a3;paddi
   function carrega(){
     if(!CSV_GRUPO){DADOS=DEMO.slice();$('demo').hidden=false;desenha();return;}
     fetch(CSV_GRUPO+'&t='+Date.now()).then(r=>r.ok?r.text():Promise.reject()).then(t=>{
-      DADOS=parseCSV(t).slice(1).map(r=>[(r[0]||'').trim(),(r[1]||'').trim(),/^(1|sim|true|verdadeiro)$/i.test((r[2]||'').trim())?1:0]).filter(r=>r[0]);
+      const LIN=parseCSV(t).slice(1);
+      const cods={};LIN.forEach(r=>{const c=(r[3]||'').trim();if(c)cods[c]=/^(1|sim|true|verdadeiro)$/i.test((r[2]||'').trim())?1:0;});
+      CODIGOS=Object.keys(cods).length?cods:null;
+      DADOS=LIN.map(r=>[(r[0]||'').trim(),(r[1]||'').trim(),/^(1|sim|true|verdadeiro)$/i.test((r[2]||'').trim())?1:0]).filter(r=>r[0]);
       desenha();}).catch(()=>{});
   }
-  $('conf').addEventListener('submit',e=>{e.preventDefault();
+  $('conf').addEventListener('submit',async e=>{e.preventDefault();
     const em=$('em').value.trim().toLowerCase(); if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return;
-    const fim=()=>{$('msg').className='dica ok2';$('msg').textContent='Presença recebida! Se o e-mail for o da inscrição, seu nome passa para "Confirmaram" em até 5 minutos.';$('em').value='';$('btn').classList.add('off');setTimeout(()=>$('btn').classList.remove('off'),8000);};
+    const erro=t=>{$('msg').className='dica erro';$('msg').textContent=t;};
+    if(CODIGOS && crypto.subtle){
+      const c=await codigo(em);
+      if(!(c in CODIGOS)) return erro('Este e-mail não está na lista de inscritos. Confira se digitou certo (ex.: gmail, hotmail) e use o MESMO e-mail da inscrição.');
+      if(CODIGOS[c]===1){$('msg').className='dica ok2';$('msg').textContent='Você já está confirmado(a). Seu acesso aos materiais e aos e-mails da Maratona está garantido.';return;}
+    }
+    const fim=()=>{$('msg').className='dica ok2';$('msg').textContent='Presença confirmada! Seu nome passa para "Confirmaram" em até 10 minutos, e você continua com acesso aos materiais e aos e-mails da Maratona.';$('em').value='';$('btn').classList.add('off');setTimeout(()=>$('btn').classList.remove('off'),8000);};
     if(!FORM_POST){fim();return;}
     const fd=new URLSearchParams();fd.append(FORM_CAMPO,em);
-    fetch(FORM_POST,{method:'POST',mode:'no-cors',body:fd}).then(fim).catch(()=>{$('msg').textContent='Não foi possível enviar agora. Tente de novo em instantes.';});
+    fetch(FORM_POST,{method:'POST',mode:'no-cors',body:fd}).then(fim).catch(()=>erro('Não foi possível enviar agora. Tente de novo em instantes.'));
   });
   $('t-ok').onclick=()=>{aba=1;$('t-ok').classList.add('on');$('t-no').classList.remove('on');desenha();};
   $('t-no').onclick=()=>{aba=0;$('t-no').classList.add('on');$('t-ok').classList.remove('on');desenha();};
