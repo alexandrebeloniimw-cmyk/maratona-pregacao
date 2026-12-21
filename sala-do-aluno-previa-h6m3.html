@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sala do aluno (prévia) · Maratona Pregação Bíblica</title>
+<link rel="icon" href="share/favicon-32.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&display=swap">
+<style>
+:root{--tinta:#14233C;--caminho:#0F6E6E;--lampada:#E0A030;--nevoa:#F3F6F9;--linha:#E4EAF0;--cinza:#627284;--display:'Archivo',Arial,sans-serif;--r:18px;--sh:0 1px 2px rgba(20,35,60,.05),0 6px 20px rgba(20,35,60,.05)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--tinta);background:var(--nevoa);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--caminho)}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.01em}
+.demo{background:#FFF6E2;color:#5a3d00;font-size:13px;padding:8px 16px;border-bottom:1px solid #f2dfb3;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;justify-content:center}
+.demo button{font:inherit;font-size:12.5px;border:1px solid #e6c985;background:#fff;border-radius:20px;padding:5px 11px;cursor:pointer;color:#5a3d00;transition:.2s}
+.demo button.on{background:var(--lampada);border-color:var(--lampada);color:var(--tinta);font-weight:bold}
+/* ENTRADA */
+#entrada{min-height:calc(100vh - 44px);display:grid;place-items:center;padding:28px 16px;background:radial-gradient(1200px 500px at 50% -10%,#dcebea 0,transparent 60%),var(--nevoa)}
+.caixa{background:#fff;border-radius:24px;padding:32px 26px 26px;max-width:410px;width:100%;box-shadow:var(--sh);text-align:center;animation:sobe .5s ease}
+.caixa img{width:96px}
+.caixa h1{font-size:26px;margin:6px 0 4px}
+.caixa p{color:var(--cinza);font-size:15px;margin:0 0 18px}
+.campo{position:relative}
+.campo span{position:absolute;left:15px;top:14px;font-size:18px;opacity:.6}
+.caixa input{width:100%;font:inherit;padding:14px 14px 14px 44px;border-radius:14px;border:1.5px solid var(--linha);background:var(--nevoa);transition:.2s}
+.caixa input:focus{border-color:var(--caminho);background:#fff;outline:none;box-shadow:0 0 0 4px rgba(15,110,110,.12)}
+.caixa .btn{width:100%;margin-top:10px;font-size:16.5px;padding:14px}
+.caixa .dica{font-size:12.5px;color:var(--cinza);margin:14px 0 0}
+.erro{color:#b23b3b;font-weight:bold;font-size:13.5px;min-height:1.2em;margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--lampada);color:var(--tinta);font:inherit;font-weight:bold;padding:12px 18px;border-radius:14px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(224,160,48,.35)}
+.btn.sec{background:rgba(255,255,255,.14);color:#fff}
+.btn.sec:hover{box-shadow:none;background:rgba(255,255,255,.22)}
+.btn.leve{background:var(--nevoa);color:var(--tinta)}
+/* SALA: layout */
+.app{display:grid;grid-template-columns:250px 1fr;min-height:calc(100vh - 44px);background:linear-gradient(90deg,#fff 250px,var(--nevoa) 250px)}
+.grid2>.card{margin-bottom:0}.grid2{margin-bottom:16px}
+aside{background:#fff;border-right:1px solid var(--linha);padding:22px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.marca{display:flex;gap:10px;align-items:center;padding:0 6px 18px}
+.marca img{width:40px}
+.marca b{font-family:var(--display);font-size:13px;line-height:1.15;display:block}
+.marca small{font-size:11px;color:var(--cinza);letter-spacing:.06em}
+.menu a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;color:var(--tinta);text-decoration:none;font-size:15px;margin-bottom:2px;transition:background .15s}
+.menu a:hover{background:var(--nevoa)}
+.menu a.on{background:#E6F2F1;color:var(--caminho);font-weight:bold}
+.menu .i{width:22px;text-align:center;font-size:18px}
+.badge{margin-left:auto;background:var(--caminho);color:#fff;font-size:11px;font-weight:bold;border-radius:10px;padding:1px 7px}
+.perfil{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 8px 0;border-top:1px solid var(--linha)}
+.av{width:38px;height:38px;border-radius:50%;background:var(--caminho);color:#fff;display:grid;place-items:center;font-weight:bold;flex:none}
+.perfil div{flex:1;min-width:0;font-size:13.5px;line-height:1.3}
+.perfil small{color:var(--cinza)}
+.sair{background:none;border:0;color:var(--cinza);cursor:pointer;font:inherit;font-size:13px;text-decoration:underline}
+.cont{padding:26px 30px 90px;max-width:980px;width:100%}
+.topo{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.topo h1{font-size:26px;margin:0}
+.topo p{margin:2px 0 0;color:var(--cinza);font-size:14.5px}
+.topo .av{display:none}
+.vista{animation:sobe .35s ease}
+@keyframes sobe{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:#fff;border-radius:var(--r);padding:20px;box-shadow:var(--sh);margin-bottom:16px}
+.eyebrow{font-size:11.5px;letter-spacing:.09em;font-weight:bold;color:var(--caminho);text-transform:uppercase}
+.card h2{font-size:19px;margin:4px 0 6px}
+.sub{color:var(--cinza);font-size:14px;margin:0 0 14px}
+.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
+.prox{background:linear-gradient(135deg,#14233C 0%,#173a52 60%,#0F6E6E 140%);color:#fff;position:relative;overflow:hidden}
+.prox:after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(224,160,48,.12)}
+.prox .eyebrow{color:var(--lampada)}
+.prox h2{font-size:22px}
+.prox p{color:#d6e0ea;margin:0 0 14px;font-size:15px}
+.prox .acts{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
+.anel{display:flex;gap:18px;align-items:center}
+.anel svg{flex:none}
+.anel circle{fill:none;stroke-width:10}
+.anel .f{stroke:var(--linha)}.anel .p{stroke:var(--caminho);stroke-linecap:round;transition:stroke-dashoffset 1s ease}
+.anel .num{font-family:var(--display);font-size:24px;font-weight:800;fill:var(--tinta)}
+.mini{display:flex;flex-direction:column;gap:8px;font-size:14px;flex:1}
+.mini b{font-family:var(--display)}
+.barra{height:7px;background:var(--linha);border-radius:5px;overflow:hidden;margin-top:3px;display:flex;gap:3px}
+.barra i{flex:1;background:var(--linha)}.barra i.ok{background:var(--caminho)}.barra i.no{background:#e8a3a3}
+.status{margin-top:14px;padding:10px 12px;border-radius:12px;font-size:14px;background:#FFF6E2}
+.status.ok{background:#E6F2F1;color:#0b4f4f}
+/* linha do tempo */
+.trilha{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;position:relative}
+.no{background:var(--nevoa);border-radius:14px;padding:12px;cursor:pointer;border:1.5px solid transparent;transition:.2s;text-align:left;font:inherit;color:inherit}
+.no:hover{border-color:var(--linha);background:#fff;box-shadow:var(--sh)}
+.no .bol{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:bold;font-family:var(--display);background:#fff;border:1.5px solid var(--linha);margin-bottom:8px;font-size:14px}
+.no.lib .bol{background:var(--caminho);color:#fff;border-color:var(--caminho)}
+.no.done .bol{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.no b{display:block;font-size:14px;line-height:1.25}
+.no small{color:var(--cinza);font-size:12.5px}
+/* aulas */
+.aula{background:#fff;border-radius:var(--r);box-shadow:var(--sh);margin-bottom:12px;overflow:hidden;border:1.5px solid transparent;transition:border-color .2s}
+.aula[open]{border-color:#cfe5e3}
+.aula summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;gap:14px;align-items:center}
+.aula summary::-webkit-details-marker{display:none}
+.aula .bol{flex:none;width:42px;height:42px;border-radius:50%;background:var(--nevoa);display:grid;place-items:center;font-family:var(--display);font-size:18px;font-weight:800}
+.aula.lib .bol{background:var(--caminho);color:#fff}.aula.done .bol{background:var(--tinta);color:#fff}
+.aula summary .t{flex:1;min-width:0}
+.aula summary b{display:block;font-size:16px}
+.aula summary small{color:var(--cinza);font-size:13px}
+.seta{transition:transform .25s;color:var(--cinza)}
+.aula[open] .seta{transform:rotate(180deg)}
+.tag{flex:none;font-size:12px;font-weight:bold;padding:4px 10px;border-radius:20px;background:var(--nevoa);color:var(--cinza)}
+.tag.lib{background:#E6F2F1;color:var(--caminho)}.tag.done{background:#E8EBF0;color:var(--tinta)}
+.passos{padding:0 18px 16px 74px;display:grid;gap:8px}
+.passo{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:12px;background:var(--nevoa);font-size:14.5px}
+.passo .ic{flex:none;width:34px;height:34px;border-radius:10px;background:#fff;display:grid;place-items:center;font-size:16px}
+.passo div{flex:1;min-width:0}
+.passo small{display:block;color:var(--cinza);font-size:12.5px}
+.passo a.ac{flex:none;font-size:13px;font-weight:bold;text-decoration:none;background:#fff;padding:7px 12px;border-radius:10px;color:var(--tinta);border:1px solid var(--linha)}
+.passo a.ac.forte{background:var(--lampada);border-color:var(--lampada)}
+.passo a.ac.off{opacity:.4;pointer-events:none}
+.ok-t{color:var(--caminho);font-weight:bold}.no-t{color:#b23b3b;font-weight:bold}.pend-t{color:#8A5A00;font-weight:bold}
+/* avisos */
+.aviso{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--linha)}
+.aviso:first-of-type{border-top:0}
+.aviso .pt{flex:none;width:10px;height:10px;border-radius:50%;background:var(--linha);margin-top:7px}
+.aviso.novo .pt{background:var(--caminho);box-shadow:0 0 0 4px #E6F2F1}
+.aviso small{color:var(--cinza);font-size:12.5px}
+.aviso p{margin:2px 0 0;font-size:14.5px}
+/* arquivos */
+.pastas{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.pasta{background:#fff;border-radius:16px;padding:16px;text-decoration:none;color:var(--tinta);box-shadow:var(--sh);transition:transform .15s;border:1.5px solid transparent}
+.pasta:hover{transform:translateY(-2px);border-color:#cfe5e3}
+.pasta .e{font-size:26px}
+.pasta b{display:block;margin-top:6px}
+.pasta small{color:var(--cinza)}
+.busca{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1.5px solid var(--linha);margin-bottom:14px;background:#fff}
+.busca:focus{outline:none;border-color:var(--caminho)}
+/* certificado */
+.cert{display:flex;gap:18px;align-items:center}
+.selo{flex:none;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle,#fff 55%,#f6e3bd 56%);border:3px solid var(--lampada);display:grid;place-items:center;font-size:32px}
+.cert.bloq .selo{filter:grayscale(1);opacity:.5}
+.regras{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.regras li{display:flex;gap:10px;align-items:center;font-size:14.5px;background:var(--nevoa);padding:10px 12px;border-radius:12px}
+footer{text-align:center;font-size:11px;letter-spacing:.08em;color:#9aa6b2;padding:10px 0 0}
+/* celular */
+.tabbar{display:none}
+@media (max-width:820px){
+ .app{display:block;background:none}
+ aside{display:none}
+ .cont{padding:18px 16px 96px}
+ .topo .av{display:grid}
+ .topo h1{font-size:22px}
+ .grid2{grid-template-columns:1fr}
+ .trilha{grid-template-columns:1fr 1fr}
+ .passos{padding:0 12px 14px}
+ .seta{display:none}.aula summary{padding:14px;gap:12px}.aula summary b{font-size:15px}
+ .demo{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;white-space:nowrap}
+ .demo span.t{display:none}
+ .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--linha);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .tabbar a{flex:1;text-align:center;text-decoration:none;color:var(--cinza);font-size:11px;padding:4px 0;position:relative;border-radius:12px}
+ .tabbar a .i{display:block;font-size:21px;line-height:1.2;filter:grayscale(1);opacity:.75}
+ .tabbar a.on{color:var(--caminho);font-weight:bold}
+ .tabbar a.on .i{filter:none;opacity:1}
+ .tabbar .badge{position:absolute;top:0;left:56%;font-size:10px;padding:0 5px}
+}
+</style></head><body>
+
+<div class="demo"><b>PRÉVIA</b> <span class="t">Dados fictícios, nada é gravado. Ver a sala como no dia:</span>
+<button data-s="0" class="on">Hoje (21/12)</button><button data-s="1">Ter 5/1, 15h</button><button data-s="2">Qui 7/1, 19h50</button><button data-s="3">Sex 8/1, 14h</button></div>
+
+<!-- ENTRADA -->
+<div id="entrada">
+  <form class="caixa" id="f-entrar" novalidate>
+    <img src="share/logo-maratona.png?v=4" alt="Maratona Pregação Bíblica">
+    <h1>Sala do aluno</h1>
+    <p>Entre com o <b>e-mail da sua inscrição</b>.<br>Sem senha, sem cadastro.</p>
+    <div class="campo"><span>✉️</span><input id="em" type="email" placeholder="seu e-mail" autocomplete="email" inputmode="email"></div>
+    <div class="erro" id="erro"></div>
+    <button class="btn" type="submit">Entrar na minha sala →</button>
+    <p class="dica">Na prévia, qualquer e-mail abre a sala da aluna fictícia Maria Exemplo.<br>Este aparelho lembra de você até você tocar em “Sair”.</p>
+  </form>
+</div>
+
+<!-- SALA -->
+<div id="sala" class="app" hidden>
+ <aside>
+  <div class="marca"><img src="share/logo-maratona.png?v=4" alt=""><div><b>MARATONA<br>PREGAÇÃO BÍBLICA</b><small>SALA DO ALUNO</small></div></div>
+  <nav class="menu" id="menu"></nav>
+  <div class="perfil"><span class="av" id="av1">M</span><div><b id="pnome">Maria Exemplo</b><br><small>Niterói (RJ)</small></div><button class="sair" data-sair>Sair</button></div>
+ </aside>
+ <div class="cont">
+  <div class="topo"><span class="av">M</span><div><h1 id="titulo">Olá, Maria 👋</h1><p id="subtitulo"></p></div></div>
+  <div id="vista"></div>
+  <footer>UMA INICIATIVA PAVIMENTANDO O CAMINHO · <button class="sair" data-sair>Sair</button></footer>
+ </div>
+ <nav class="tabbar" id="tabbar"></nav>
+</div>
+
+<script>
+(function(){
+// ===== Ligação real (vazia na prévia) =====
+// API: endereço do Apps Script que devolve SÓ os dados do e-mail digitado (nome, cidade, presenças, tarefas, certificado, avisos).
+const API = '';
+// Meet e WhatsApp ficam vazios na versão pública; o Meet só aparece aqui no dia da aula.
+const MEET = '';
+
+const AULAS=[
+ {n:1,t:'Gideão e a lã',ref:'Juízes 6.36–40',dia:'Seg',data:'4/1',yt:'0QakiEp43lM',prazo:'ter, 5/1, 20h'},
+ {n:2,t:'José vendido pelos irmãos',ref:'Gênesis 37',dia:'Ter',data:'5/1',yt:'K9Y7QZ2xTOI',prazo:'qua, 6/1, 20h'},
+ {n:3,t:'Rute e Noemi',ref:'Rute 1',dia:'Qua',data:'6/1',yt:'gljwP_YjE4U',prazo:'qui, 7/1, 20h'},
+ {n:4,t:'José na casa de Potifar',ref:'Gênesis 39',dia:'Qui',data:'7/1',yt:'LPjb3diw3R8',prazo:'sex, 8/1, 12h'}];
+const PASTAS=[['📚','Bibliografia','Obras usadas e consultadas'],['👋','Boas-vindas','Arte e texto'],['🍞','Partilhando o pão','8 pílulas'],['✍️','Inspiração e erros','9 cards'],['✝️','Cristo em cada livro','16 cards'],['📖','Quadrinhos','Os que você recebeu']];
+
+// Cenários da prévia. pres/tar: 1 = sim, 0 = não, null = ainda não aconteceu.
+const CEN=[
+ {sub:'Faltam 14 dias para a primeira aula.',abertas:0,aoVivo:0,pres:[null,null,null,null],tar:[null,null,null,null],cert:'cedo',
+  ag:['Prepare-se para a Aula 1','Assista ao vídeo de abertura e leia Juízes 6. A Aula 1 abre aqui na segunda, 4/1, às 12h.',[['▶ Vídeo de abertura','https://www.youtube.com/watch?v=8WNK-2p9SiI'],['📖 Ver as aulas','#aulas']]],
+  av:[['21/12','Bem-vindos à sala do aluno!','A partir de agora, os recados do curso aparecem aqui.',1],['20/12','Feliz Natal!','Os stories de Natal estão no grupo da turma.',0]]},
+ {sub:'Terça, 5/1 · Hoje tem Aula 2 às 20h.',abertas:2,aoVivo:0,pres:[1,null,null,null],tar:[1,null,null,null],cert:'and',
+  ag:['Hoje às 20h: Aula 2 ao vivo','A Aula 2 (Gênesis 37) já está aberta. Veja o esboço e o vídeo antes da aula. Sua Tarefa 1 foi entregue. Muito bem!',[['📄 Esboço da Aula 2','#'],['▶ Vídeo da história','https://www.youtube.com/watch?v=K9Y7QZ2xTOI']]],
+  av:[['5/1','Aula 2 aberta','O esboço e o vídeo da Aula 2 já estão em Minhas aulas.',1],['4/1','Obrigado pela primeira noite!','Que alegria ter vocês na Aula 1.',0]]},
+ {sub:'Quinta, 7/1 · A última aula começa às 20h.',abertas:4,aoVivo:4,pres:[1,1,0,null],tar:[1,1,1,null],cert:'and',
+  ag:['A Aula 4 começa em 10 minutos','Entre na sala ao vivo. A presença é marcada num formulário curto durante a aula.',[['🎥 Entrar na aula ao vivo',MEET||'#']]],
+  av:[['7/1','Última noite!','Hoje é a Aula 4. A Tarefa final vai até sexta, 8/1, às 12h.',1],['6/1','Presença da Aula 3','Quem não marcou presença na Aula 3 ainda alcança o certificado com as outras três.',0]]},
+ {sub:'Sexta, 8/1 · A Maratona terminou.',abertas:4,aoVivo:0,pres:[1,1,0,1],tar:[1,1,1,1],cert:'ok',
+  ag:['Parabéns, Maria! 🎉','Você concluiu a Maratona. Seu certificado de participação já pode ser baixado.',[['🎓 Baixar meu certificado','#']]],
+  av:[['8/1','Certificados liberados','Quem cumpriu as regras já pode baixar o certificado aqui na sala.',1],['8/1','Obrigado pelas quatro noites!','Em breve, uma pesquisa curta sobre o curso.',0]]}];
+
+const MENU=[['inicio','🏠','Início'],['aulas','📖','Minhas aulas'],['avisos','🔔','Avisos'],['arquivos','📁','Arquivos'],['certificado','🎓','Certificado']];
+const $=id=>document.getElementById(id);
+let cen=0,vista='inicio';const lidos={};
+const C=()=>CEN[cen];
+const novos=()=>lidos[cen]?0:C().av.filter(v=>v[3]).length;
+
+function menus(){
+ const h=MENU.map(m=>'<a href="#'+m[0]+'" class="'+(vista===m[0]?'on':'')+'"><span class="i">'+m[1]+'</span>'+m[2]+(m[0]==='avisos'&&novos()?'<span class="badge">'+novos()+'</span>':'')+'</a>').join('');
+ $('menu').innerHTML=h;
+ $('tabbar').innerHTML=MENU.map(m=>'<a href="#'+m[0]+'" class="'+(vista===m[0]?'on':'')+'"><span class="i">'+m[1]+'</span>'+(m[0]==='aulas'?'Aulas':m[2])+(m[0]==='avisos'&&novos()?'<span class="badge">'+novos()+'</span>':'')+'</a>').join('');
+}
+function estado(i){const c=C(),lib=i<c.abertas;const done=lib&&c.pres[i]!==null&&c.aoVivo!==i+1;return done?'done':lib?'lib':''}
+function btns(l){return l.map((b,i)=>'<a class="btn'+(i?' sec':'')+'" href="'+b[1]+'"'+(b[1].startsWith('http')?' target="_blank" rel="noopener"':'')+'>'+b[0]+'</a>').join('')}
+function barra(a){return '<div class="barra">'+a.map(v=>'<i class="'+(v===1?'ok':v===0?'no':'')+'"></i>').join('')+'</div>'}
+
+function andamento(){
+ const c=C(),np=c.pres.filter(v=>v===1).length,nt=c.tar.filter(v=>v===1).length;
+ const pct=Math.round((Math.min(np,3)/3*0.5+nt/4*0.5)*100),R=44,L=2*Math.PI*R;
+ let st;
+ if(c.cert==='cedo')st='<div class="status">O curso começa em <b>4/1</b>. Seu andamento aparece aqui depois de cada aula.</div>';
+ else if(c.cert==='ok')st='<div class="status ok">✔ <b>Você cumpriu as regras.</b> Certificado liberado.</div>';
+ else st=c.pres.includes(0)?'<div class="status">Você não marcou presença em 1 aula. <b>Ainda dá:</b> esteja nas próximas e entregue as tarefas.</div>':'<div class="status ok">Tudo em dia até aqui. Continue assim!</div>';
+ return '<div class="card"><span class="eyebrow">Meu andamento</span><h2>Rumo ao certificado</h2><div class="anel"><svg width="110" height="110" viewBox="0 0 110 110"><circle class="f" cx="55" cy="55" r="'+R+'"/><circle class="p" cx="55" cy="55" r="'+R+'" stroke-dasharray="'+L+'" stroke-dashoffset="'+L+'" data-off="'+(L*(1-pct/100))+'" transform="rotate(-90 55 55)"/><text class="num" x="55" y="63" text-anchor="middle">'+pct+'%</text></svg>'
+  +'<div class="mini"><div><b>'+np+'/4</b> presenças <small style="color:var(--cinza)">(mínimo 3)</small>'+barra(c.pres)+'</div><div><b>'+nt+'/4</b> tarefas entregues'+barra(c.tar)+'</div></div></div>'+st+'</div>';
+}
+function trilha(){
+ return '<div class="card"><span class="eyebrow">As quatro noites</span><h2>Seu caminho</h2><p class="sub">Toque numa aula para ver tudo dela.</p><div class="trilha">'+AULAS.map((a,i)=>{const e=estado(i);
+  return '<button class="no '+e+'" data-aula="'+i+'"><span class="bol">'+(e==='done'?'✓':a.n)+'</span><b>'+a.t+'</b><small>'+a.dia+', '+a.data+' · '+(e==='done'?'concluída':e==='lib'?'aberta':'abre 12h')+'</small></button>'}).join('')+'</div></div>';
+}
+function avisos(n){
+ const l=n?C().av.slice(0,n):C().av;
+ return l.map(v=>'<div class="aviso'+(v[3]?' novo':'')+'"><span class="pt"></span><div><small>'+v[0]+(v[3]?' · <b style="color:var(--caminho)">novo</b>':'')+'</small><p><b>'+v[1]+'</b><br>'+v[2]+'</p></div></div>').join('');
+}
+function aulas(abrir){
+ const c=C();
+ return AULAS.map((a,i)=>{const e=estado(i),lib=i<c.abertas,p=c.pres[i],t=c.tar[i],hoje=c.aoVivo===a.n;
+  const tag=e==='done'?'<span class="tag done">Concluída</span>':e==='lib'?'<span class="tag lib">Aberta</span>':'<span class="tag">Abre '+a.data+'</span>';
+  const pres=p===1?'<span class="ok-t">✔ Presença registrada</span>':p===0?'<span class="no-t">✘ Presença não registrada</span>':hoje?'<span class="pend-t">Hoje, 20h às 21h10</span>':a.dia+', '+a.data+', 20h às 21h10';
+  const tarAberta=lib&&t===null&&!hoje&&e==='done';
+  const tar=t===1?'<span class="ok-t">✔ Entregue</span>':tarAberta?'<span class="pend-t">Aberta · até '+a.prazo+'</span>':'Abre às 21h10 do dia · prazo '+a.prazo;
+  const open=abrir===i||(abrir==null&&e==='lib');
+  return '<details class="aula '+e+'" id="aula-'+i+'"'+(open?' open':'')+'><summary><span class="bol">'+(e==='done'?'✓':a.n)+'</span><span class="t"><b>Aula '+a.n+' · '+a.t+'</b><small>'+a.ref+' · '+a.dia+', '+a.data+'</small></span>'+tag+'<span class="seta">▾</span></summary><div class="passos">'
+  +'<div class="passo"><span class="ic">▶️</span><div>Vídeo da história<small>Já disponível</small></div><a class="ac" href="https://www.youtube.com/watch?v='+a.yt+'" target="_blank" rel="noopener">Assistir</a></div>'
+  +'<div class="passo"><span class="ic">📄</span><div>Esboço da aula (PDF)<small>'+(lib?'Disponível':'Abre '+a.data+' às 12h')+'</small></div><a class="ac'+(lib?'':' off')+'" href="#">Abrir</a></div>'
+  +'<div class="passo"><span class="ic">🎥</span><div>Aula ao vivo<small>'+pres+'</small></div><a class="ac'+(hoje?' forte':' off')+'" href="'+(MEET||'#')+'">Entrar</a></div>'
+  +'<div class="passo"><span class="ic">✅</span><div>Tarefa '+(a.n===4?'final':a.n)+'<small>'+tar+'</small></div><a class="ac'+(tarAberta?' forte':t===1?'':' off')+'" href="#">'+(t===1?'Ver':'Fazer')+'</a></div>'
+  +'</div></details>'}).join('');
+}
+function certificado(){
+ const c=C(),np=c.pres.filter(v=>v===1).length,nt=c.tar.filter(v=>v===1).length,ok=c.cert==='ok';
+ return '<div class="card"><div class="cert'+(ok?'':' bloq')+'"><div class="selo">🎓</div><div><span class="eyebrow">Certificado de participação</span><h2 style="margin:2px 0">'+(ok?'Disponível para baixar':'Ainda não disponível')+'</h2><small style="color:var(--cinza)">'+(ok?'Código MPB27-000 · Rio de Janeiro, 8/1/2027':'Sai na sexta, 8/1, para quem cumprir as regras. Você baixa aqui mesmo.')+'</small></div></div>'
+ +'<ul class="regras"><li>'+(np>=3?'✅':'⬜')+' Presença em pelo menos 3 das 4 aulas <b style="margin-left:auto">'+np+'/3</b></li><li>'+(nt>=4?'✅':'⬜')+' Tarefas entregues no prazo <b style="margin-left:auto">'+nt+'/4</b></li></ul>'
+ +(ok?'<div style="margin-top:14px">'+btns([['🎓 Baixar certificado (PDF)','#']])+'</div>':'')+'</div>';
+}
+const VISTAS={
+ inicio:()=>'<div class="grid2"><div class="card prox"><span class="eyebrow">Seu próximo passo</span><h2>'+C().ag[0]+'</h2><p>'+C().ag[1]+'</p><div class="acts">'+btns(C().ag[2])+'</div></div>'+andamento()+'</div>'+trilha()
+   +'<div class="card"><span class="eyebrow">Mural</span><h2>Últimos avisos</h2>'+avisos(2)+'<a href="#avisos" style="font-size:14px;font-weight:bold">Ver todos →</a></div>',
+ aulas:(i)=>'<p class="sub">Cada aula abre no seu dia às 12h. Ao vivo das 20h às 21h10. A tarefa abre às 21h10 (horário de Brasília).</p>'+aulas(i),
+ avisos:()=>'<div class="card"><span class="eyebrow">Mural de avisos</span><h2>Recados da equipe</h2><p class="sub">Os avisos do curso ficam aqui, em vez de chegar por e-mail.</p>'+avisos()+'</div>',
+ arquivos:()=>'<input class="busca" id="busca" type="search" placeholder="🔍 Procurar material">'+'<div class="pastas" id="pastas">'+PASTAS.map(p=>'<a class="pasta" href="#arquivos" data-n="'+p[1].toLowerCase()+' '+p[2].toLowerCase()+'"><span class="e">'+p[0]+'</span><b>'+p[1]+'</b><small>'+p[2]+'</small></a>').join('')+'</div>',
+ certificado:certificado};
+const TIT={inicio:null,aulas:'Minhas aulas',avisos:'Avisos',arquivos:'Arquivos',certificado:'Certificado'};
+
+function render(aulaAbrir){
+ if(vista==='avisos')lidos[cen]=1;
+ menus();
+ $('titulo').textContent=TIT[vista]||'Olá, Maria 👋';
+ $('subtitulo').textContent=vista==='inicio'?C().sub:'Maria Exemplo · Niterói (RJ)';
+ const v=$('vista');v.className='';void v.offsetWidth;v.className='vista';v.innerHTML=VISTAS[vista](aulaAbrir);
+ requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll('.anel .p').forEach(c=>c.style.strokeDashoffset=c.dataset.off),60));
+ v.querySelectorAll('[data-aula]').forEach(b=>b.onclick=()=>{vista='aulas';history.replaceState(null,'','#aulas');render(+b.dataset.aula);setTimeout(()=>{const el=$('aula-'+b.dataset.aula);el&&el.scrollIntoView({behavior:'smooth',block:'start'})},80)});
+ const bu=$('busca');if(bu)bu.oninput=()=>{const q=bu.value.toLowerCase();document.querySelectorAll('.pasta').forEach(p=>p.hidden=!p.dataset.n.includes(q))};
+}
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VISTAS[h]){vista=h;render();scrollTo({top:0,behavior:'smooth'})}});
+
+document.querySelectorAll('.demo button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.demo button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cen=+b.dataset.s;if(!$('sala').hidden)render();});
+function entrar(){$('entrada').hidden=true;$('sala').hidden=false;const h=location.hash.slice(1);vista=VISTAS[h]?h:'inicio';render();scrollTo(0,0)}
+$('f-entrar').onsubmit=e=>{e.preventDefault();const em=$('em').value.trim().toLowerCase();
+ if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(em)){$('erro').textContent='Confira o e-mail digitado.';return;}
+ $('erro').textContent='';try{localStorage.setItem('sala-previa',em)}catch(x){}entrar()};
+document.querySelectorAll('[data-sair]').forEach(b=>b.onclick=()=>{try{localStorage.removeItem('sala-previa')}catch(x){}$('sala').hidden=true;$('entrada').hidden=false;history.replaceState(null,'',location.pathname)});
+try{if(localStorage.getItem('sala-previa'))entrar()}catch(x){}
+})();
+</script>
+</body></html>
