@@ -297,7 +297,7 @@ footer b{color:#fff;letter-spacing:.08em;font-family:var(--display)}
   const AULA1 = new Date('2027-01-04T20:00:00-03:00');
   const $ = id => document.getElementById(id);
   // Sala do aluno: enquanto não estiver ligada, os botões mostram um aviso.
-  const SALA_ABERTA = false;
+  const SALA_ABERTA = true;
   if (!SALA_ABERTA) document.querySelectorAll('a[href="sala-do-aluno.html"]').forEach(a => a.addEventListener('click', ev => {
     ev.preventDefault(); let t = document.querySelector('.aviso-sala'); if (t) t.remove();
     t = document.createElement('div'); t.className = 'aviso-sala'; t.setAttribute('role','status');
