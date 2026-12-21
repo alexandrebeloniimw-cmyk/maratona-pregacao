@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Chamada das aulas (prévia) · Coordenação</title>
+<link rel="icon" href="share/logo-maratona.png?v=4">
+<style>
+:root{--tinta:#14233C;--caminho:#0F6E6E;--lampada:#E0A030;--nevoa:#F3F6F9;--linha:#E4EAF0;--cinza:#627284;--ok:#1d7a4a;--no:#b23b3b;--display:'Archivo',Arial,sans-serif;--r:16px;--sh:0 1px 2px rgba(20,35,60,.05),0 6px 20px rgba(20,35,60,.07)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--tinta);background:var(--nevoa);font-size:15px;line-height:1.45}
+a{color:var(--caminho)}h1,h2,h3{font-family:var(--display);letter-spacing:-.01em;margin:0}
+.demo{background:#FFF6E2;color:#5a3d00;font-size:13px;padding:8px 16px;border-bottom:1px solid #f2dfb3;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;justify-content:center}
+.demo button{font:inherit;font-size:12.5px;border:1px solid #e6c985;background:#fff;border-radius:20px;padding:5px 11px;cursor:pointer;color:#5a3d00}
+.demo button.on{background:var(--lampada);border-color:var(--lampada);color:var(--tinta);font-weight:bold}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--lampada);color:var(--tinta);font:inherit;font-weight:bold;padding:11px 16px;border-radius:12px;border:0;cursor:pointer;text-decoration:none}
+.btn.leve{background:#fff;border:1px solid var(--linha)}
+.btn.verde{background:var(--caminho);color:#fff}
+/* entrada */
+#entrada{min-height:calc(100vh - 40px);display:grid;place-items:center;padding:24px 16px;background:radial-gradient(1100px 480px at 50% -10%,#dcebea 0,transparent 60%),var(--nevoa)}
+.caixa{background:#fff;border-radius:22px;padding:30px 26px 24px;max-width:420px;width:100%;box-shadow:var(--sh);text-align:center}
+.caixa img{width:84px}.caixa h1{font-size:25px;margin:6px 0 4px}.caixa p{color:var(--cinza);margin:0 0 16px}
+.g{display:flex;width:100%;gap:10px;align-items:center;justify-content:center;background:#fff;border:1.5px solid var(--linha);border-radius:12px;padding:12px;font:inherit;font-weight:bold;cursor:pointer;color:var(--tinta)}
+.g:hover{border-color:var(--caminho)}
+.campo{position:relative;margin-bottom:10px}.campo span{position:absolute;left:14px;top:12px;opacity:.6}
+.campo input{width:100%;font:inherit;padding:12px 12px 12px 42px;border-radius:12px;border:1.5px solid var(--linha);background:var(--nevoa)}
+.campo input:focus{border-color:var(--caminho);background:#fff;outline:none}
+.erro{color:var(--no);font-weight:bold;font-size:13.5px;min-height:1.1em}
+.caixa small{display:block;color:var(--cinza);font-size:12.5px;margin-top:14px}
+/* painel */
+header{background:var(--tinta);color:#fff;padding:14px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header img{width:38px}header b{font-family:var(--display);font-size:15px;line-height:1.15}header small{display:block;color:#a9b6c9;font-size:11.5px;letter-spacing:.06em}
+header .eu{margin-left:auto;font-size:13px;color:#cfd8e5;display:flex;gap:10px;align-items:center}
+header .eu .quem{display:flex;align-items:center;gap:10px;text-align:right}header .eu .quem b{display:block;color:#fff;font-family:var(--display);font-size:14px}header .eu .quem small{display:block;color:#a9b6c9;font-size:11.5px;letter-spacing:0}
+header .eu img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--lampada);order:2}
+header .eu button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:10px;padding:7px 11px;font:inherit;cursor:pointer}
+header .eu #sair{background:#c2410c;font-weight:bold}header .eu #sair:hover{background:#9a3412}
+header .eu a.inicio .sm{display:none}@media (max-width:820px){header .eu a.inicio .sm{display:inline}}header .eu a.inicio{background:rgba(255,255,255,.12);color:#fff;border-radius:10px;padding:7px 11px;text-decoration:none}
+main{max-width:1200px;margin:0 auto;padding:20px 18px 60px}
+.abas{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.abas button{background:#fff;border:1px solid var(--linha);border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer;color:var(--tinta)}
+.abas button.on{background:var(--caminho);border-color:var(--caminho);color:#fff;font-weight:bold}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.num{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:14px 16px;cursor:pointer;border:2px solid transparent}
+.num.on{border-color:var(--caminho)}
+.num b{font-family:var(--display);font-size:28px;display:block}.num span{color:var(--cinza);font-size:13px}
+.ferr{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ferr input{flex:1;min-width:220px;font:inherit;padding:11px 14px;border-radius:12px;border:1.5px solid var(--linha);background:#fff}
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--cinza);text-align:left;padding:11px 12px;border-bottom:1px solid var(--linha);background:#fbfcfd;white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid var(--linha);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tr.lin:hover td{background:#f8fbfb}
+.nome b{display:block}.nome small{color:var(--cinza)}
+.tag{display:inline-block;font-size:12px;font-weight:bold;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.tag.ok{background:#e3f4ea;color:var(--ok)}.tag.no{background:#fbe9e9;color:var(--no)}.tag.at{background:#fff3dc;color:#8a5a00}.tag.cz{background:var(--nevoa);color:var(--cinza)}
+.bol{display:inline-flex;gap:3px}.bol i{width:12px;height:12px;border-radius:50%;background:var(--linha);display:inline-block}
+.bol i.s{background:var(--ok)}.bol i.n{background:#e6a3a3}
+.acoes{display:flex;gap:6px;justify-content:flex-end}
+.acoes button{background:var(--nevoa);border:1px solid var(--linha);border-radius:10px;padding:7px 10px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap;color:var(--tinta)}
+.acoes button.v{background:var(--caminho);border-color:var(--caminho);color:#fff;font-weight:bold}
+.vazio{padding:26px;text-align:center;color:var(--cinza)}
+/* janela */
+.fundo{position:fixed;inset:0;background:rgba(10,18,32,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.jan{background:#fff;border-radius:20px;max-width:460px;width:100%;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.jan h3{font-size:20px;margin-bottom:4px}.jan p{color:var(--cinza);margin:0 0 12px;font-size:14px}
+.jan .lin2{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--linha);font-size:14.5px}
+.jan .lin2:last-of-type{border-bottom:0}
+.jan .fim{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+/* ver sala */
+.ver{position:fixed;inset:0;background:var(--nevoa);z-index:30;display:flex;flex-direction:column}
+.faixa{background:#7a1f1f;color:#fff;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:14px}
+.faixa b{font-family:var(--display)}.faixa button{margin-left:auto;background:#fff;color:#7a1f1f;border:0;border-radius:10px;padding:8px 12px;font:inherit;font-weight:bold;cursor:pointer}
+.ver iframe{flex:1;border:0;width:100%;background:#fff}
+/* avisos */
+.av-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.form{padding:18px}
+.form label{display:block;font-weight:bold;font-size:13.5px;margin:12px 0 5px}
+.form input,.form textarea,.form select{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border:1.5px solid var(--linha);background:var(--nevoa)}
+.form textarea{min-height:100px;resize:vertical}
+.aviso{padding:12px 16px;border-bottom:1px solid var(--linha)}.aviso small{color:var(--cinza)}.aviso p{margin:3px 0 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:12px 18px;border-radius:12px;z-index:40;font-size:14px;max-width:92vw;text-align:center}
+@media (max-width:820px){
+ .nums{grid-template-columns:1fr 1fr}
+ thead{display:none}table,tbody,tr,td{display:block;width:100%}
+ tr.lin{padding:12px 14px;border-bottom:1px solid var(--linha);display:grid;grid-template-columns:1fr auto;gap:6px 10px}
+ tr.lin td{border:0;padding:0}
+ td.c-nome{grid-column:1/-1}td.c-acoes{grid-column:1/-1}.acoes{justify-content:flex-start}
+ td[data-r]::before{content:attr(data-r) ' ';color:var(--cinza);font-size:12px}
+ .av-grid{grid-template-columns:1fr}
+ header .eu .quem span{display:none}
+ header .eu a.inicio .lg{display:none}
+ tr.rg{padding:10px 14px;border-bottom:1px solid var(--linha)}tr.rg td{border:0;padding:2px 0}
+ td[data-r]::before{content:attr(data-r) ': '}
+}
+@media (max-width:820px){.campo input,.form input,.form textarea,.form select,#busca{font-size:16px}}
+
+.aulas{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.aulas button{background:#fff;border:1.5px solid var(--linha);border-radius:14px;padding:9px 14px;font:inherit;cursor:pointer;text-align:left;color:var(--tinta)}
+.aulas button small{display:block;color:var(--cinza);font-size:12px}
+.aulas button.on{border-color:var(--caminho);background:#e8f3f2;font-weight:bold}
+.faixa-ch{background:#e8f3f2;border:1px solid #c9e2df;color:#0b5555;border-radius:12px;padding:9px 14px;font-size:13.5px;margin-bottom:14px}
+.cont{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+.cont div{background:#fff;border-radius:14px;box-shadow:var(--sh);padding:10px 12px;cursor:pointer;border:2px solid transparent}
+.cont div.on{border-color:var(--caminho)}.cont b{font-family:var(--display);font-size:24px;display:block}.cont span{font-size:12.5px;color:var(--cinza)}
+.cont .p b{color:var(--ok)}.cont .m b{color:#a86b00}.cont .a b{color:var(--no)}.cont .d b{color:#c2410c}
+.busca-ch{width:100%;font:inherit;font-size:17px;padding:14px 16px;border-radius:14px;border:2px solid var(--caminho);background:#fff;margin-bottom:10px}
+.parte{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center;font-size:13.5px;color:var(--cinza)}
+.parte button{background:#fff;border:1px solid var(--linha);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--tinta)}
+.parte button.on{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.al{background:#fff;border-radius:14px;box-shadow:var(--sh);padding:12px 14px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center}
+.al.div{box-shadow:0 0 0 2px #f0b48c,var(--sh)}
+.al .n b{font-size:16px;display:block}.al .n small{color:var(--cinza)}
+.mk{display:flex;gap:6px}
+.mk button{border:1.5px solid var(--linha);background:var(--nevoa);border-radius:12px;padding:10px 12px;font:inherit;font-weight:bold;cursor:pointer;min-width:96px;color:var(--tinta)}
+.mk button.p.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.mk button.m.on{background:#e0a030;border-color:#e0a030;color:var(--tinta)}
+.mk button.a.on{background:var(--no);border-color:var(--no);color:#fff}
+.info{grid-column:1/-1;font-size:13px;color:var(--cinza);display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center}
+.info .dv{color:#c2410c;font-weight:bold}.info button{background:none;border:0;color:var(--caminho);font:inherit;font-size:13px;cursor:pointer;padding:0;text-decoration:underline}
+.obs{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.obs input{flex:1;min-width:200px;font:inherit;padding:9px 12px;border-radius:10px;border:1.5px solid #f0d49a;background:#fffaf0}
+.obs .chip{background:#fff3dc;border:1px solid #f0d49a;border-radius:999px;padding:5px 10px;font:inherit;font-size:12.5px;cursor:pointer;color:#6b4a00}
+.fundo{position:fixed;inset:0;background:rgba(20,35,60,.45);display:grid;place-items:center;z-index:30;padding:16px}
+.jan{background:#fff;border-radius:18px;padding:20px;max-width:480px;width:100%;box-shadow:var(--sh)}
+.jan h3{margin-bottom:6px}.jan .h{padding:8px 0;border-bottom:1px solid var(--linha);font-size:14px}.jan .h small{color:var(--cinza);display:block}
+.quem-sim{display:inline-flex;gap:6px}
+@media (max-width:820px){.cont{grid-template-columns:repeat(3,1fr)}.al{grid-template-columns:1fr}.mk button{flex:1;min-width:0;padding:12px 6px}.mk{width:100%}}
+</style></head><body>
+<div class="demo"><b>PRÉVIA</b> <span>Dados fictícios, nada é gravado. Simule quem está marcando:</span>
+<span class="quem-sim"><button data-q="0" class="on">Luciano</button><button data-q="1">Anna</button><button data-q="2">Cíntia</button></span>
+<button id="sim">▶ Simular os colegas marcando</button></div>
+<div id="painel">
+ <header><img src="share/logo-maratona.png?v=4" alt=""><div><b>MARATONA · COORDENAÇÃO</b><small>ACOMPANHAMENTO DAS SALAS</small></div>
+  <div class="eu"><span class="quem"><img id="eu-foto" alt=""><span><b id="eu-nome"></b><small id="atual">atualiza sozinho a cada 15 s</small></span></span><a class="inicio" href="./">← <span class="lg">Página principal</span><span class="sm">Início</span></a><button id="sair" title="Sair da Coordenação">⎋ Sair</button></div></header>
+ <main>
+  <div class="abas"><button data-x>👥 Alunos</button><button class="on">✅ Chamada</button><button data-x>🔔 Avisos</button><button data-x>🗂️ Registro</button></div>
+  <div class="aulas" id="aulas"></div>
+  <div class="faixa-ch" id="faixa"></div>
+  <div class="cont" id="cont"></div>
+  <input id="q" class="busca-ch" type="search" placeholder="🔍 Digite o nome que aparece na câmera" autocomplete="off">
+  <div class="parte" id="parte"></div>
+  <div id="lista"></div>
+ </main>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const EQ=[['Luciano Santos','share/secretaria-luciano.jpg'],['Anna Karoline','share/secretaria-anna.jpg'],['Cíntia Zanella','share/secretaria-cintia.jpg']];
+const NOMES=['Ana Paula Ribeiro|Niterói (RJ)','Bruno Carvalho|São Gonçalo (RJ)','Carla Mendes|Rio de Janeiro (RJ)','Daniel Rocha|Duque de Caxias (RJ)','Elaine Martins|Belo Horizonte (MG)','Fábio Nunes|Recife (PE)','Gabriela Lima|Natal (RN)','Henrique Alves|João Pessoa (PB)','Isabel Costa|Nova Iguaçu (RJ)','João Pedro Silva|Campinas (SP)','Karina Duarte|Vitória (ES)','Lucas Ferreira|Salvador (BA)','Marta Souza|Petrópolis (RJ)','Nelson Prado|Curitiba (PR)','Olívia Teixeira|Maricá (RJ)','Paulo Henrique Dias|Fortaleza (CE)','Queila Barros|Manaus (AM)','Rafael Moreira|Macaé (RJ)','Sandra Lopes|Goiânia (GO)','Tiago Araújo|Brasília (DF)','Úrsula Pinto|Volta Redonda (RJ)','Vanessa Rios|Juiz de Fora (MG)','Wesley Campos|Teresópolis (RJ)','Yasmin Freitas|Cabo Frio (RJ)'];
+const AL=NOMES.map((s,i)=>{const[n,c]=s.split('|');return{i,nome:n,cid:c,parte:n[0]<='H'?0:n[0]<='P'?1:2}});
+const PARTES=['A–H','I–P','Q–Z'];
+const AULAS=[['Aula 1','seg 4/1'],['Aula 2','ter 5/1'],['Aula 3','qua 6/1'],['Aula 4','qui 7/1']];
+let eu=0,aula=1,filtro='todos',parte=0,simT=null;
+// marcas[aula][aluno] = lista de {q (quem), v ('P','M','A'), o (obs), h (hora)} — histórico; a ÚLTIMA vale
+const M=[{},{},{},{}];
+const hh=(h,m)=>String(h).padStart(2,'0')+'h'+String(m).padStart(2,'0');
+// Aula 1 já feita (exemplo completo)
+AL.forEach(a=>{const v=a.i%7===3?'A':a.i%9===4?'M':'P';M[0][a.i]=[{q:a.parte,v,o:v==='M'?'Câmera fechada parte do tempo':'',h:hh(20,5+a.i%40)}]});
+// Aula 2 em andamento
+[[0,'P',0,'20h04'],[1,'P',0,'20h05'],[2,'M',0,'20h09','Entrou às 20h25'],[8,'P',1,'20h06'],[9,'A',1,'20h12'],[10,'P',1,'20h07'],[16,'P',2,'20h05'],[17,'P',2,'20h06']].forEach(([i,v,q,h,o])=>{M[1][i]=[{q,v,o:o||'',h}]});
+M[1][9].push({q:2,v:'P',o:'',h:'20h18'}); // divergência: Anna marcou Ausente, Cíntia Presente
+function ult(a){const l=M[aula][a.i];return l&&l.length?l[l.length-1]:null}
+function diverge(a){const l=M[aula][a.i]||[];const por={};l.forEach(x=>por[x.q]=x.v);return new Set(Object.values(por)).size>1}
+function render(){
+ $('eu-nome').textContent=EQ[eu][0]+' · Secretaria';$('eu-foto').src=EQ[eu][1];
+ $('aulas').innerHTML=AULAS.map((a,i)=>'<button data-a="'+i+'"'+(i===aula?' class="on"':'')+'>'+a[0]+'<small>'+a[1]+' · 20h</small></button>').join('');
+ $('aulas').querySelectorAll('button').forEach(b=>b.onclick=()=>{aula=+b.dataset.a;render()});
+ $('faixa').innerHTML=aula===0?'✔ Chamada da Aula 1 encerrada. Correções ainda possíveis até sexta 8/1, 10h (antes dos certificados).':aula===1?'🔴 <b>Aula 2 ao vivo agora.</b> A chamada abre 19h30 e fica aberta até 23h; correções até 8/1, 10h. O que um marca, os outros veem em até 15 segundos.':'A chamada desta aula abre no dia, às 19h30.';
+ const tot={P:0,M:0,A:0,F:0,D:0};AL.forEach(a=>{const u=ult(a);u?tot[u.v]++:tot.F++;if(diverge(a))tot.D++});
+ const cs=[['todos','',AL.length,'alunos com presença no grupo'],['P','p',tot.P,'presentes'],['M','m',tot.M,'parciais'],['A','a',tot.A,'ausentes'],['F','',tot.F,'falta marcar']];if(tot.D)cs.push(['D','d',tot.D,'⚠ divergências']);
+ $('cont').style.gridTemplateColumns='repeat('+(innerWidth<820?3:cs.length)+',1fr)';
+ $('cont').innerHTML=cs.map(c=>'<div class="'+c[1]+(filtro===c[0]?' on':'')+'" data-f="'+c[0]+'"><b>'+c[2]+'</b><span>'+c[3]+'</span></div>').join('');
+ $('cont').querySelectorAll('div').forEach(d=>d.onclick=()=>{filtro=filtro===d.dataset.f?'todos':d.dataset.f;render()});
+ $('parte').innerHTML='Mostrar: <button data-p="-1"'+(parte<0?' class="on"':'')+'>Todos</button>'+PARTES.map((p,i)=>'<button data-p="'+i+'"'+(parte===i?' class="on"':'')+'>'+p+' · '+EQ[i][0].split(' ')[0]+(i===eu?' (sua parte)':'')+'</button>').join('');
+ $('parte').querySelectorAll('button').forEach(b=>b.onclick=()=>{parte=+b.dataset.p;render()});
+ lista();
+}
+function lista(){
+ const q=$('q').value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const l=AL.filter(a=>{const u=ult(a);
+  if(q)return a.nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q); // na busca, procura em todos
+  if(filtro==='D')return diverge(a); // divergências: sempre de todos
+  if(parte>=0&&a.parte!==parte)return false;
+  if(filtro==='F')return !u;if('PMA'.includes(filtro)&&filtro!=='')return filtro==='todos'||(u&&u.v===filtro);return true});
+ $('lista').innerHTML=l.length?l.map(a=>{const u=ult(a),dv=diverge(a),hist=M[aula][a.i]||[];
+  const outros=[...new Map(hist.map(x=>[x.q,x])).values()].filter(x=>u&&x!==u&&x.v!==u.v);
+  return '<div class="al'+(dv?' div':'')+'" data-i="'+a.i+'"><div class="n"><b>'+a.nome+'</b><small>'+a.cid+' · parte de '+EQ[a.parte][0].split(' ')[0]+'</small></div>'
+  +'<div class="mk">'+[['P','p','✔ Presente'],['M','m','½ Parcial'],['A','a','✘ Ausente']].map(b=>'<button class="'+b[1]+(u&&u.v===b[0]?' on':'')+'" data-v="'+b[0]+'"'+(aula>1?' disabled':'')+'>'+b[2]+'</button>').join('')+'</div>'
+  +(u&&u.v==='M'?'<div class="obs"><input data-o placeholder="O que aconteceu? (obrigatório no parcial)" value="'+(u.o||'').replace(/"/g,'&quot;')+'">'+['Câmera fechada parte do tempo','Entrou atrasado','Saiu antes do fim','Caiu a conexão'].map(c=>'<button class="chip" data-c="'+c+'">'+c+'</button>').join('')+'</div>':'')
+  +'<div class="info">'+(u?'Marcado por <b>'+EQ[u.q][0].split(' ')[0]+'</b> às '+u.h+(u.o&&u.v!=='M'?' · '+u.o:''):'<span>Ainda não marcado</span>')
+  +(dv?'<span class="dv">⚠ '+outros.map(x=>EQ[x.q][0].split(' ')[0]+' marcou '+({P:'Presente',M:'Parcial',A:'Ausente'})[x.v]+' às '+x.h).join(', ')+'</span>':'')
+  +(hist.length?'<button data-h>Histórico ('+hist.length+')</button>':'')+'</div></div>'}).join('')
+  :'<div class="card" style="padding:20px;text-align:center;color:var(--cinza)">Ninguém encontrado. Confira a grafia ou procure pelo sobrenome.</div>';
+ $('lista').querySelectorAll('.al').forEach(el=>{const i=+el.dataset.i;
+  el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>marca(i,b.dataset.v,''));
+  const o=el.querySelector('[data-o]');if(o)o.onchange=()=>{const u=M[aula][i][M[aula][i].length-1];u.o=o.value;toast('Observação guardada.')};
+  el.querySelectorAll('[data-c]').forEach(c=>c.onclick=()=>{const u=M[aula][i][M[aula][i].length-1];u.o=c.dataset.c;lista()});
+  const h=el.querySelector('[data-h]');if(h)h.onclick=()=>historico(i)});
+}
+function agora(){const d=new Date();return hh(d.getHours(),d.getMinutes())}
+function marca(i,v,o,q){(M[aula][i]=M[aula][i]||[]).push({q:q===undefined?eu:q,v,o,h:agora()});if(q===undefined)toast(AL[i].nome.split(' ')[0]+': '+({P:'Presente',M:'Parcial (escreva o motivo)',A:'Ausente'})[v]);lista();if(q!==undefined)render();else{const c=$('cont');render()}}
+function historico(i){const f=document.createElement('div');f.className='fundo';
+ f.innerHTML='<div class="jan"><h3>'+AL[i].nome+' · '+AULAS[aula][0]+'</h3><p style="color:var(--cinza);margin:0 0 8px;font-size:14px">Tudo fica guardado. A última marcação é a que vale.</p>'+(M[aula][i]||[]).slice().reverse().map(x=>'<div class="h"><b>'+({P:'✔ Presente',M:'½ Parcial',A:'✘ Ausente'})[x.v]+'</b>'+(x.o?' · '+x.o:'')+'<small>'+EQ[x.q][0]+' · '+x.h+'</small></div>').join('')+'<div style="text-align:right;margin-top:12px"><button class="btn leve" data-x>Fechar</button></div></div>';
+ document.body.append(f);f.onclick=e=>{if(e.target===f||e.target.dataset.x!==undefined)f.remove()}}
+const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2500)};
+$('q').oninput=lista;
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>toast('Na prévia só a aba Chamada funciona.'));
+$('sair').onclick=()=>toast('No painel real, sai da Coordenação.');
+document.querySelectorAll('.quem-sim button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.quem-sim button').forEach(x=>x.classList.remove('on'));b.classList.add('on');eu=+b.dataset.q;parte=eu;render()});
+$('sim').onclick=()=>{if(simT){clearInterval(simT);simT=null;$('sim').textContent='▶ Simular os colegas marcando';return}aula=1;$('sim').textContent='⏸ Parar a simulação';
+ simT=setInterval(()=>{const livres=AL.filter(a=>!M[1][a.i]&&a.parte!==eu);if(!livres.length){clearInterval(simT);simT=null;$('sim').textContent='▶ Simular os colegas marcando';return}const a=livres[0];const v=a.i%6===5?'A':'P';M[1][a.i]=[{q:a.parte,v,o:'',h:agora()}];render();toast(EQ[a.parte][0].split(' ')[0]+' marcou '+a.nome.split(' ')[0])},2500)};
+addEventListener('resize',render);
+parte=eu;render();
+})();
+</script>
+</body></html>
