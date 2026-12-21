@@ -162,7 +162,12 @@ footer{text-align:center;font-size:11px;letter-spacing:.08em;color:#9aa6b2;paddi
 #entrada{position:relative}
 aside .voltar{margin:0 6px 16px;justify-content:center}
 .topo .voltar{display:none;margin-left:auto;padding:7px 11px;font-size:12.5px;align-self:flex-start}
-@media (max-width:820px){.topo .voltar{display:inline-flex}.voltar-ent{top:12px;left:12px}}
+.sair-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#FDECEC;color:#9B2C2C;border:1.5px solid #F3C4C4;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:bold;cursor:pointer;white-space:nowrap;transition:.15s}
+.sair-btn:hover{background:#9B2C2C;color:#fff;border-color:#9B2C2C}
+.acoes-lat{display:grid;gap:8px;margin:0 6px 16px}.acoes-lat .voltar{margin:0}
+.acoes-cel{display:none}
+.aviso-saida{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:60;box-shadow:var(--sh)}
+@media (max-width:820px){.voltar-ent{top:12px;left:12px}.acoes-cel{display:flex;gap:8px;margin:-6px 0 16px}.acoes-cel>*{flex:1;font-size:13.5px;padding:9px 10px}}
 </style></head><body>
 
 <div class="demo"><b>PRÉVIA</b> <span class="t">Dados fictícios, nada é gravado. Ver a sala como no dia:</span>
@@ -178,7 +183,7 @@ aside .voltar{margin:0 6px 16px;justify-content:center}
     <div class="campo"><span>✉️</span><input id="em" type="email" placeholder="seu e-mail" autocomplete="email" inputmode="email"></div>
     <div class="erro" id="erro"></div>
     <button class="btn" type="submit">Entrar na minha sala →</button>
-    <p class="dica">Na prévia, qualquer e-mail abre a sala da aluna fictícia Maria Exemplo.<br>Este aparelho lembra de você até você tocar em “Sair”.</p>
+    <p class="dica">Na prévia, qualquer e-mail abre a sala da aluna fictícia Maria Exemplo.<br>Por segurança, a sala fecha sozinha quando você fecha a aba ou fica 30 minutos sem usar.</p>
   </form>
 </div>
 
@@ -186,14 +191,15 @@ aside .voltar{margin:0 6px 16px;justify-content:center}
 <div id="sala" class="app" hidden>
  <aside>
   <div class="marca"><img src="share/logo-maratona.png?v=4" alt=""><div><b>MARATONA<br>PREGAÇÃO BÍBLICA</b><small>SALA DO ALUNO</small></div></div>
-  <a class="voltar" href="./">← Página principal</a>
+  <div class="acoes-lat"><a class="voltar" href="./">← Página principal</a><button class="sair-btn" data-sair>⎋ Sair da página</button></div>
   <nav class="menu" id="menu"></nav>
-  <div class="perfil"><span class="av" id="av1">M</span><div><b id="pnome">Maria Exemplo</b><br><small>Niterói (RJ)</small></div><button class="sair" data-sair>Sair</button></div>
+  <div class="perfil"><span class="av" id="av1">M</span><div><b id="pnome">Maria Exemplo</b><br><small>Niterói (RJ)</small></div></div>
  </aside>
  <div class="cont">
-  <div class="topo"><span class="av">M</span><div><h1 id="titulo">Olá, Maria 👋</h1><p id="subtitulo"></p></div><a class="voltar" href="./" aria-label="Voltar à página principal">← Página principal</a></div>
+  <div class="topo"><span class="av">M</span><div><h1 id="titulo">Olá, Maria 👋</h1><p id="subtitulo"></p></div></div>
+  <div class="acoes-cel"><a class="voltar" href="./">← Página principal</a><button class="sair-btn" data-sair>⎋ Sair da página</button></div>
   <div id="vista"></div>
-  <footer><a href="./" style="color:inherit">← PÁGINA PRINCIPAL</a> · UMA INICIATIVA PAVIMENTANDO O CAMINHO · <button class="sair" data-sair>Sair</button></footer>
+  <footer><a href="./" style="color:inherit">← PÁGINA PRINCIPAL</a> · UMA INICIATIVA PAVIMENTANDO O CAMINHO · <button class="sair" data-sair>Sair da página</button></footer>
  </div>
  <nav class="tabbar" id="tabbar"></nav>
 </div>
@@ -314,9 +320,22 @@ document.querySelectorAll('.demo button').forEach(b=>b.onclick=()=>{document.que
 function entrar(){$('entrada').hidden=true;$('sala').hidden=false;const h=location.hash.slice(1);vista=VISTAS[h]?h:'inicio';render();scrollTo(0,0)}
 $('f-entrar').onsubmit=e=>{e.preventDefault();const em=$('em').value.trim().toLowerCase();
  if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(em)){$('erro').textContent='Confira o e-mail digitado.';return;}
- $('erro').textContent='';try{localStorage.setItem('sala-previa',em)}catch(x){}entrar()};
-document.querySelectorAll('[data-sair]').forEach(b=>b.onclick=()=>{try{localStorage.removeItem('sala-previa')}catch(x){}$('sala').hidden=true;$('entrada').hidden=false;history.replaceState(null,'',location.pathname)});
-try{if(localStorage.getItem('sala-previa'))entrar()}catch(x){}
+ $('erro').textContent='';try{sessionStorage.setItem('sala-previa',em);sessionStorage.setItem('sala-uso',Date.now())}catch(x){}entrar()};
+// Sessão: só enquanto a aba estiver aberta (sessionStorage). Fechou a aba = saiu.
+// Também sai sozinha depois de 30 minutos sem uso.
+const LIMITE=30*60*1000;
+function limpa(){try{sessionStorage.removeItem('sala-previa');sessionStorage.removeItem('sala-uso');localStorage.removeItem('sala-previa')}catch(x){}}
+function sair(){limpa();location.href='./';}
+document.querySelectorAll('[data-sair]').forEach(b=>b.onclick=sair);
+function marcaUso(){try{if(sessionStorage.getItem('sala-previa'))sessionStorage.setItem('sala-uso',Date.now())}catch(x){}}
+['click','keydown','scroll','touchstart'].forEach(ev=>addEventListener(ev,marcaUso,{passive:true}));
+function confereInatividade(){try{const u=+sessionStorage.getItem('sala-uso')||0;
+ if(sessionStorage.getItem('sala-previa')&&Date.now()-u>LIMITE){limpa();$('sala').hidden=true;$('entrada').hidden=false;history.replaceState(null,'',location.pathname);
+  const t=document.createElement('div');t.className='aviso-saida';t.textContent='Você ficou 30 minutos sem usar e a sala foi fechada. Entre de novo com o seu e-mail.';document.body.append(t);setTimeout(()=>t.remove(),7000);}}catch(x){}}
+setInterval(confereInatividade,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)confereInatividade()});
+try{localStorage.removeItem('sala-previa')}catch(x){}
+try{if(sessionStorage.getItem('sala-previa')){confereInatividade();if(sessionStorage.getItem('sala-previa'))entrar()}}catch(x){}
 })();
 </script>
 </body></html>
