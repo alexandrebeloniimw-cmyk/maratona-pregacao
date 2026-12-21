@@ -94,6 +94,36 @@ tr.lin:hover td{background:#f8fbfb}
  td[data-r]::before{content:attr(data-r) ': '}
 }
 @media (max-width:820px){.campo input,.form input,.form textarea,.form select,#busca{font-size:16px}}
+.aulas{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.aulas button{background:#fff;border:1.5px solid var(--linha);border-radius:14px;padding:9px 14px;font:inherit;cursor:pointer;text-align:left;color:var(--tinta)}
+.aulas button small{display:block;color:var(--cinza);font-size:12px}
+.aulas button.on{border-color:var(--caminho);background:#e8f3f2;font-weight:bold}
+.faixa-ch{background:#e8f3f2;border:1px solid #c9e2df;color:#0b5555;border-radius:12px;padding:9px 14px;font-size:13.5px;margin-bottom:14px}
+.cont{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+.cont div{background:#fff;border-radius:14px;box-shadow:var(--sh);padding:10px 12px;cursor:pointer;border:2px solid transparent}
+.cont div.on{border-color:var(--caminho)}.cont b{font-family:var(--display);font-size:24px;display:block}.cont span{font-size:12.5px;color:var(--cinza)}
+.cont .p b{color:var(--ok)}.cont .m b{color:#a86b00}.cont .a b{color:var(--no)}.cont .d b{color:#c2410c}
+.busca-ch{width:100%;font:inherit;font-size:17px;padding:14px 16px;border-radius:14px;border:2px solid var(--caminho);background:#fff;margin-bottom:10px}
+.parte{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center;font-size:13.5px;color:var(--cinza)}
+.parte button{background:#fff;border:1px solid var(--linha);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--tinta)}
+.parte button.on{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.al{background:#fff;border-radius:14px;box-shadow:var(--sh);padding:12px 14px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center}
+.al.div{box-shadow:0 0 0 2px #f0b48c,var(--sh)}
+.al .n b{font-size:16px;display:block}.al .n small{color:var(--cinza)}
+.mk{display:flex;gap:6px}
+.mk button{border:1.5px solid var(--linha);background:var(--nevoa);border-radius:12px;padding:10px 12px;font:inherit;font-weight:bold;cursor:pointer;min-width:96px;color:var(--tinta)}
+.mk button.p.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.mk button.m.on{background:#e0a030;border-color:#e0a030;color:var(--tinta)}
+.mk button.a.on{background:var(--no);border-color:var(--no);color:#fff}
+.info{grid-column:1/-1;font-size:13px;color:var(--cinza);display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center}
+.info .dv{color:#c2410c;font-weight:bold}.info button{background:none;border:0;color:var(--caminho);font:inherit;font-size:13px;cursor:pointer;padding:0;text-decoration:underline}
+.obs{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.obs input{flex:1;min-width:200px;font:inherit;padding:9px 12px;border-radius:10px;border:1.5px solid #f0d49a;background:#fffaf0}
+.obs .chip{background:#fff3dc;border:1px solid #f0d49a;border-radius:999px;padding:5px 10px;font:inherit;font-size:12.5px;cursor:pointer;color:#6b4a00}
+.fundo{position:fixed;inset:0;background:rgba(20,35,60,.45);display:grid;place-items:center;z-index:30;padding:16px}
+.jan{background:#fff;border-radius:18px;padding:20px;max-width:480px;width:100%;box-shadow:var(--sh)}
+.jan h3{margin-bottom:6px}.jan .h{padding:8px 0;border-bottom:1px solid var(--linha);font-size:14px}.jan .h small{color:var(--cinza);display:block}
+@media (max-width:820px){.cont{grid-template-columns:repeat(3,1fr)}.al{grid-template-columns:1fr}.mk button{flex:1;min-width:0;padding:12px 6px}.mk{width:100%}}
 </style></head><body>
 
 
@@ -116,11 +146,19 @@ tr.lin:hover td{background:#f8fbfb}
  <header><img src="share/logo-maratona.png?v=4" alt=""><div><b>MARATONA · COORDENAÇÃO</b><small>ACOMPANHAMENTO DAS SALAS</small></div>
   <div class="eu"><span class="quem"><img id="eu-foto" alt="" hidden><span><b id="eu-nome"></b><small id="atual"></small></span></span><a class="inicio" href="./">← <span class="lg">Página principal</span><span class="sm">Início</span></a><button id="recarregar">↻ Atualizar</button><button id="sair" title="Sair da Coordenação">⎋ Sair</button></div></header>
  <main>
-  <div class="abas"><button class="on" data-aba="alunos">👥 Alunos</button><button data-aba="avisos">🔔 Avisos</button><button data-aba="registro">🗂️ Registro</button></div>
+  <div class="abas"><button class="on" data-aba="alunos">👥 Alunos</button><button data-aba="chamada">✅ Chamada</button><button data-aba="avisos">🔔 Avisos</button><button data-aba="registro">🗂️ Registro</button></div>
   <section id="aba-alunos">
    <div class="nums" id="nums"></div>
    <div class="ferr"><input id="busca" type="search" placeholder="🔍 Procurar por nome, cidade ou e-mail"><button class="btn leve" id="baixar">⬇ Baixar lista</button></div>
    <div class="card"><table><thead><tr><th>Aluno</th><th>Presença no grupo</th><th>Aulas</th><th>Tarefas</th><th>Certificado</th><th>Último acesso à sala</th><th></th></tr></thead><tbody id="lista"></tbody></table></div>
+  </section>
+  <section id="aba-chamada" hidden>
+   <div class="aulas" id="ch-aulas"></div>
+   <div class="faixa-ch" id="ch-faixa"></div>
+   <div class="cont" id="ch-cont"></div>
+   <input id="ch-q" class="busca-ch" type="search" placeholder="🔍 Digite o nome que aparece na câmera" autocomplete="off">
+   <div class="parte" id="ch-parte"></div>
+   <div id="ch-lista"><div class="card" style="padding:20px;text-align:center;color:var(--cinza)">Carregando…</div></div>
   </section>
   <section id="aba-registro" hidden>
    <div class="card" style="margin-bottom:16px"><div style="padding:16px 16px 6px"><h3>Quem entrou</h3><p style="color:var(--cinza);margin:4px 0 8px;font-size:14px">Cada entrada e cada ação ficam guardadas na aba "Coordenação · registro" da planilha. Nada é apagado.</p></div><table><thead><tr><th>E-mail</th><th>Entradas</th><th>Ações</th><th>Última entrada</th></tr></thead><tbody id="reg-pessoas"></tbody></table></div>
@@ -218,7 +256,7 @@ async function verSala(a){
  $('ver-nome').textContent=a.nome;$('ver').hidden=false;$('ver-sala').src='sala-do-aluno.html?leitura=1';
 }
 $('ver-fechar').onclick=()=>{$('ver').hidden=true;$('ver-sala').src='about:blank';try{['sala-email','sala-dados','sala-uso'].forEach(k=>sessionStorage.removeItem(k))}catch(x){}};
-function aba(n){document.querySelectorAll('.abas button').forEach(b=>b.classList.toggle('on',b.dataset.aba===n));$('aba-alunos').hidden=n!=='alunos';$('aba-avisos').hidden=n!=='avisos';$('aba-registro').hidden=n!=='registro';if(n==='registro')registro()}
+function aba(n){document.querySelectorAll('.abas button').forEach(b=>b.classList.toggle('on',b.dataset.aba===n));document.querySelectorAll('main > section').forEach(x=>x.hidden=x.id!=='aba-'+n);if(n==='registro')registro();if(typeof chAbrir==='function'){if(n==='chamada')chAbrir();else chParar()}}
 document.querySelectorAll('.abas button').forEach(b=>b.onclick=()=>aba(b.dataset.aba));
 $('publicar').onclick=async()=>{const t=$('tit').value.trim(),x=$('txt').value.trim();if(!t||!x){toast('Escreva o título e o texto.');return}
  const p=$('para').value,bt=$('publicar');bt.disabled=true;bt.textContent='Publicando…';
@@ -228,6 +266,72 @@ $('baixar').onclick=()=>{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+
  const lin=[['Nome','Cidade','E-mail','WhatsApp','Presença no grupo','A1','A2','A3','A4','T1','T2','T3','T4','Certificado','Último acesso']].concat(AL.map(a=>[a.nome,a.cid,a.email,a.zap,a.g?'sim':'não'].concat(a.pr||['','','',''],a.ta||['','','',''],[sit(a)[1],quando(a.ac)])));
  const blob=new Blob(['\ufeff'+lin.map(l=>l.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});const u=URL.createObjectURL(blob),el=document.createElement('a');el.href=u;el.download='maratona-alunos.csv';el.click();chama({acao:'baixou',passe}).catch(()=>{});setTimeout(()=>URL.revokeObjectURL(u),2000)};
 $('busca').oninput=render;
+// ===== CHAMADA DAS AULAS (real) =====
+const CH_EQ={'querodeus@gmail.com':0,'mp.akaroline@gmail.com':1,'cjszanela@gmail.com':2};
+const CH_PARTES=[['A–H','Luciano'],['I–P','Anna'],['Q–Z','Cíntia']];
+const CH_AULAS=[['Aula 1','seg 4/1'],['Aula 2','ter 5/1'],['Aula 3','qua 6/1'],['Aula 4','qui 7/1']];
+const CH_V={P:'Presente',M:'Parcial',A:'Ausente'};
+let CH=null,chAula=0,chFiltro='todos',chParte=null,chT=null,chOcupado=false;
+const semAc=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const chParteDe=n=>{const c=semAc(n)[0]||'a';return c<='h'?0:c<='p'?1:2};
+function chAulaHoje(){const d=Date.now(),D=[Date.parse('2027-01-05T03:00:00Z'),Date.parse('2027-01-06T03:00:00Z'),Date.parse('2027-01-07T03:00:00Z')];let a=1;D.forEach((x,i)=>{if(d>=x)a=i+2});return a}
+async function chCarrega(silencio){if(!passe){chParar();return}if(chOcupado)return;let r;try{r=await chama({acao:'chamada',passe,aula:chAula})}catch(x){if(!silencio)toast('Não foi possível carregar a chamada.');return}if(fora(r)||!r.ok)return;CH=r;chRender()}
+function chAbrir(){if(!chAula)chAula=chAulaHoje();if(chParte===null){const e=CH_EQ[(quem||'').toLowerCase()];chParte=e===undefined?-1:e}chRender();chCarrega();chParar();chT=setInterval(()=>{if(!document.hidden&&!$('aba-chamada').hidden)chCarrega(true)},15000)}
+function chParar(){if(chT){clearInterval(chT);chT=null}}
+const chUlt=a=>a.h.length?a.h[a.h.length-1]:null;
+function chDiv(a){const por={};a.h.forEach(x=>por[x[2]]=x[0]);return new Set(Object.values(por)).size>1}
+function chRender(){
+ $('ch-aulas').innerHTML=CH_AULAS.map((a,i)=>'<button data-a="'+(i+1)+'"'+(i+1===chAula?' class="on"':'')+'>'+a[0]+'<small>'+a[1]+' · 20h</small></button>').join('');
+ $('ch-aulas').querySelectorAll('button').forEach(b=>b.onclick=()=>{chAula=+b.dataset.a;CH=null;chRender();chCarrega()});
+ if(!CH||CH.aula!==chAula){$('ch-faixa').textContent='Carregando a chamada da Aula '+chAula+'…';$('ch-cont').innerHTML='';$('ch-parte').innerHTML='';return}
+ const f=o=>new Date(o).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
+ $('ch-faixa').innerHTML=CH.aberta?(CH.agora<CH.abre+6600000?'🔴 <b>Aula '+chAula+': chamada aberta.</b> ':'✔ <b>Aula '+chAula+'.</b> ')+'Correções possíveis até 8/1, 10h. O que um marca, os outros veem em até 15 segundos. A última marcação é a que vale.'
+  :CH.agora<CH.abre?'🔒 A chamada da Aula '+chAula+' abre em '+f(CH.abre)+'. Até lá dá para ver a lista, mas não marcar.':'🔒 Chamada encerrada em '+f(CH.fecha)+'. Nada mais pode ser mudado.';
+ const t={P:0,M:0,A:0,F:0,D:0};CH.alunos.forEach(a=>{const u=chUlt(a);u?t[u[0]]++:t.F++;if(chDiv(a))t.D++});
+ const cs=[['todos','',CH.alunos.length,'alunos na chamada'],['P','p',t.P,'presentes'],['M','m',t.M,'parciais (o professor decide)'],['A','a',t.A,'ausentes'],['F','',t.F,'falta marcar']];if(t.D)cs.push(['D','d',t.D,'⚠ divergências']);
+ $('ch-cont').style.gridTemplateColumns='repeat('+(innerWidth<820?3:cs.length)+',1fr)';
+ $('ch-cont').innerHTML=cs.map(c=>'<div class="'+c[1]+(chFiltro===c[0]?' on':'')+'" data-f="'+c[0]+'"><b>'+c[2]+'</b><span>'+c[3]+'</span></div>').join('');
+ $('ch-cont').querySelectorAll('div').forEach(d=>d.onclick=()=>{chFiltro=chFiltro===d.dataset.f?'todos':d.dataset.f;chRender()});
+ const mia=CH_EQ[(quem||'').toLowerCase()];
+ $('ch-parte').innerHTML='Mostrar: <button data-p="-1"'+(chParte<0?' class="on"':'')+'>Todos</button>'+CH_PARTES.map((p,i)=>'<button data-p="'+i+'"'+(chParte===i?' class="on"':'')+'>'+p[0]+' · '+p[1]+(i===mia?' (sua parte)':'')+'</button>').join('');
+ $('ch-parte').querySelectorAll('button').forEach(b=>b.onclick=()=>{chParte=+b.dataset.p;chRender()});
+ chLista();
+}
+function chLista(){
+ if(!CH)return;const q=semAc($('ch-q').value.trim());
+ const l=CH.alunos.filter(a=>{const u=chUlt(a);
+  if(q)return semAc(a.nome).includes(q);
+  if(chFiltro==='D')return chDiv(a);
+  if(chParte>=0&&chParteDe(a.nome)!==chParte)return false;
+  if(chFiltro==='F')return !u;if('PMA'.includes(chFiltro))return u&&u[0]===chFiltro;return true});
+ const dis=CH.aberta?'':' disabled';
+ $('ch-lista').innerHTML=l.length?l.map(a=>{const u=chUlt(a),dv=chDiv(a);
+  const ult={};a.h.forEach(x=>ult[x[2]]=x);const outros=Object.values(ult).filter(x=>u&&x!==u&&x[0]!==u[0]);
+  return '<div class="al'+(dv?' div':'')+'" data-k="'+esc(a.k)+'"><div class="n"><b>'+esc(a.nome)+'</b><small>'+esc(a.cid)+' · parte de '+CH_PARTES[chParteDe(a.nome)][1]+'</small></div>'
+  +'<div class="mk">'+[['P','p','✔ Presente'],['M','m','½ Parcial'],['A','a','✘ Ausente']].map(b=>'<button class="'+b[1]+(u&&u[0]===b[0]?' on':'')+'" data-v="'+b[0]+'"'+dis+'>'+b[2]+'</button>').join('')+'</div>'
+  +(u&&u[0]==='M'?'<div class="obs"><input data-o placeholder="O que aconteceu? (escreva sempre no parcial)" value="'+esc(u[1])+'"'+dis+'>'+(CH.aberta?['Câmera fechada parte do tempo','Entrou atrasado','Saiu antes do fim','Caiu a conexão'].map(c=>'<button class="chip" data-c="'+c+'">'+c+'</button>').join(''):'')+'</div>':'')
+  +'<div class="info">'+(u?'Marcado por <b>'+esc(u[2])+'</b> em '+esc(u[4])+' às '+esc(u[3])+(u[1]&&u[0]!=='M'?' · '+esc(u[1]):''):'<span>Ainda não marcado</span>')
+  +(dv?'<span class="dv">⚠ '+outros.map(x=>esc(x[2])+' marcou '+CH_V[x[0]]+' às '+esc(x[3])).join(', ')+'</span>':'')
+  +(a.h.length?'<button data-h>Histórico ('+a.h.length+')</button>':'')+'</div></div>'}).join('')
+  :'<div class="card" style="padding:20px;text-align:center;color:var(--cinza)">Ninguém encontrado. Confira a grafia ou procure pelo sobrenome.</div>';
+ $('ch-lista').querySelectorAll('.al').forEach(el=>{const k=el.dataset.k,a=CH.alunos.find(x=>x.k===k);
+  el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>chMarca(a,b.dataset.v,''));
+  const o=el.querySelector('[data-o]');if(o)o.onchange=()=>chMarca(a,'M',o.value);
+  el.querySelectorAll('[data-c]').forEach(c=>c.onclick=()=>chMarca(a,'M',c.dataset.c));
+  const h=el.querySelector('[data-h]');if(h)h.onclick=()=>chHist(a)});
+}
+async function chMarca(a,v,o){
+ const u=chUlt(a);if(u&&u[0]===v&&!o&&v!=='M')return;
+ chOcupado=true;let r;try{r=await chama({acao:'marcar',passe,aula:chAula,k:a.k,v,o})}catch(x){chOcupado=false;toast('Não foi possível gravar. Confira a internet e tente de novo.');return}
+ chOcupado=false;if(fora(r))return;
+ if(!r.ok){toast(r.motivo==='fechada'?'A chamada desta aula está fechada.':'Não foi possível gravar.');return}
+ CH=r;chRender();toast(a.nome.split(' ')[0]+': '+CH_V[v]+(v==='M'&&!o?' (escreva o motivo)':''));
+}
+function chHist(a){const f=document.createElement('div');f.className='fundo';
+ f.innerHTML='<div class="jan"><h3>'+esc(a.nome)+' · Aula '+chAula+'</h3><p style="color:var(--cinza);margin:0 0 8px;font-size:14px">Tudo fica guardado na aba "Chamada" da planilha. A última marcação é a que vale.</p>'+a.h.slice().reverse().map(x=>'<div class="h"><b>'+({P:'✔ Presente',M:'½ Parcial',A:'✘ Ausente'})[x[0]]+'</b>'+(x[1]?' · '+esc(x[1]):'')+'<small>'+esc(x[2])+' · '+esc(x[4])+' '+esc(x[3])+'</small></div>').join('')+'<div style="text-align:right;margin-top:12px"><button class="btn leve" data-x>Fechar</button></div></div>';
+ document.body.append(f);f.onclick=e=>{if(e.target===f||e.target.dataset.x!==undefined)f.remove()}}
+$('ch-q').oninput=chLista;
+
 $('f-entrar').onsubmit=async e=>{e.preventDefault();const er=$('erro'),bt=$('f-entrar').querySelector('button');
  const em=$('em').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(em)){er.textContent='Digite o seu e-mail.';return}
  er.textContent='';bt.disabled=true;const tx=bt.textContent;bt.textContent='Entrando…';
@@ -239,7 +343,7 @@ $('f-entrar').onsubmit=async e=>{e.preventDefault();const er=$('erro'),bt=$('f-e
 function sairPainel(){passe='';quem='';try{sessionStorage.removeItem('coord-quem')}catch(x){}AL=[];try{sessionStorage.removeItem('coord-passe')}catch(x){}$('painel').hidden=true;$('ver').hidden=true;$('entrada').hidden=false}
 $('recarregar').onclick=async()=>{try{const r=await chama({acao:'lista',passe});if(!fora(r)&&r.ok){carrega(r);render();toast('Lista atualizada.')}}catch(x){toast('Não foi possível atualizar agora.')}};
 (async()=>{let p='';try{p=sessionStorage.getItem('coord-passe')||'';quem=sessionStorage.getItem('coord-quem')||''}catch(x){}if(!p)return;passe=p;try{const r=await chama({acao:'lista',passe});if(r.ok){carrega(r);$('entrada').hidden=true;$('painel').hidden=false;render()}else sairPainel()}catch(x){}})();
-$('sair').onclick=sairPainel;
+$('sair').onclick=()=>{chParar();CH=null;chParte=null;chAula=0;sairPainel()};
 addEventListener('resize',()=>{if(!$('painel').hidden)render()});
 })();
 </script>
