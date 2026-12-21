@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>Painel da equipe (prévia) · Maratona Pregação Bíblica</title>
+<title>Coordenação (prévia) · Maratona Pregação Bíblica</title>
 <link rel="icon" href="share/logo-maratona.png?v=4">
 <style>
 :root{--tinta:#14233C;--caminho:#0F6E6E;--lampada:#E0A030;--nevoa:#F3F6F9;--linha:#E4EAF0;--cinza:#627284;--ok:#1d7a4a;--no:#b23b3b;--display:'Archivo',Arial,sans-serif;--r:16px;--sh:0 1px 2px rgba(20,35,60,.05),0 6px 20px rgba(20,35,60,.07)}
@@ -21,6 +21,10 @@ a{color:var(--caminho)}h1,h2,h3{font-family:var(--display);letter-spacing:-.01em
 .caixa img{width:84px}.caixa h1{font-size:25px;margin:6px 0 4px}.caixa p{color:var(--cinza);margin:0 0 16px}
 .g{display:flex;width:100%;gap:10px;align-items:center;justify-content:center;background:#fff;border:1.5px solid var(--linha);border-radius:12px;padding:12px;font:inherit;font-weight:bold;cursor:pointer;color:var(--tinta)}
 .g:hover{border-color:var(--caminho)}
+.campo{position:relative;margin-bottom:10px}.campo span{position:absolute;left:14px;top:12px;opacity:.6}
+.campo input{width:100%;font:inherit;padding:12px 12px 12px 42px;border-radius:12px;border:1.5px solid var(--linha);background:var(--nevoa)}
+.campo input:focus{border-color:var(--caminho);background:#fff;outline:none}
+.erro{color:var(--no);font-weight:bold;font-size:13.5px;min-height:1.1em}
 .caixa small{display:block;color:var(--cinza);font-size:12.5px;margin-top:14px}
 /* painel */
 header{background:var(--tinta);color:#fff;padding:14px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -90,15 +94,20 @@ tr.lin:hover td{background:#f8fbfb}
 <div id="entrada">
  <div class="caixa">
   <img src="share/logo-maratona.png?v=4" alt="Maratona Pregação Bíblica">
-  <h1>Painel da equipe</h1>
+  <h1>Coordenação</h1>
   <p>Acompanhe todas as salas dos alunos.<br>Só para o professor e a secretaria.</p>
-  <button class="g" id="entrar"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Entrar com a conta Google da equipe</button>
-  <small>Só abre para as contas Google do professor e da secretaria. Outras contas recebem "acesso negado".</small>
+  <form id="f-entrar" novalidate>
+   <div class="campo"><span>✉️</span><input id="em" type="email" placeholder="seu e-mail da equipe" autocomplete="username"></div>
+   <div class="campo"><span>🔒</span><input id="se" type="password" placeholder="senha da coordenação" autocomplete="current-password"></div>
+   <div class="erro" id="erro"></div>
+   <button class="btn" type="submit" style="width:100%;margin-top:6px;padding:13px">Entrar na coordenação →</button>
+  </form>
+  <small>Só entram os e-mails do professor e da secretaria, com a senha da coordenação. Depois de 5 tentativas erradas, o acesso fica bloqueado por 15 minutos.<br><b>Na prévia, qualquer e-mail e senha abrem o painel com dados fictícios.</b></small>
  </div>
 </div>
 
 <div id="painel" hidden>
- <header><img src="share/logo-maratona.png?v=4" alt=""><div><b>MARATONA · PAINEL DA EQUIPE</b><small>ACOMPANHAMENTO DAS SALAS</small></div>
+ <header><img src="share/logo-maratona.png?v=4" alt=""><div><b>MARATONA · COORDENAÇÃO</b><small>ACOMPANHAMENTO DAS SALAS</small></div>
   <div class="eu"><span>Luciano Santos (secretaria)</span><button id="sair">Sair</button></div></header>
  <main>
   <div class="abas"><button class="on" data-aba="alunos">👥 Alunos</button><button data-aba="avisos">🔔 Avisos</button></div>
@@ -196,7 +205,7 @@ $('publicar').onclick=()=>{const t=$('tit').value.trim(),x=$('txt').value.trim()
  const p=$('para').value;AV.unshift({d:'hoje',t,x,para:p==='todos'?'Todos':AL[p].nome});$('tit').value='';$('txt').value='';render();toast('Na prévia o aviso não é gravado. No painel real, ele vai para a sala em até 5 minutos.')};
 $('baixar').onclick=()=>toast('No painel real, baixa a lista em planilha (só para a equipe).');
 $('busca').oninput=render;
-$('entrar').onclick=()=>{$('entrada').hidden=true;$('painel').hidden=false;render()};
+$('f-entrar').onsubmit=e=>{e.preventDefault();if(!$('em').value.trim()||!$('se').value){$('erro').textContent='Preencha o e-mail e a senha.';return}$('erro').textContent='';$('se').value='';$('entrada').hidden=true;$('painel').hidden=false;render()};
 $('sair').onclick=()=>{$('painel').hidden=true;$('entrada').hidden=false};
 document.querySelectorAll('.demo button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.demo button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cen=+b.dataset.s;if(!$('painel').hidden)render()});
 addEventListener('resize',()=>{if(!$('painel').hidden)render()});
