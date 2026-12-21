@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Maratona Pregação Bíblica · curso online gratuito">
 <meta name="twitter:description" content="4 a 7 de janeiro de 2027, ao vivo, 20h às 21h10. Gratuito, Vagas limitadas, com certificado.">
-<meta name="twitter:image" content="https://alexandrebeloniimw-cmyk.github.io/maratona-pregacao/share/maratona-og-1200x630.jpg"></head><body><div style="background:#FFF3DC;color:#5a3d00;font:bold 13px Arial;text-align:center;padding:8px 12px">PRÉVIA · página só com o Início (abas restritas excluídas) · ainda não publicado</div><meta name="claude:viewport-fit-sides" content="cover">
+<meta name="twitter:image" content="https://alexandrebeloniimw-cmyk.github.io/maratona-pregacao/share/maratona-og-1200x630.jpg"></head><body><div style="background:#FFF3DC;color:#5a3d00;font:bold 13px Arial;text-align:center;padding:8px 12px">PRÉVIA · página só com o Início (abas restritas e Tarefas e prazos excluídas) · ainda não publicado</div><meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&display=swap">
 <style>
 /* Layout: faixa de abertura azul-tinta + coluna única de leitura (celular primeiro); cada aula é um cartão com a trilha de quatro pontos */
@@ -399,22 +399,7 @@ header.hero { position: relative; }
       <ul class="steps" aria-label="Seis movimentos do sermão"><li>Cenário</li><li>Conflito</li><li>Desenvolvimento</li><li>Virada</li><li>Desfecho</li><li>Mensagem</li></ul>
     </div>
 
-    <div class="sec">
-      <span class="eyebrow">Tarefas e prazos</span>
-      <h2>Uma tarefa por noite, um esboço no fim</h2>
-      <p>Cada tarefa abre às 21h10, logo depois da aula, aqui na página. Ela tem cinco perguntas objetivas e uma parte da ficha de análise. Os horários são de Brasília.</p>
-      <div class="tw"><table class="sched">
-        <thead><tr><th>Quando</th><th>Atividade</th><th>Entrega até</th></tr></thead>
-        <tbody>
-          <tr><td>Desde já</td><td>Abertura: leitura de cerca de 20 minutos</td><td class="due">Antes da Aula 1</td></tr>
-          <tr><td>Seg, 4/1</td><td>Aula 1 · Tarefa 1: escolha da narrativa e Parte 1 da ficha (Contexto)</td><td class="due">Ter, 5/1, 20h</td></tr>
-          <tr><td>Ter, 5/1</td><td>Aula 2 · Tarefa 2: Parte 2 da ficha (Leitura da narrativa)</td><td class="due">Qua, 6/1, 20h</td></tr>
-          <tr><td>Qua, 6/1</td><td>Aula 3 · Tarefa 3: Parte 3 da ficha (Enredo e implícito)</td><td class="due">Qui, 7/1, 20h</td></tr>
-          <tr><td>Qui, 7/1</td><td>Aula 4 · Tarefa final: Parte 4 da ficha e o esboço em seis movimentos</td><td class="due">Sex, 8/1, 12h</td></tr>
-        </tbody>
-      </table></div>
-      <p class="note">Reserve cerca de 1 hora por dia, além da aula, para leitura e tarefa.</p>
-    </div>
+    
 
     <div class="sec">
       <span class="eyebrow">Certificado</span>
@@ -933,7 +918,7 @@ function setupSpeech(art) {
 }
 const TABS = [['inicio', 'Início']]; // Abertura, aulas, Materiais e Arquivos ficam só na Sala do aluno (21/12)
 const SALA_URL = 'sala-do-aluno-previa-h6m3.html';
-const RESTRITAS = /^(abertura|aula-\d|materiais|arquivos)$/;
+const RESTRITAS = /^(abertura|aula-\d|materiais|arquivos|tarefas)$/;
 function route() {
   if (speech) { speech(); speech = null; }
   const h0 = (location.hash || '#inicio').slice(1);
@@ -1393,9 +1378,8 @@ route();
   marca(S.sobre, 'inicio', 1);
   var atalhos = el('<div class="sec m-only"><div class="m-short">'
     + '<a href="#aulas"><span>📖</span>As 4 aulas<small>Resumo e esboço</small></a>'
-    + '<a href="#tarefas"><span>✅</span>Tarefas e prazos<small>Uma por noite</small></a>'
     + '<a href="#inscricao"><span>👥</span>Inscritos<small>Procure seu nome na turma</small></a>'
-    + '<a href="#arquivos"><span>🔒</span>Arquivos<small>Somente para inscritos</small></a></div></div>');
+    + '<a href="' + SALA_URL + '"><span>🎓</span>Sala do aluno<small>Aulas, tarefas e arquivos</small></a></div></div>');
   ini.append(atalhos); marca(atalhos, 'inicio', 2);
   var facts = document.querySelector('.hero .facts');
   var dados = el('<div class="sec m-only has-acc"></div>'); var dl = facts.cloneNode(true); dl.className = 'facts-l'; dl.removeAttribute('aria-label');
@@ -1417,7 +1401,7 @@ route();
   // Tarefas
   marca(S.tar, 'tarefas', 1);
   var mat = el('<div class="sec m-only"><div class="card"><span class="eyebrow" style="color:var(--accent)">Para as tarefas</span><h3>Ficha de análise</h3><p class="note" style="margin:0">A ficha abre na segunda, 4/1, às 12h. O esboço de cada aula abre no dia da aula, às 12h. Só para inscritos.</p><div class="acts"><a class="btn primary" href="#materiais">Ver materiais</a></div></div></div>');
-  ini.append(mat); marca(mat, 'tarefas', 2);
+  /* ficha e tarefas ficam só na Sala do aluno */
 
   // Inscrição / turma
   var insc = el('<div class="sec m-only"><div class="m-insc"><span class="eyebrow">Inscrição gratuita</span><h2>Garanta sua vaga</h2>'
@@ -1444,7 +1428,7 @@ route();
   function esgotado() { return typeof VAGAS !== 'undefined' && VAGAS !== null && VAGAS <= 0; }
   function inscAberta() { return now() < OPEN && !esgotado(); }
   function barra(tab) {
-    var itens = [['inicio', 'Início', IC.inicio], ['aulas', 'Aulas', IC.aulas], ['inscricao', 'Inscritos', IC.turma], ['tarefas', 'Tarefas', IC.tarefas], ['sala', 'Sala', IC.arquivos]];
+    var itens = [['inicio', 'Início', IC.inicio], ['aulas', 'Aulas', IC.aulas], ['inscricao', 'Inscritos', IC.turma], ['sala', 'Sala', IC.arquivos]];
     var tn = (document.getElementById('turma-n') || {}).textContent || '', qn = (tn.match(/\d+/) || [''])[0];
     document.getElementById('mbar').innerHTML = itens.map(function (it) {
       return '<a href="' + (it[0] === 'sala' ? SALA_URL : '#' + it[0]) + '"' + (it[0] === tab ? ' aria-current="page"' : '') + (it[0] === 'inscricao' ? ' class="mid"' : '') + '>' + (it[0] === 'inscricao' && qn ? '<span class="qt">' + qn + '</span>' : '')
