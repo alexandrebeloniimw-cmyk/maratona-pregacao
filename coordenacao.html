@@ -268,12 +268,12 @@ $('baixar').onclick=()=>{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+
 $('busca').oninput=render;
 // ===== CHAMADA DAS AULAS (real) =====
 const CH_EQ={'querodeus@gmail.com':0,'mp.akaroline@gmail.com':1,'cjszanela@gmail.com':2};
-const CH_PARTES=[['A–H','Luciano'],['I–P','Anna'],['Q–Z','Cíntia']];
+const CH_PARTES=[['A–G','Luciano'],['H–M','Anna'],['N–Z','Cíntia']];
 const CH_AULAS=[['Aula 1','seg 4/1'],['Aula 2','ter 5/1'],['Aula 3','qua 6/1'],['Aula 4','qui 7/1']];
 const CH_V={P:'Presente',M:'Parcial',A:'Ausente'};
 let CH=null,chAula=0,chFiltro='todos',chParte=null,chT=null,chOcupado=false;
 const semAc=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const chParteDe=n=>{const c=semAc(n)[0]||'a';return c<='h'?0:c<='p'?1:2};
+const chParteDe=n=>{const c=semAc(n)[0]||'a';return c<='g'?0:c<='m'?1:2};
 function chAulaHoje(){const d=Date.now(),D=[Date.parse('2027-01-05T03:00:00Z'),Date.parse('2027-01-06T03:00:00Z'),Date.parse('2027-01-07T03:00:00Z')];let a=1;D.forEach((x,i)=>{if(d>=x)a=i+2});return a}
 async function chCarrega(silencio){if(!passe){chParar();return}if(chOcupado)return;let r;try{r=await chama({acao:'chamada',passe,aula:chAula})}catch(x){if(!silencio)toast('Não foi possível carregar a chamada.');return}if(fora(r)||!r.ok)return;CH=r;chRender()}
 function chAbrir(){if(!chAula)chAula=chAulaHoje();if(chParte===null){const e=CH_EQ[(quem||'').toLowerCase()];chParte=e===undefined?-1:e}chRender();chCarrega();chParar();chT=setInterval(()=>{if(!document.hidden&&!$('aba-chamada').hidden)chCarrega(true)},15000)}
