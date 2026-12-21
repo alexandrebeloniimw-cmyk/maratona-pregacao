@@ -168,8 +168,8 @@ footer b{color:#fff;letter-spacing:.08em;font-family:var(--display)}
 .livros{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .livro{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--borda2);border-radius:18px;overflow:hidden;transition:border-color .2s,transform .2s}
 .livro:hover{border-color:var(--borda);transform:translateY(-3px)}
-.livro .capa{display:block;padding:26px 0 0;text-align:center;background:radial-gradient(260px 160px at 50% 70%,rgba(224,160,48,.18),transparent 70%)}
-.livro .capa img{width:48%;max-width:170px;aspect-ratio:2/3;object-fit:cover;border-radius:4px 4px 0 0;box-shadow:0 14px 34px rgba(0,0,0,.55);display:block;margin:0 auto}
+.livro .capa{display:block;padding:26px 0 22px;text-align:center;background:radial-gradient(260px 160px at 50% 70%,rgba(224,160,48,.18),transparent 70%)}
+.livro .capa img{width:62%;max-width:200px;height:auto!important;aspect-ratio:auto;object-fit:contain;border-radius:4px;box-shadow:0 14px 34px rgba(0,0,0,.55);display:block;margin:0 auto}
 .livro .tx{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
 .livro h3{font-size:20px}
 .livro .st{margin:0;font:700 13.5px var(--display);color:var(--ouro2)}
@@ -179,7 +179,7 @@ footer b{color:#fff;letter-spacing:.08em;font-family:var(--display)}
 .lv-mais a{color:var(--ouro2)}
 .aviso-sala{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--fundo2);border:1px solid var(--borda);color:#fff;padding:14px 18px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.5);font-size:15px;max-width:min(520px,92vw);text-align:center}
 @media (max-width:980px){.livros{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.livros{grid-template-columns:1fr}.livro .capa img{width:40%}}
+@media (max-width:640px){.livros{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:10px;margin:0 -22px;padding-left:22px;padding-right:22px}.livro{flex:0 0 80%;scroll-snap-align:center}.livro .capa img{width:66%}}
 </style></head><body>
 
 <header class="topo"><div class="in">

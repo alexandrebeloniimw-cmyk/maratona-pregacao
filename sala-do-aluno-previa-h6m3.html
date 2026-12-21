@@ -170,10 +170,11 @@ aside .voltar{margin:0 6px 16px;justify-content:center}
 @media (max-width:820px){.voltar-ent{top:12px;left:12px}.acoes-cel{display:flex;gap:8px;margin:-6px 0 16px}.acoes-cel>*{flex:1;font-size:13.5px;padding:9px 10px}}
 
 /* livros */
+@media (max-width:640px){.livros{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.livro{flex:0 0 80%;scroll-snap-align:center}}
 .livros{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 .livro{background:#fff;border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column}
-.livro .capa{display:block;background:var(--tinta);padding:18px 0 0;text-align:center}
-.livro .capa img{width:58%;max-width:170px;aspect-ratio:2/3;object-fit:cover;border-radius:4px 4px 0 0;box-shadow:0 10px 26px rgba(0,0,0,.45);display:block;margin:0 auto;transition:transform .25s}
+.livro .capa{display:block;background:var(--tinta);padding:18px 0;text-align:center}
+.livro .capa img{width:62%;max-width:190px;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:4px;box-shadow:0 10px 26px rgba(0,0,0,.45);display:block;margin:0 auto;transition:transform .25s}
 .livro:hover .capa img{transform:translateY(-4px)}
 .livro .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .livro h3{margin:0;font-size:18px}
