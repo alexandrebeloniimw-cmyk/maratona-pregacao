@@ -100,13 +100,11 @@ tr.lin:hover td{background:#f8fbfb}
   <h1>Coordenação</h1>
   <p>Acompanhe todas as salas dos alunos.</p>
   <form id="f-entrar" novalidate>
-   <div class="campo"><span>🔒</span><input id="se" type="password" placeholder="senha da coordenação" autocomplete="current-password"></div>
-   <div class="campo"><span>✉️</span><input id="em" type="email" placeholder="seu e-mail" autocomplete="username"></div>
-   <div class="campo"><span>✅</span><input id="em2" type="email" placeholder="confirme o seu e-mail" autocomplete="off"></div>
+   <div class="campo"><span>✉️</span><input id="em" type="email" placeholder="seu e-mail pessoal" autocomplete="email"></div>
    <div class="erro" id="erro"></div>
    <button class="btn" type="submit" style="width:100%;margin-top:6px;padding:13px">Entrar na coordenação →</button>
   </form>
-  <small>Só para o professor e a secretaria. Cada entrada e cada ação ficam registradas com o seu e-mail. Depois de 5 senhas erradas, o acesso fica bloqueado por 15 minutos.</small>
+  <small>Só para o professor e a secretaria. Entre com o seu e-mail pessoal cadastrado na equipe. Cada entrada e cada ação ficam registradas. Depois de 5 tentativas com e-mail não cadastrado, o acesso fica bloqueado por 15 minutos.</small>
  </div>
 </div>
 
@@ -226,12 +224,12 @@ $('baixar').onclick=()=>{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+
  const lin=[['Nome','Cidade','E-mail','WhatsApp','Presença no grupo','A1','A2','A3','A4','T1','T2','T3','T4','Certificado','Último acesso']].concat(AL.map(a=>[a.nome,a.cid,a.email,a.zap,a.g?'sim':'não'].concat(a.pr||['','','',''],a.ta||['','','',''],[sit(a)[1],quando(a.ac)])));
  const blob=new Blob(['\ufeff'+lin.map(l=>l.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});const u=URL.createObjectURL(blob),el=document.createElement('a');el.href=u;el.download='maratona-alunos.csv';el.click();chama({acao:'baixou',passe}).catch(()=>{});setTimeout(()=>URL.revokeObjectURL(u),2000)};
 $('busca').oninput=render;
-$('f-entrar').onsubmit=async e=>{e.preventDefault();const se=$('se').value,er=$('erro'),bt=$('f-entrar').querySelector('button');if(!se){er.textContent='Digite a senha.';return}
- const em=$('em').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(em)){er.textContent='Digite o seu e-mail.';return}if(em!==$('em2').value.trim().toLowerCase()){er.textContent='Os dois e-mails não são iguais.';return}
+$('f-entrar').onsubmit=async e=>{e.preventDefault();const er=$('erro'),bt=$('f-entrar').querySelector('button');
+ const em=$('em').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(em)){er.textContent='Digite o seu e-mail.';return}
  er.textContent='';bt.disabled=true;const tx=bt.textContent;bt.textContent='Entrando…';
- try{const r=await chama({acao:'entrar',senha:se,quem:em});
-  if(r.ok){passe=r.passe;quem=r.quem||em;if(r.eu)toast('Bem-vindo(a), '+r.eu.nome.split(' ')[0]+'!');try{sessionStorage.setItem('coord-passe',passe);sessionStorage.setItem('coord-quem',quem)}catch(x){}carrega(r);$('se').value='';$('entrada').hidden=true;$('painel').hidden=false;render()}
-  else er.textContent=r.motivo==='bloqueado'?'Muitas tentativas erradas. Tente de novo em 15 minutos.':r.motivo==='senha'?'Senha incorreta.':r.motivo==='sem_senha'?'A senha ainda não foi configurada.':r.motivo==='quem'?'Digite o seu e-mail.':'Não foi possível entrar agora.';
+ try{const r=await chama({acao:'entrar',quem:em});
+  if(r.ok){passe=r.passe;quem=r.quem||em;if(r.eu)toast('Bem-vindo(a), '+r.eu.nome.split(' ')[0]+'!');try{sessionStorage.setItem('coord-passe',passe);sessionStorage.setItem('coord-quem',quem)}catch(x){}carrega(r);$('entrada').hidden=true;$('painel').hidden=false;render()}
+  else er.textContent=r.motivo==='bloqueado'?'Muitas tentativas erradas. Tente de novo em 15 minutos.':r.motivo==='naoautorizado'?'Este e-mail não tem acesso à Coordenação. Use o seu e-mail pessoal cadastrado na equipe.':r.motivo==='quem'?'Digite o seu e-mail.':'Não foi possível entrar agora.';
  }catch(x){er.textContent='Não foi possível entrar agora. Confira a internet.'}
  bt.disabled=false;bt.textContent=tx;};
 function sairPainel(){passe='';quem='';try{sessionStorage.removeItem('coord-quem')}catch(x){}AL=[];try{sessionStorage.removeItem('coord-passe')}catch(x){}$('painel').hidden=true;$('ver').hidden=true;$('entrada').hidden=false}
