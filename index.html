@@ -346,11 +346,16 @@ body:not(.sub) main.wrap, body:not(.sub) nav.tabs .wrap, body:not(.sub) .foot .w
 <div class="sec turma-sec" id="turma">
   <span class="eyebrow">Turma confirmada</span>
   <h2>Quem já está na Maratona</h2>
-  <p>Procure o seu nome para confirmar a inscrição. Aparecem o primeiro nome, o sobrenome e a cidade.</p>
-  <div class="turma-top"><span class="turma-count" id="turma-n"></span><input class="turma-busca" id="turma-busca" type="search" placeholder="Procure seu nome" aria-label="Procure seu nome na lista"></div>
+  <p>Quer confirmar a sua inscrição? Toque no botão para ver a lista. Aparecem só o primeiro nome, o sobrenome e a cidade.</p>
+  <button type="button" class="btn primary turma-abre" id="turma-abre" aria-expanded="false" aria-controls="turma-box">👥 Ver os nomes dos inscritos <span class="turma-count" id="turma-n"></span></button>
+  <div id="turma-box" hidden>
+  <div class="turma-top"><input class="turma-busca" id="turma-busca" type="search" placeholder="Procure seu nome" aria-label="Procure seu nome na lista"></div>
   <ul class="turma-grid" id="turma-lista"></ul>
   <p class="turma-nota">A lista é atualizada a cada poucos minutos. Fez a inscrição e não achou seu nome? Espere uns 5 minutos e recarregue a página.</p>
+  </div>
 </div>
+<style>.turma-abre{display:inline-flex;align-items:center;gap:10px;margin:6px 0 14px;cursor:pointer}.turma-abre .turma-count{font-size:12.5px;font-weight:700;background:rgba(255,255,255,.2);border-radius:99px;padding:2px 9px}.turma-abre .turma-count:empty{display:none}#turma-box{animation:tb .3s ease}@keyframes tb{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}</style>
+<script>(function(){var b=document.getElementById('turma-abre'),x=document.getElementById('turma-box');b.addEventListener('click',function(){var abre=x.hidden;x.hidden=!abre;b.setAttribute('aria-expanded',abre);b.firstChild.textContent=abre?'👥 Esconder a lista ':'👥 Ver os nomes dos inscritos ';if(abre){var i=document.getElementById('turma-busca');if(i&&matchMedia('(min-width:860px)').matches)i.focus();}});})();</script>
 <script>
 (function(){
   const CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTlSDJDd1lMgNDaEZYyoXz09ZeHubAe7QZ2oP5hilrS2hX2rUwWwYAgMkQPtdHk19ovkRwHLfhjCqDq/pub?gid=686166500&single=true&output=csv';
