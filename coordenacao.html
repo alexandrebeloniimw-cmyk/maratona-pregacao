@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>Coordenação (prévia) · Maratona Pregação Bíblica</title>
+<title>Coordenação · Maratona Pregação Bíblica</title>
 <link rel="icon" href="share/logo-maratona.png?v=4">
 <style>
 :root{--tinta:#14233C;--caminho:#0F6E6E;--lampada:#E0A030;--nevoa:#F3F6F9;--linha:#E4EAF0;--cinza:#627284;--ok:#1d7a4a;--no:#b23b3b;--display:'Archivo',Arial,sans-serif;--r:16px;--sh:0 1px 2px rgba(20,35,60,.05),0 6px 20px rgba(20,35,60,.07)}
@@ -30,6 +30,8 @@ a{color:var(--caminho)}h1,h2,h3{font-family:var(--display);letter-spacing:-.01em
 header{background:var(--tinta);color:#fff;padding:14px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 header img{width:38px}header b{font-family:var(--display);font-size:15px;line-height:1.15}header small{display:block;color:#a9b6c9;font-size:11.5px;letter-spacing:.06em}
 header .eu{margin-left:auto;font-size:13px;color:#cfd8e5;display:flex;gap:10px;align-items:center}
+header .eu .quem{display:flex;align-items:center;gap:10px;text-align:right}header .eu .quem b{display:block;color:#fff;font-family:var(--display);font-size:14px}header .eu .quem small{display:block;color:#a9b6c9;font-size:11.5px;letter-spacing:0}
+header .eu img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--lampada);order:2}
 header .eu button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:10px;padding:7px 11px;font:inherit;cursor:pointer}
 main{max-width:1200px;margin:0 auto;padding:20px 18px 60px}
 .abas{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
@@ -84,37 +86,40 @@ tr.lin:hover td{background:#f8fbfb}
  td.c-nome{grid-column:1/-1}td.c-acoes{grid-column:1/-1}.acoes{justify-content:flex-start}
  td[data-r]::before{content:attr(data-r) ' ';color:var(--cinza);font-size:12px}
  .av-grid{grid-template-columns:1fr}
- header .eu span{display:none}
+ header .eu .quem span{display:none}
 }
 </style></head><body>
 
-<div class="demo"><b>PRÉVIA</b> <span>Dados fictícios, nada é gravado. Ver o painel:</span>
-<button data-s="0" class="on">Hoje (21/12)</button><button data-s="1">Depois do curso (8/1)</button></div>
 
 <div id="entrada">
  <div class="caixa">
   <img src="share/logo-maratona.png?v=4" alt="Maratona Pregação Bíblica">
   <h1>Coordenação</h1>
-  <p>Acompanhe todas as salas dos alunos.<br>Só para o professor e a secretaria.</p>
+  <p>Acompanhe todas as salas dos alunos.</p>
   <form id="f-entrar" novalidate>
-   <div class="campo"><span>✉️</span><input id="em" type="email" placeholder="seu e-mail da equipe" autocomplete="username"></div>
    <div class="campo"><span>🔒</span><input id="se" type="password" placeholder="senha da coordenação" autocomplete="current-password"></div>
+   <div class="campo"><span>✉️</span><input id="em" type="email" placeholder="seu e-mail (identifica quem entrou)" autocomplete="username"></div>
+   <div class="campo"><span>✅</span><input id="em2" type="email" placeholder="confirme o seu e-mail" autocomplete="off"></div>
    <div class="erro" id="erro"></div>
    <button class="btn" type="submit" style="width:100%;margin-top:6px;padding:13px">Entrar na coordenação →</button>
   </form>
-  <small>Só entram os e-mails do professor e da secretaria, com a senha da coordenação. Depois de 5 tentativas erradas, o acesso fica bloqueado por 15 minutos.<br><b>Na prévia, qualquer e-mail e senha abrem o painel com dados fictícios.</b></small>
+  <small>Só para o professor e a secretaria. Cada entrada e cada ação ficam registradas com o seu e-mail. Depois de 5 senhas erradas, o acesso fica bloqueado por 15 minutos.</small>
  </div>
 </div>
 
 <div id="painel" hidden>
  <header><img src="share/logo-maratona.png?v=4" alt=""><div><b>MARATONA · COORDENAÇÃO</b><small>ACOMPANHAMENTO DAS SALAS</small></div>
-  <div class="eu"><span>Luciano Santos (secretaria)</span><button id="sair">Sair</button></div></header>
+  <div class="eu"><span class="quem"><img id="eu-foto" alt="" hidden><span><b id="eu-nome"></b><small id="atual"></small></span></span><button id="recarregar">↻ Atualizar</button><button id="sair">Sair</button></div></header>
  <main>
-  <div class="abas"><button class="on" data-aba="alunos">👥 Alunos</button><button data-aba="avisos">🔔 Avisos</button></div>
+  <div class="abas"><button class="on" data-aba="alunos">👥 Alunos</button><button data-aba="avisos">🔔 Avisos</button><button data-aba="registro">🗂️ Registro</button></div>
   <section id="aba-alunos">
    <div class="nums" id="nums"></div>
    <div class="ferr"><input id="busca" type="search" placeholder="🔍 Procurar por nome, cidade ou e-mail"><button class="btn leve" id="baixar">⬇ Baixar lista</button></div>
    <div class="card"><table><thead><tr><th>Aluno</th><th>Presença no grupo</th><th>Aulas</th><th>Tarefas</th><th>Certificado</th><th>Último acesso à sala</th><th></th></tr></thead><tbody id="lista"></tbody></table></div>
+  </section>
+  <section id="aba-registro" hidden>
+   <div class="card" style="margin-bottom:16px"><div style="padding:16px 16px 6px"><h3>Quem entrou</h3><p style="color:var(--cinza);margin:4px 0 8px;font-size:14px">Cada entrada e cada ação ficam guardadas na aba "Coordenação · registro" da planilha. Nada é apagado.</p></div><table><thead><tr><th>E-mail</th><th>Entradas</th><th>Ações</th><th>Última entrada</th></tr></thead><tbody id="reg-pessoas"></tbody></table></div>
+   <div class="card"><div style="padding:16px 16px 6px"><h3>Histórico</h3></div><table><thead><tr><th>Data e hora</th><th>E-mail</th><th>Ação</th><th>Detalhe</th></tr></thead><tbody id="reg-hist"></tbody></table></div>
   </section>
   <section id="aba-avisos" hidden>
    <div class="av-grid">
@@ -139,25 +144,31 @@ tr.lin:hover td{background:#f8fbfb}
 <script>
 (function(){
 const $=id=>document.getElementById(id);
-// ===== Dados FICTÍCIOS da prévia =====
-const N=[['Ana Paula Ribeiro','Niterói (RJ)'],['Bruno Carvalho','São Gonçalo (RJ)'],['Carla Mendes','Rio de Janeiro (RJ)'],['Daniel Rocha','Duque de Caxias (RJ)'],['Elaine Martins','Belo Horizonte (MG)'],['Fábio Nunes','Recife (PE)'],['Gabriela Lima','Natal (RN)'],['Henrique Alves','João Pessoa (PB)'],['Isabel Costa','Nova Iguaçu (RJ)'],['João Pedro Silva','Campinas (SP)'],['Karina Duarte','Salvador (BA)'],['Lucas Moreira','Rio de Janeiro (RJ)'],['Marta Fonseca','Petrópolis (RJ)'],['Nelson Pires','Vitória (ES)']];
-const GRUPO=[1,1,1,0,1,1,1,1,0,1,1,1,0,1];
-const PR=[[1,1,1,1],[1,1,0,1],[1,1,1,1],[0,0,0,0],[1,0,0,1],[1,1,1,0],[1,1,1,1],[1,1,1,1],[0,0,0,0],[1,1,0,0],[1,1,1,1],[1,1,1,1],[0,0,0,0],[0,1,1,1]];
-const TA=[[1,1,1,1],[1,1,1,1],[1,1,1,0],[0,0,0,0],[1,0,0,0],[1,1,1,1],[1,1,1,1],[1,1,1,1],[0,0,0,0],[1,0,0,0],[1,1,1,1],[1,1,1,1],[0,0,0,0],[1,1,1,1]];
-const ACESSO0=['hoje 14h10','ontem','hoje 9h32','nunca','19/12','hoje 11h05','20/12','hoje 16h40','nunca','ontem','hoje 8h15','hoje 13h22','nunca','18/12'];
-const ACESSO1=['8/1 14h02','8/1 10h40','7/1 21h30','nunca','6/1','8/1 9h12','8/1 15h00','7/1 22h10','nunca','5/1','8/1 11h48','8/1 13h20','nunca','8/1 8h55'];
-const AL=N.map((n,i)=>({nome:n[0],cid:n[1],email:n[0].split(' ')[0].toLowerCase()+'.exemplo@gmail.com',zap:'(21) 9 0000-00'+String(10+i),g:GRUPO[i],pr:PR[i],ta:TA[i],i}));
-let cen=0,filtro='todos';
-const AV=[{d:'21/12',t:'Bem-vindos à sala do aluno!',x:'A partir de agora, os recados do curso aparecem aqui.',para:'Todos'},{d:'20/12',t:'Feliz Natal!',x:'Os stories de Natal foram enviados para o seu e-mail.',para:'Todos'}];
-const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),3500)};
+const API='https://script.google.com/macros/s/AKfycby2pOerFe4jlIpA-5ao6tsxDd8OsXc6SpTtQM_GKue_KkMs7T0uWaQDdroRKQlA2A/exec';
+let AL=[],AV=[],passe='',quem='',agora=Date.now(),filtro='todos';
+const INICIO=new Date('2027-01-04T21:10:00-03:00').getTime();
+let cen=0;
+const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),4000)};
+const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function chama(o){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)});return r.json()}
+function carrega(r){AL=r.alunos.map((a,i)=>Object.assign(a,{i}));AV=r.avisos;agora=r.agora||Date.now();cen=agora>=INICIO&&AL.some(a=>a.pr)?1:0;
+ if(r.eu){$('eu-nome').textContent=r.eu.nome+' · '+r.eu.papel;if(r.eu.foto){$('eu-foto').src=r.eu.foto;$('eu-foto').hidden=false}else $('eu-foto').hidden=true}
+ $('atual').textContent=(quem?quem+' · ':'')+'atualizado às '+new Date(agora).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});}
+function fora(r){if(r&&r.motivo==='sessao'){toast('A sessão expirou. Entre de novo.');sairPainel();return true}return false}
+const quando=t=>{if(!t)return 'nunca';const d=new Date(t),f=o=>d.toLocaleString('pt-BR',Object.assign({timeZone:'America/Sao_Paulo'},o));
+ const hoje=f({day:'numeric',month:'numeric'})===new Date(agora).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'numeric',month:'numeric'});
+ return hoje?'hoje '+f({hour:'2-digit',minute:'2-digit'}):f({day:'numeric',month:'numeric'})+' '+f({hour:'2-digit',minute:'2-digit'})};
 
+async function registro(){let r;try{r=await chama({acao:'registro',passe})}catch(x){toast('Não foi possível abrir o registro.');return}if(fora(r)||!r.ok)return;
+ $('reg-pessoas').innerHTML=r.pessoas.map(p=>'<tr><td>'+esc(p.email)+'</td><td>'+p.entradas+'</td><td>'+p.acoes+'</td><td>'+esc(p.ultima)+'</td></tr>').join('')||'<tr><td colspan="4" class="vazio">Ninguém entrou ainda.</td></tr>';
+ $('reg-hist').innerHTML=r.historico.map(l=>'<tr><td style="white-space:nowrap">'+esc(l[0])+'</td><td>'+esc(l[1])+'</td><td>'+esc(l[2])+'</td><td style="font-size:13px;color:var(--cinza)">'+esc(l[3])+'</td></tr>').join('')||'<tr><td colspan="4" class="vazio">Sem registros.</td></tr>';}
 function sit(a){ // situação do certificado
  if(!a.g)return['no','Sem presença no grupo'];
- if(cen===0)return['cz','Curso não começou'];
- const np=a.pr.reduce((x,y)=>x+y,0),nt=a.ta.reduce((x,y)=>x+y,0);
+ if(cen===0||!a.pr)return['cz',agora<INICIO?'Curso não começou':'Em conferência'];
+ const np=a.pr.reduce((x,y)=>x+y,0),nt=(a.ta||[0,0,0,0]).reduce((x,y)=>x+y,0);
  return np>=3&&nt===4?['ok','Concluiu']:['at','Não concluiu ('+np+'/4 aulas, '+nt+'/4 tarefas)'];
 }
-const bol=v=>'<span class="bol">'+v.map(x=>'<i class="'+(cen===0?'':x?'s':'n')+'"></i>').join('')+'</span>';
+const bol=v=>'<span class="bol">'+(v||[null,null,null,null]).map(x=>'<i class="'+(cen===0||x==null?'':x?'s':'n')+'"></i>').join('')+'</span>';
 function passa(a){
  if(filtro==='presenca')return a.g;if(filtro==='sem')return !a.g;
  if(filtro==='ok')return sit(a)[0]==='ok';if(filtro==='risco')return a.g&&sit(a)[0]==='at';return true;
@@ -170,8 +181,9 @@ function render(){
  $('nums').querySelectorAll('.num').forEach(n=>n.onclick=()=>{filtro=filtro===n.dataset.f?'todos':n.dataset.f;render()});
  const q=$('busca').value.trim().toLowerCase();
  const l=AL.filter(passa).filter(a=>!q||(a.nome+' '+a.cid+' '+a.email).toLowerCase().includes(q));
- $('lista').innerHTML=l.length?l.map(a=>{const s=sit(a),ac=(cen?ACESSO1:ACESSO0)[a.i];
-  return '<tr class="lin"><td class="c-nome nome"><b>'+a.nome+'</b><small>'+a.cid+'</small></td>'
+ $('lista').dataset.n=l.length;
+ $('lista').innerHTML=l.length?l.map(a=>{const s=sit(a),ac=quando(a.ac);
+  return '<tr class="lin"><td class="c-nome nome"><b>'+esc(a.nome)+'</b><small>'+esc(a.cid)+'</small></td>'
   +'<td data-r="Grupo:">'+(a.g?'<span class="tag ok">✔ Confirmou</span>':'<span class="tag no">✘ Não confirmou</span>')+'</td>'
   +'<td data-r="Aulas:">'+bol(a.pr)+'</td><td data-r="Tarefas:">'+bol(a.ta)+'</td>'
   +'<td data-r="Certificado:"><span class="tag '+s[0]+'">'+s[1]+'</span></td>'
@@ -181,33 +193,48 @@ function render(){
  $('lista').querySelectorAll('[data-ver]').forEach(b=>b.onclick=()=>verSala(AL[b.dataset.ver]));
  $('lista').querySelectorAll('[data-ct]').forEach(b=>b.onclick=()=>contato(AL[b.dataset.ct]));
  $('lista').querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{aba('avisos');$('para').value=b.dataset.av;$('tit').focus()});
- $('para').innerHTML='<option value="todos">Todos os alunos (mural)</option>'+AL.map(a=>'<option value="'+a.i+'">Só para '+a.nome+'</option>').join('');
- $('avs').innerHTML=AV.map(v=>'<div class="aviso"><small>'+v.d+' · para: '+v.para+'</small><p><b>'+v.t+'</b><br>'+v.x+'</p></div>').join('');
+ $('para').innerHTML='<option value="todos">Todos os alunos (mural)</option>'+AL.map(a=>'<option value="'+a.i+'">Só para '+esc(a.nome)+'</option>').join('');
+ $('avs').innerHTML=(AV.length?AV.map(v=>'<div class="aviso"><small>'+esc(v.d)+' · para: '+esc(v.para)+'</small><p><b>'+esc(v.t)+'</b><br>'+esc(v.x)+'</p></div>').join(''):'<div class="vazio">Nenhum aviso ainda.</div>');
 }
 function contato(a){
  const f=document.createElement('div');f.className='fundo';
- const zap=a.zap.replace(/\D/g,'');
- f.innerHTML='<div class="jan" role="dialog" aria-label="Contato"><h3>'+a.nome+'</h3><p>Dados de contato, só para a equipe.</p>'
- +'<div class="lin2"><span>E-mail da inscrição</span><b>'+a.email+'</b></div><div class="lin2"><span>WhatsApp</span><b>'+a.zap+'</b></div><div class="lin2"><span>Cidade</span><b>'+a.cid+'</b></div>'
- +'<div class="fim"><button class="btn leve" data-x>Fechar</button><a class="btn verde" href="https://wa.me/55'+zap+'" target="_blank" rel="noopener" onclick="return false">Abrir WhatsApp</a></div><small style="display:block;color:var(--cinza);margin-top:8px">Na prévia, o botão do WhatsApp não abre nada.</small></div>';
+ const zap=String(a.zap||'').replace(/\D/g,'');
+ const wz=zap.length>=12?zap:'55'+zap;
+ f.innerHTML='<div class="jan" role="dialog" aria-label="Contato"><h3>'+esc(a.nome)+'</h3><p>Dados de contato, só para a equipe.</p>'
+ +'<div class="lin2"><span>E-mail da inscrição</span><b style="word-break:break-all">'+esc(a.email)+'</b></div><div class="lin2"><span>WhatsApp</span><b>'+(esc(a.zap)||'—')+'</b></div><div class="lin2"><span>Cidade</span><b>'+esc(a.cid)+'</b></div>'
+ +'<div class="fim"><button class="btn leve" data-x>Fechar</button><a class="btn leve" href="mailto:'+esc(a.email)+'">E-mail</a>'+(zap?'<a class="btn verde" href="https://wa.me/'+wz+'" target="_blank" rel="noopener">Abrir WhatsApp</a>':'')+'</div></div>';
  document.body.append(f);f.onclick=e=>{if(e.target===f||e.target.dataset.x!==undefined)f.remove()};
 }
-function verSala(a){
- // A sala real abre com os dados desse aluno, sem entrar como ele (nada é gravado nem registrado como acesso do aluno).
- const d={ok:true,nome:a.nome.split(' ')[0]+' '+a.nome.split(' ').slice(-1),curto:a.nome.split(' ')[0],cidade:a.cid,pr:cen?a.pr:null,ta:cen?a.ta:null,co:sit(a)[0]==='ok'?1:0,cod:'MPB27-0'+String(10+a.i),env:0,avisos:AV.filter(v=>v.para==='Todos'||v.para===a.nome).map(v=>[v.d,v.t,v.x,0])};
+async function verSala(a){
+ toast('Abrindo a sala de '+a.nome.split(' ')[0]+'…');
+ let d;try{d=await chama({acao:'aluno',passe,email:a.email})}catch(x){toast('Não foi possível abrir agora.');return}
+ if(fora(d))return;if(!d.ok){toast('Não foi possível abrir esta sala.');return}
  try{sessionStorage.setItem('sala-email','leitura@painel');sessionStorage.setItem('sala-dados',JSON.stringify(d));sessionStorage.setItem('sala-uso',Date.now())}catch(x){}
  $('ver-nome').textContent=a.nome;$('ver').hidden=false;$('ver-sala').src='sala-do-aluno.html?leitura=1';
 }
 $('ver-fechar').onclick=()=>{$('ver').hidden=true;$('ver-sala').src='about:blank';try{['sala-email','sala-dados','sala-uso'].forEach(k=>sessionStorage.removeItem(k))}catch(x){}};
-function aba(n){document.querySelectorAll('.abas button').forEach(b=>b.classList.toggle('on',b.dataset.aba===n));$('aba-alunos').hidden=n!=='alunos';$('aba-avisos').hidden=n!=='avisos'}
+function aba(n){document.querySelectorAll('.abas button').forEach(b=>b.classList.toggle('on',b.dataset.aba===n));$('aba-alunos').hidden=n!=='alunos';$('aba-avisos').hidden=n!=='avisos';$('aba-registro').hidden=n!=='registro';if(n==='registro')registro()}
 document.querySelectorAll('.abas button').forEach(b=>b.onclick=()=>aba(b.dataset.aba));
-$('publicar').onclick=()=>{const t=$('tit').value.trim(),x=$('txt').value.trim();if(!t||!x){toast('Escreva o título e o texto.');return}
- const p=$('para').value;AV.unshift({d:'hoje',t,x,para:p==='todos'?'Todos':AL[p].nome});$('tit').value='';$('txt').value='';render();toast('Na prévia o aviso não é gravado. No painel real, ele vai para a sala em até 5 minutos.')};
-$('baixar').onclick=()=>toast('No painel real, baixa a lista em planilha (só para a equipe).');
+$('publicar').onclick=async()=>{const t=$('tit').value.trim(),x=$('txt').value.trim();if(!t||!x){toast('Escreva o título e o texto.');return}
+ const p=$('para').value,bt=$('publicar');bt.disabled=true;bt.textContent='Publicando…';
+ try{const r=await chama({acao:'aviso',passe,titulo:t,texto:x,para:p==='todos'?'':AL[p].email});if(!fora(r)){if(r.ok){carrega(r);$('tit').value='';$('txt').value='';render();toast('Aviso publicado. Aparece na sala em até 5 minutos.')}else toast('Não foi possível publicar.')}}catch(e){toast('Não foi possível publicar agora.')}
+ bt.disabled=false;bt.textContent='Publicar aviso';};
+$('baixar').onclick=()=>{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+ const lin=[['Nome','Cidade','E-mail','WhatsApp','Presença no grupo','A1','A2','A3','A4','T1','T2','T3','T4','Certificado','Último acesso']].concat(AL.map(a=>[a.nome,a.cid,a.email,a.zap,a.g?'sim':'não'].concat(a.pr||['','','',''],a.ta||['','','',''],[sit(a)[1],quando(a.ac)])));
+ const blob=new Blob(['\ufeff'+lin.map(l=>l.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});const u=URL.createObjectURL(blob),el=document.createElement('a');el.href=u;el.download='maratona-alunos.csv';el.click();chama({acao:'baixou',passe}).catch(()=>{});setTimeout(()=>URL.revokeObjectURL(u),2000)};
 $('busca').oninput=render;
-$('f-entrar').onsubmit=e=>{e.preventDefault();if(!$('em').value.trim()||!$('se').value){$('erro').textContent='Preencha o e-mail e a senha.';return}$('erro').textContent='';$('se').value='';$('entrada').hidden=true;$('painel').hidden=false;render()};
-$('sair').onclick=()=>{$('painel').hidden=true;$('entrada').hidden=false};
-document.querySelectorAll('.demo button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.demo button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cen=+b.dataset.s;if(!$('painel').hidden)render()});
+$('f-entrar').onsubmit=async e=>{e.preventDefault();const se=$('se').value,er=$('erro'),bt=$('f-entrar').querySelector('button');if(!se){er.textContent='Digite a senha.';return}
+ const em=$('em').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(em)){er.textContent='Digite o seu e-mail.';return}if(em!==$('em2').value.trim().toLowerCase()){er.textContent='Os dois e-mails não são iguais.';return}
+ er.textContent='';bt.disabled=true;const tx=bt.textContent;bt.textContent='Entrando…';
+ try{const r=await chama({acao:'entrar',senha:se,quem:em});
+  if(r.ok){passe=r.passe;quem=r.quem||em;if(r.eu)toast('Bem-vindo(a), '+r.eu.nome.split(' ')[0]+'!');try{sessionStorage.setItem('coord-passe',passe);sessionStorage.setItem('coord-quem',quem)}catch(x){}carrega(r);$('se').value='';$('entrada').hidden=true;$('painel').hidden=false;render()}
+  else er.textContent=r.motivo==='bloqueado'?'Muitas tentativas erradas. Tente de novo em 15 minutos.':r.motivo==='senha'?'Senha incorreta.':r.motivo==='sem_senha'?'A senha ainda não foi configurada.':r.motivo==='quem'?'Digite o seu e-mail.':'Não foi possível entrar agora.';
+ }catch(x){er.textContent='Não foi possível entrar agora. Confira a internet.'}
+ bt.disabled=false;bt.textContent=tx;};
+function sairPainel(){passe='';quem='';try{sessionStorage.removeItem('coord-quem')}catch(x){}AL=[];try{sessionStorage.removeItem('coord-passe')}catch(x){}$('painel').hidden=true;$('ver').hidden=true;$('entrada').hidden=false}
+$('recarregar').onclick=async()=>{try{const r=await chama({acao:'lista',passe});if(!fora(r)&&r.ok){carrega(r);render();toast('Lista atualizada.')}}catch(x){toast('Não foi possível atualizar agora.')}};
+(async()=>{let p='';try{p=sessionStorage.getItem('coord-passe')||'';quem=sessionStorage.getItem('coord-quem')||''}catch(x){}if(!p)return;passe=p;try{const r=await chama({acao:'lista',passe});if(r.ok){carrega(r);$('entrada').hidden=true;$('painel').hidden=false;render()}else sairPainel()}catch(x){}})();
+$('sair').onclick=sairPainel;
 addEventListener('resize',()=>{if(!$('painel').hidden)render()});
 })();
 </script>
