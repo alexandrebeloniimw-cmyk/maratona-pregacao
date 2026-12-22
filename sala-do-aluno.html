@@ -111,6 +111,7 @@ aside{background:#fff;border-right:1px solid var(--linha);padding:22px 16px;posi
 .passo a.ac{flex:none;font-size:13px;font-weight:bold;text-decoration:none;background:#fff;padding:7px 12px;border-radius:10px;color:var(--tinta);border:1px solid var(--linha)}
 .passo a.ac.forte{background:var(--lampada);border-color:var(--lampada)}
 .passo a.ac.off{opacity:.4;pointer-events:none}
+.imprima{margin:-2px 0 0;padding:10px 12px;border-radius:12px;background:#fff6e0;border:1px solid #f1d58f;font-size:13px;line-height:1.45;color:var(--tinta)}
 .ok-t{color:var(--caminho);font-weight:bold}.no-t{color:#b23b3b;font-weight:bold}.pend-t{color:#8A5A00;font-weight:bold}
 /* avisos */
 .aviso{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--linha)}
@@ -230,10 +231,10 @@ const MEET = '';
 // Vídeos: só os que combinam com o tema novo (Gideão ficou de fora).
 const DRV='https://drive.google.com/file/d/';
 const AULAS=[
- {n:1,t:'Introdução e Método',ref:'Exegese e hermenêutica, perguntas e ferramentas',prof:'Pr. Alexandre Beloni',dia:'Seg',data:'4/1',yt:[],pdf:DRV+'1tY4fE1a3X-5oW-uaplQds3DsuvtEkwHU/view',prazo:'ter, 5/1, 20h'},
- {n:2,t:'Narrativas do Antigo Testamento',ref:'A história de José (Gênesis 37–50)',prof:'Pr. Alexander Pereira',dia:'Ter',data:'5/1',yt:[['José vendido pelos irmãos (Gn 37)','K9Y7QZ2xTOI'],['José na casa de Potifar (Gn 39)','LPjb3diw3R8']],pdf:DRV+'1BjN_1crwUi6nWeFKSitrAPl69KzsaalM/view',prazo:'qua, 6/1, 20h'},
- {n:3,t:'Entrelinhas, erros e princípios',ref:'O livro de Rute',prof:'Pr. Cássio Motta',dia:'Qua',data:'6/1',yt:[['Rute e Noemi (Rt 1)','gljwP_YjE4U']],pdf:DRV+'1RJde9KZokJ7CINr2dzf8chJCx6DDQd3h/view',prazo:'qui, 7/1, 20h'},
- {n:4,t:'Oficina prática em Rute',ref:'Rute 1–4',prof:'Pr. Alexandre Beloni',dia:'Qui',data:'7/1',yt:[['Rute e Noemi (Rt 1)','gljwP_YjE4U']],pdf:DRV+'1LVWLU0VqjRpZyFneRKg6EMxDng6meIKz/view',prazo:'sex, 8/1, 12h'}];
+ {n:1,t:'Introdução e Método',ref:'Exegese e hermenêutica, perguntas e ferramentas',prof:'Pr. Alexandre Beloni',dia:'Seg',data:'4/1',yt:[],pdf:DRV+'1b1CsALpU9fOeRND4NYYz1586ttXfyyiz/view',prazo:'ter, 5/1, 20h'},
+ {n:2,t:'Narrativas do Antigo Testamento',ref:'A história de José (Gênesis 37–50)',prof:'Pr. Alexander Pereira',dia:'Ter',data:'5/1',yt:[['José vendido pelos irmãos (Gn 37)','K9Y7QZ2xTOI'],['José na casa de Potifar (Gn 39)','LPjb3diw3R8']],pdf:DRV+'1Wkz_wf4XUFFiW4NY-pB4sec9g9h9DuRy/view',prazo:'qua, 6/1, 20h'},
+ {n:3,t:'Entrelinhas, erros e princípios',ref:'O livro de Rute',prof:'Pr. Cássio Motta',dia:'Qua',data:'6/1',yt:[['Rute e Noemi (Rt 1)','gljwP_YjE4U']],pdf:DRV+'1UtMSI2_tWnzsnFcxj_DPinsLY43K_Tsf/view',prazo:'qui, 7/1, 20h'},
+ {n:4,t:'Oficina prática em Rute',ref:'Rute 1–4',prof:'Pr. Alexandre Beloni',dia:'Qui',data:'7/1',yt:[['Rute e Noemi (Rt 1)','gljwP_YjE4U']],pdf:DRV+'1UogtXQaWl1WMt3qSNIN0NdnHSQdWjojG/view',prazo:'sex, 8/1, 12h'}];
 const FICHA=DRV+'1fRQDho7m6jfXhsak-dqXzO46PC5GQPgv/view';
 const FOLD='https://drive.google.com/drive/folders/';
 const PASTA_GERAL=FOLD+'1c_SvIKJPbKRZrIkY8mFgJSozvSleqFCl';
@@ -312,6 +313,7 @@ function aulas(abrir){
   return '<details class="aula '+e+'" id="aula-'+i+'"'+(open?' open':'')+'><summary><span class="bol">'+(e==='done'?'✓':a.n)+'</span><span class="t"><b>Aula '+a.n+' · '+a.t+'</b><small>'+a.ref+'<br>'+a.dia+', '+a.data+' · '+a.prof+'</small></span>'+tag+'<span class="seta">▾</span></summary><div class="passos">'
   +a.yt.map(v=>'<div class="passo"><span class="ic">▶️</span><div>Vídeo de apoio<small>'+v[0]+'</small></div><a class="ac" href="https://www.youtube.com/watch?v='+v[1]+'" target="_blank" rel="noopener">Assistir</a></div>').join('')
   +'<div class="passo"><span class="ic">📄</span><div>Esboço da aula (PDF)<small>'+(lib?'Disponível · abre com o e-mail da inscrição':'Abre '+a.data+' às 12h')+'</small></div><a class="ac'+(lib?'':' off')+'" href="'+(lib?a.pdf:'#')+'" target="_blank" rel="noopener">Abrir</a></div>'
+  +'<div class="imprima"><b>🖨️ Imprima o esboço e traga para a aula.</b> São 2 folhas: o esboço e a folha "Tome nota". Ele é só o roteiro: o professor dá o conteúdo ao vivo, com base nele, e você vai anotando.</div>'
   +'<div class="passo"><span class="ic">🎥</span><div>Aula ao vivo<small>'+pres+'</small></div><a class="ac'+(hoje?' forte':' off')+'" href="'+(MEET||'#')+'">Entrar</a></div>'
   +'<div class="passo"><span class="ic">✅</span><div>Tarefa '+(a.n===4?'final':a.n)+'<small>'+tar+'</small></div><a class="ac'+(tarAberta?' forte':t===1?'':' off')+'" href="'+(tarAberta?TAREFAS[i]:'#')+'"'+(tarAberta?' target="_blank" rel="noopener"':'')+'>Fazer</a></div>'
   +'</div></details>'}).join('');
@@ -325,7 +327,7 @@ function certificado(){
 const VISTAS={
  inicio:()=>'<div class="grid2"><div class="card prox"><span class="eyebrow">Seu próximo passo</span><h2>'+C().ag[0]+'</h2><p>'+C().ag[1]+'</p><div class="acts">'+btns(C().ag[2])+'</div></div>'+andamento()+'</div>'+trilha()
    +'<div class="card"><span class="eyebrow">Mural</span><h2>Últimos avisos</h2>'+avisos(2)+'<a href="#avisos" style="font-size:14px;font-weight:bold">Ver todos →</a></div>',
- aulas:(i)=>{const f=C().abertas>0;return '<p class="sub">O esboço de cada aula abre no seu dia às 12h. Ao vivo das 20h às 21h10. A tarefa abre às 21h10 (horário de Brasília).</p>'
+ aulas:(i)=>{const f=C().abertas>0;return '<p class="sub">O esboço de cada aula abre no seu dia às 12h: imprima e traga para anotar durante a aula. Ao vivo das 20h às 21h10. A tarefa abre às 21h10 (horário de Brasília).</p>'
   +'<div class="passo" style="background:#fff;box-shadow:var(--sh);margin-bottom:12px;padding:14px 16px"><span class="ic" style="background:var(--nevoa)">🗂️</span><div><b>Ficha de análise</b><small>'+(f?'Disponível · use nas 4 tarefas':'Abre segunda, 4/1, às 12h · use nas 4 tarefas')+'</small></div><a class="ac'+(f?' forte':' off')+'" href="'+(f?FICHA:'#')+'" target="_blank" rel="noopener">Abrir</a></div>'+aulas(i)},
  avisos:()=>'<div class="card"><span class="eyebrow">Mural de avisos</span><h2>Recados da equipe</h2><p class="sub">Os avisos do curso ficam aqui, em vez de chegar por e-mail.</p>'+avisos()+'</div>',
  arquivos:()=>'<p class="sub">As mesmas pastas da aba Arquivos da página. Abrem no Google Drive com o e-mail da inscrição.</p><input class="busca" id="busca" type="search" placeholder="🔍 Procurar material">'+'<div class="pastas" id="pastas">'+PASTAS.map(p=>'<a class="pasta" href="'+FOLD+p[3]+'" target="_blank" rel="noopener" data-n="'+(p[1]+' '+p[2]).toLowerCase()+'"><span class="e">'+p[0]+'</span><b>'+p[1]+'</b><small>'+p[2]+'</small></a>').join('')+'</div><div style="margin-top:16px"><a class="btn" href="'+PASTA_GERAL+'" target="_blank" rel="noopener">📁 Abrir a pasta completa no Drive</a></div>',
