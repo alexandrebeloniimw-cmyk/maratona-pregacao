@@ -230,6 +230,7 @@ const MEET = '';
 // Conteúdo oficial (PDF ilustrado de 19/12): 4 noites novas. Esboço estrutural de cada aula (PDF no Drive, só inscritos).
 // Vídeos: só os que combinam com o tema novo (Gideão ficou de fora).
 const DRV='https://drive.google.com/file/d/';
+const ESB_LIVRE=true; // pedido dele 22/12: os 4 esboços liberados já
 const AULAS=[
  {n:1,t:'Introdução e Método',ref:'Exegese e hermenêutica, perguntas e ferramentas',prof:'Pr. Alexandre Beloni',dia:'Seg',data:'4/1',yt:[],pdf:DRV+'1b1CsALpU9fOeRND4NYYz1586ttXfyyiz/view',prazo:'ter, 5/1, 20h'},
  {n:2,t:'Narrativas do Antigo Testamento',ref:'A história de José (Gênesis 37–50)',prof:'Pr. Alexander Pereira',dia:'Ter',data:'5/1',yt:[['José vendido pelos irmãos (Gn 37)','K9Y7QZ2xTOI'],['José na casa de Potifar (Gn 39)','LPjb3diw3R8']],pdf:DRV+'1Wkz_wf4XUFFiW4NY-pB4sec9g9h9DuRy/view',prazo:'qua, 6/1, 20h'},
@@ -260,7 +261,7 @@ function C(){
  const falta=Math.ceil((VIVO[0][0]+15*60e3-now)/864e5);
  const sub=now<ABRE[0]?(falta>1?'Faltam '+falta+' dias para a primeira aula.':'A primeira aula é segunda, 4/1, às 20h.'):now>=FIM?'A Maratona terminou. Obrigado pelas quatro noites!':(dia.charAt(0).toUpperCase()+dia.slice(1)+', '+data+(abertas&&now<VIVO[abertas-1][0]?' · Hoje tem Aula '+abertas+' às 20h.':''));
  let ag;const a=AULAS[abertas-1];
- if(now<ABRE[0])ag=['Prepare-se para a Aula 1','A Aula 1 ('+AULAS[0].t+') abre aqui na segunda, 4/1, às 12h, com o esboço da noite. Enquanto isso, veja os materiais em Arquivos.',[['📁 Ver os arquivos','#arquivos'],['📖 Ver as aulas','#aulas']]];
+ if(now<ABRE[0])ag=['Prepare-se para a Aula 1','A Aula 1 ('+AULAS[0].t+') abre aqui na segunda, 4/1, às 12h. Os esboços das 4 aulas já estão liberados: imprima e traga para anotar durante as aulas.',[['📄 Ver os esboços','#aulas'],['📁 Ver os arquivos','#arquivos']]];
  else if(now>=FIM)ag=cert==='ok'?['Parabéns, '+D.curto+'! 🎉','Você cumpriu as regras da Maratona. O seu certificado de participação é enviado para o seu e-mail.',[['🎓 Ver o certificado','#certificado']]]:['A Maratona terminou','Obrigado pelas quatro noites! Veja em Certificado como ficou o seu andamento.',[['🎓 Ver o certificado','#certificado']]];
  else if(aoVivo)ag=['Aula '+aoVivo+' ao vivo, hoje às 20h','Entre na sala ao vivo. A presença é marcada num formulário curto durante a aula.',[['🎥 Entrar na aula ao vivo',MEET||'#aulas'],['📄 Esboço da Aula '+aoVivo,AULAS[aoVivo-1].pdf]]];
  else if(now<VIVO[abertas-1][0])ag=['Hoje às 20h: Aula '+a.n+' ao vivo','A Aula '+a.n+' ('+a.t+') já está aberta. Veja o esboço antes da aula.',[['📄 Esboço da Aula '+a.n,a.pdf],['📖 Ver a aula','#aulas']]];
@@ -312,8 +313,8 @@ function aulas(abrir){
   const open=abrir===i||(abrir==null&&e==='lib');
   return '<details class="aula '+e+'" id="aula-'+i+'"'+(open?' open':'')+'><summary><span class="bol">'+(e==='done'?'✓':a.n)+'</span><span class="t"><b>Aula '+a.n+' · '+a.t+'</b><small>'+a.ref+'<br>'+a.dia+', '+a.data+' · '+a.prof+'</small></span>'+tag+'<span class="seta">▾</span></summary><div class="passos">'
   +a.yt.map(v=>'<div class="passo"><span class="ic">▶️</span><div>Vídeo de apoio<small>'+v[0]+'</small></div><a class="ac" href="https://www.youtube.com/watch?v='+v[1]+'" target="_blank" rel="noopener">Assistir</a></div>').join('')
-  +'<div class="passo"><span class="ic">📄</span><div>Esboço da aula (PDF)<small>'+(lib?'Disponível · abre com o e-mail da inscrição':'Abre '+a.data+' às 12h')+'</small></div><a class="ac'+(lib?'':' off')+'" href="'+(lib?a.pdf:'#')+'" target="_blank" rel="noopener">Abrir</a></div>'
-  +'<div class="imprima"><b>🖨️ Imprima o esboço e traga para a aula.</b> São 2 folhas: o esboço e a folha "Tome nota". Ele é só o roteiro: o professor dá o conteúdo ao vivo, com base nele, e você vai anotando.</div>'
+  +'<div class="passo"><span class="ic">📄</span><div>Esboço da aula (PDF)<small>'+((ESB_LIVRE||lib)?'Disponível · abre com o e-mail da inscrição':'Abre '+a.data+' às 12h')+'</small></div><a class="ac'+((ESB_LIVRE||lib)?'':' off')+'" href="'+((ESB_LIVRE||lib)?a.pdf:'#')+'" target="_blank" rel="noopener">Abrir</a></div>'
+  +'<div class="imprima"><b>🖨️ Imprima o esboço e traga para a aula.</b> São 2 folhas: o esboço e a folha "Tome nota". Ele é só o roteiro: o professor dá o conteúdo ao vivo, com base nele, e você vai anotando. O conteúdo completo será entregue e enviado junto com o certificado.</div>'
   +'<div class="passo"><span class="ic">🎥</span><div>Aula ao vivo<small>'+pres+'</small></div><a class="ac'+(hoje?' forte':' off')+'" href="'+(MEET||'#')+'">Entrar</a></div>'
   +'<div class="passo"><span class="ic">✅</span><div>Tarefa '+(a.n===4?'final':a.n)+'<small>'+tar+'</small></div><a class="ac'+(tarAberta?' forte':t===1?'':' off')+'" href="'+(tarAberta?TAREFAS[i]:'#')+'"'+(tarAberta?' target="_blank" rel="noopener"':'')+'>Fazer</a></div>'
   +'</div></details>'}).join('');
@@ -327,7 +328,7 @@ function certificado(){
 const VISTAS={
  inicio:()=>'<div class="grid2"><div class="card prox"><span class="eyebrow">Seu próximo passo</span><h2>'+C().ag[0]+'</h2><p>'+C().ag[1]+'</p><div class="acts">'+btns(C().ag[2])+'</div></div>'+andamento()+'</div>'+trilha()
    +'<div class="card"><span class="eyebrow">Mural</span><h2>Últimos avisos</h2>'+avisos(2)+'<a href="#avisos" style="font-size:14px;font-weight:bold">Ver todos →</a></div>',
- aulas:(i)=>{const f=C().abertas>0;return '<p class="sub">O esboço de cada aula abre no seu dia às 12h: imprima e traga para anotar durante a aula. Ao vivo das 20h às 21h10. A tarefa abre às 21h10 (horário de Brasília).</p>'
+ aulas:(i)=>{const f=C().abertas>0;return '<p class="sub">Os esboços das 4 aulas já estão liberados: imprima e traga para anotar durante a aula. O conteúdo completo vem junto com o certificado. Ao vivo das 20h às 21h10. A tarefa abre às 21h10 (horário de Brasília).</p>'
   +'<div class="passo" style="background:#fff;box-shadow:var(--sh);margin-bottom:12px;padding:14px 16px"><span class="ic" style="background:var(--nevoa)">🗂️</span><div><b>Ficha de análise</b><small>'+(f?'Disponível · use nas 4 tarefas':'Abre segunda, 4/1, às 12h · use nas 4 tarefas')+'</small></div><a class="ac'+(f?' forte':' off')+'" href="'+(f?FICHA:'#')+'" target="_blank" rel="noopener">Abrir</a></div>'+aulas(i)},
  avisos:()=>'<div class="card"><span class="eyebrow">Mural de avisos</span><h2>Recados da equipe</h2><p class="sub">Os avisos do curso ficam aqui, em vez de chegar por e-mail.</p>'+avisos()+'</div>',
  arquivos:()=>'<p class="sub">As mesmas pastas da aba Arquivos da página. Abrem no Google Drive com o e-mail da inscrição.</p><input class="busca" id="busca" type="search" placeholder="🔍 Procurar material">'+'<div class="pastas" id="pastas">'+PASTAS.map(p=>'<a class="pasta" href="'+FOLD+p[3]+'" target="_blank" rel="noopener" data-n="'+(p[1]+' '+p[2]).toLowerCase()+'"><span class="e">'+p[0]+'</span><b>'+p[1]+'</b><small>'+p[2]+'</small></a>').join('')+'</div><div style="margin-top:16px"><a class="btn" href="'+PASTA_GERAL+'" target="_blank" rel="noopener">📁 Abrir a pasta completa no Drive</a></div>',
