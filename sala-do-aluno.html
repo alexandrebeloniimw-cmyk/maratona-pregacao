@@ -171,6 +171,25 @@ aside .voltar{margin:0 6px 16px;justify-content:center}
 .aviso-saida{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:60;box-shadow:var(--sh)}
 @media (max-width:820px){.voltar-ent{top:12px;left:12px}.acoes-cel{display:flex;gap:8px;margin:-6px 0 16px}.acoes-cel>*{flex:1;font-size:13.5px;padding:9px 10px}}
 
+/* tarefas */
+.pend{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#FFF1CF;border:1.5px solid #E9C877;border-radius:var(--r);padding:16px 18px;margin-bottom:16px}
+.pend>div{flex:1 1 230px}.pend b{font-family:var(--display)}.pend p{margin:2px 0 0;font-size:14.5px}
+[data-ct]{font-variant-numeric:tabular-nums;white-space:nowrap}
+.prazo{background:var(--tinta);color:#fff;border-radius:var(--r);padding:18px 20px;margin-bottom:16px;position:sticky;top:0;z-index:10}
+.prazo .l{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;justify-content:space-between}.prazo strong{font-size:17px}.prazo .rel{font-family:var(--display);font-size:22px;color:var(--lampada)}
+.prazo.urg{background:#8f2424}.prazo.urg .rel{color:#fff}
+.prazo .pg{height:7px;border-radius:5px;background:rgba(255,255,255,.2);margin-top:12px;overflow:hidden}.prazo .pg i{display:block;height:100%;background:var(--lampada);width:0;transition:width .2s}
+.regra-t{padding-left:18px;margin:8px 0 0;font-size:15px}.regra-t li{margin:4px 0}
+.qt{border:0;margin:0 0 14px;padding:18px;background:#fff;border-radius:var(--r);box-shadow:var(--sh);min-width:0}
+.qt legend{float:left;width:100%;padding:0;margin-bottom:10px;font-weight:bold;font-size:16.5px}.qt legend small{display:block;color:var(--caminho);font-size:13.5px}
+.qt label{clear:both;display:flex;gap:12px;align-items:center;min-height:48px;padding:9px 12px;border:1.5px solid var(--linha);border-radius:12px;margin-top:8px;cursor:pointer}
+.qt label:has(:checked){border-color:var(--caminho);background:#E6F2F1}.qt input{width:20px;height:20px;flex:none;accent-color:var(--caminho);margin:0}.qt label:focus-within{outline:3px solid var(--lampada);outline-offset:2px}
+.qt .op{clear:both;padding:10px 12px;border:1.5px solid var(--linha);border-radius:12px;margin-top:8px}.qt .op small{display:block;font-weight:bold}
+.qt .op.c{border-color:var(--caminho);background:#E6F2F1}.qt .op.c small{color:var(--caminho)}.qt .op.e{border-color:#b23b3b;background:#FDECEC}.qt .op.e small{color:#9B2C2C}
+.qt .ex{clear:both;margin:12px 0 0;color:var(--cinza);font-size:14.5px}
+.nota-t{display:flex;gap:18px;align-items:center;background:var(--caminho);color:#fff;border-radius:var(--r);padding:20px;margin-bottom:16px}.nota-t b{font:800 48px/1 var(--display);flex:none}.nota-t p{margin:0}
+.env{width:100%;font-size:17px;min-height:54px}.env:disabled{background:#d8dee6;color:#4d5a69;cursor:default;box-shadow:none;transform:none}
+
 /* livros */
 @media (max-width:640px){.livros{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.livro{flex:0 0 80%;scroll-snap-align:center}}
 .livros{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
@@ -232,10 +251,10 @@ const MEET = '';
 const DRV='https://drive.google.com/file/d/';
 const ESB_LIVRE=true; // pedido dele 22/12: os 4 esboços liberados já
 const AULAS=[
- {n:1,t:'Introdução e Método',ref:'Exegese e hermenêutica, perguntas e ferramentas',prof:'Pr. Alexandre Beloni',dia:'Seg',data:'4/1',yt:[],pdf:DRV+'1b1CsALpU9fOeRND4NYYz1586ttXfyyiz/view',prazo:'ter, 5/1, 20h'},
- {n:2,t:'Narrativas do Antigo Testamento',ref:'A história de José (Gênesis 37–50)',prof:'Pr. Alexander Pereira',dia:'Ter',data:'5/1',yt:[['José vendido pelos irmãos (Gn 37)','K9Y7QZ2xTOI'],['José na casa de Potifar (Gn 39)','LPjb3diw3R8']],pdf:DRV+'1Wkz_wf4XUFFiW4NY-pB4sec9g9h9DuRy/view',prazo:'qua, 6/1, 20h'},
- {n:3,t:'Entrelinhas, erros e princípios',ref:'O livro de Rute',prof:'Pr. Cássio Motta',dia:'Qua',data:'6/1',yt:[['Rute e Noemi (Rt 1)','gljwP_YjE4U']],pdf:DRV+'1UtMSI2_tWnzsnFcxj_DPinsLY43K_Tsf/view',prazo:'qui, 7/1, 20h'},
- {n:4,t:'Oficina prática em Rute',ref:'Rute 1–4',prof:'Pr. Alexandre Beloni',dia:'Qui',data:'7/1',yt:[['Rute e Noemi (Rt 1)','gljwP_YjE4U']],pdf:DRV+'1UogtXQaWl1WMt3qSNIN0NdnHSQdWjojG/view',prazo:'sex, 8/1, 12h'}];
+ {n:1,t:'Introdução e Método',ref:'Exegese e hermenêutica, perguntas e ferramentas',prof:'Pr. Alexandre Beloni',dia:'Seg',data:'4/1',yt:[],pdf:DRV+'1b1CsALpU9fOeRND4NYYz1586ttXfyyiz/view',prazo:'terça, 5/1, às 20h',tabre:'segunda, 4/1, às 21h10'},
+ {n:2,t:'Narrativas do Antigo Testamento',ref:'A história de José (Gênesis 37–50)',prof:'Pr. Alexander Pereira',dia:'Ter',data:'5/1',yt:[['José vendido pelos irmãos (Gn 37)','K9Y7QZ2xTOI'],['José na casa de Potifar (Gn 39)','LPjb3diw3R8']],pdf:DRV+'1Wkz_wf4XUFFiW4NY-pB4sec9g9h9DuRy/view',prazo:'quarta, 6/1, às 20h',tabre:'terça, 5/1, às 21h10'},
+ {n:3,t:'Entrelinhas, erros e princípios',ref:'O livro de Rute',prof:'Pr. Cássio Motta',dia:'Qua',data:'6/1',yt:[['Rute e Noemi (Rt 1)','gljwP_YjE4U']],pdf:DRV+'1UtMSI2_tWnzsnFcxj_DPinsLY43K_Tsf/view',prazo:'quinta, 7/1, às 20h',tabre:'quarta, 6/1, às 21h10'},
+ {n:4,t:'Oficina prática em Rute',ref:'Rute 1–4',prof:'Pr. Alexandre Beloni',dia:'Qui',data:'7/1',yt:[['Rute e Noemi (Rt 1)','gljwP_YjE4U']],pdf:DRV+'1UogtXQaWl1WMt3qSNIN0NdnHSQdWjojG/view',prazo:'sexta, 8/1, às 12h (meio-dia)',tabre:'quinta, 7/1, às 21h10'}];
 const FICHA=DRV+'1fRQDho7m6jfXhsak-dqXzO46PC5GQPgv/view';
 const FOLD='https://drive.google.com/drive/folders/';
 const PASTA_GERAL=FOLD+'1c_SvIKJPbKRZrIkY8mFgJSozvSleqFCl';
@@ -247,15 +266,15 @@ const ABRE=['2027-01-04T12:00:00','2027-01-05T12:00:00','2027-01-06T12:00:00','2
 const VIVO=[4,5,6,7].map(d=>[T('2027-01-0'+d+'T19:45:00'),T('2027-01-0'+d+'T21:10:00')]);
 const PRAZO=['2027-01-05T20:00:00','2027-01-06T20:00:00','2027-01-07T20:00:00','2027-01-08T12:00:00'].map(T);
 const FIM=T('2027-01-08T12:00:00');
-const TAREFAS=['https://docs.google.com/forms/d/e/1FAIpQLSfX0eA0pNUAIInFUzSb5RCPQBujdZTwtuGX7xZtLnTvNPNAXA/viewform','https://docs.google.com/forms/d/e/1FAIpQLSe29KFQPQ2mmfD8HwqjRie2nNDwlCnuEBmdfAxuieWvLKQaRg/viewform','https://docs.google.com/forms/d/e/1FAIpQLSd1B2TeHnY-db6JlTzcWxamWA5JKY45TrDLLarGwQnvTndVjw/viewform','https://docs.google.com/forms/d/e/1FAIpQLSfR0CB-YOikxhOWbYe-0p-IipDMOdfsrIqnkZvU2w3F4qamlA/viewform'];
 const AV0=[['21/12','Bem-vindos à sala do aluno!','A partir de agora, os recados do curso aparecem aqui.',1]];
 const DIAS=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
 let D=null;
+const agoraS=()=>Date.now()+((D&&D.off)||0); // hora do servidor, não a do aparelho
 function C(){
- const now=Date.now(),abertas=ABRE.filter(t=>now>=t).length;let aoVivo=0;VIVO.forEach((v,i)=>{if(now>=v[0]&&now<v[1])aoVivo=i+1});
+ const now=agoraS(),abertas=ABRE.filter(t=>now>=t).length;let aoVivo=0;VIVO.forEach((v,i)=>{if(now>=v[0]&&now<v[1])aoVivo=i+1});
  const passou=VIVO.map(v=>now>=v[1]);
  const pres=[0,1,2,3].map(i=>D.pr&&+D.pr[i]?1:(passou[i]&&D.pr?0:null));
- const tar=[0,1,2,3].map(i=>D.ta&&+D.ta[i]?1:(now>PRAZO[i]&&D.ta?0:null));
+ const tar=[0,1,2,3].map(i=>D.ta&&+D.ta[i]?1:(now>=PRAZO[i]?0:null));
  const cert=now<ABRE[0]?'cedo':(D.co&&now>=FIM?'ok':'and');
  const dd=new Date(now-3*3600e3),dia=DIAS[dd.getUTCDay()],data=dd.getUTCDate()+'/'+(dd.getUTCMonth()+1);
  const falta=Math.ceil((VIVO[0][0]+15*60e3-now)/864e5);
@@ -265,7 +284,8 @@ function C(){
  else if(now>=FIM)ag=cert==='ok'?['Parabéns, '+D.curto+'! 🎉','Você cumpriu as regras da Maratona. O seu certificado de participação é enviado para o seu e-mail.',[['🎓 Ver o certificado','#certificado']]]:['A Maratona terminou','Obrigado pelas quatro noites! Veja em Certificado como ficou o seu andamento.',[['🎓 Ver o certificado','#certificado']]];
  else if(aoVivo)ag=['Aula '+aoVivo+' ao vivo, hoje às 20h','Entre na sala ao vivo. A presença é marcada num formulário curto durante a aula.',[['🎥 Entrar na aula ao vivo',MEET||'#aulas'],['📄 Esboço da Aula '+aoVivo,AULAS[aoVivo-1].pdf]]];
  else if(now<VIVO[abertas-1][0])ag=['Hoje às 20h: Aula '+a.n+' ao vivo','A Aula '+a.n+' ('+a.t+') já está aberta. Veja o esboço antes da aula.',[['📄 Esboço da Aula '+a.n,a.pdf],['📖 Ver a aula','#aulas']]];
- else if(now<PRAZO[abertas-1])ag=['Tarefa '+(a.n===4?'final':a.n)+' aberta','Entregue até '+a.prazo+'. Use a ficha de análise.',[['✅ Fazer a tarefa',TAREFAS[abertas-1]],['🗂️ Ficha de análise',FICHA]]];
+ else if(now<PRAZO[abertas-1]&&tar[abertas-1]!==1)ag=['Tarefa '+(a.n===4?'final':a.n)+' aberta','Entregue até '+a.prazo+'. Depois disso ela fecha e não é aceita.',[['✅ Fazer a tarefa','#tarefa-'+a.n],['📄 Ver o esboço',a.pdf]]];
+ else if(a.n===4)ag=['As quatro noites terminaram','O resultado do certificado sai na sexta, 8/1.',[['🎓 Ver o certificado','#certificado']]];
  else ag=['Próxima aula amanhã','A Aula '+(a.n+1)+' abre aqui amanhã às 12h.',[['📖 Ver as aulas','#aulas']]];
  return {sub,abertas,aoVivo,passou,pres,tar,cert,ag,av:(D.avisos&&D.avisos.length?D.avisos:AV0)};
 }
@@ -308,15 +328,15 @@ function aulas(abrir){
  return AULAS.map((a,i)=>{const e=estado(i),lib=i<c.abertas,p=c.pres[i],t=c.tar[i],hoje=c.aoVivo===a.n;
   const tag=e==='done'?'<span class="tag done">Concluída</span>':e==='lib'?'<span class="tag lib">Aberta</span>':'<span class="tag">Abre '+a.data+'</span>';
   const pres=p===1?'<span class="ok-t">✔ Presença registrada</span>':p===0?'<span class="no-t">✘ Presença não registrada</span>':hoje?'<span class="pend-t">Hoje, 20h às 21h10</span>':c.passou[i]?'Presença em conferência':a.dia+', '+a.data+', 20h às 21h10';
-  const tarAberta=lib&&t===null&&!hoje&&e==='done'&&Date.now()<PRAZO[i];
-  const tar=t===1?'<span class="ok-t">✔ Entregue</span>':tarAberta?'<span class="pend-t">Aberta · até '+a.prazo+'</span>':'Abre às 21h10 do dia · prazo '+a.prazo;
+  const tarAberta=t!==1&&agoraS()>=VIVO[i][1]&&agoraS()<PRAZO[i],nota=D.nt&&D.nt[i]!=null?' · nota '+D.nt[i]+' de 10':'';
+  const tar=t===1?'<span class="ok-t">✔ Entregue'+nota+'</span>':tarAberta?'<span class="pend-t">Aberta agora · faltam <b data-ct="'+PRAZO[i]+'"></b></span><br>Só até '+a.prazo:t===0?'<span class="no-t">✘ Não entregue no prazo</span>':'Abre '+a.tabre+'<br><b>Fecha '+a.prazo+'</b>. Fora do prazo não é aceita.';
   const open=abrir===i||(abrir==null&&e==='lib');
   return '<details class="aula '+e+'" id="aula-'+i+'"'+(open?' open':'')+'><summary><span class="bol">'+(e==='done'?'✓':a.n)+'</span><span class="t"><b>Aula '+a.n+' · '+a.t+'</b><small>'+a.ref+'<br>'+a.dia+', '+a.data+' · '+a.prof+'</small></span>'+tag+'<span class="seta">▾</span></summary><div class="passos">'
   +a.yt.map(v=>'<div class="passo"><span class="ic">▶️</span><div>Vídeo de apoio<small>'+v[0]+'</small></div><a class="ac" href="https://www.youtube.com/watch?v='+v[1]+'" target="_blank" rel="noopener">Assistir</a></div>').join('')
   +'<div class="passo"><span class="ic">📄</span><div>Esboço da aula (PDF)<small>'+((ESB_LIVRE||lib)?'Disponível · abre com o e-mail da inscrição':'Abre '+a.data+' às 12h')+'</small></div><a class="ac'+((ESB_LIVRE||lib)?'':' off')+'" href="'+((ESB_LIVRE||lib)?a.pdf:'#')+'" target="_blank" rel="noopener">Abrir</a></div>'
   +'<div class="imprima"><b>🖨️ Imprima o esboço e traga para a aula.</b> São 2 folhas: o esboço e a folha "Tome nota". Ele é só o roteiro: o professor dá o conteúdo ao vivo, com base nele, e você vai anotando. O conteúdo completo será entregue e enviado junto com o certificado.</div>'
   +'<div class="passo"><span class="ic">🎥</span><div>Aula ao vivo<small>'+pres+'</small></div><a class="ac'+(hoje?' forte':' off')+'" href="'+(MEET||'#')+'">Entrar</a></div>'
-  +'<div class="passo"><span class="ic">✅</span><div>Tarefa '+(a.n===4?'final':a.n)+'<small>'+tar+'</small></div><a class="ac'+(tarAberta?' forte':t===1?'':' off')+'" href="'+(tarAberta?TAREFAS[i]:'#')+'"'+(tarAberta?' target="_blank" rel="noopener"':'')+'>Fazer</a></div>'
+  +'<div class="passo"><span class="ic">✅</span><div>Tarefa '+(a.n===4?'final':a.n)+'<small>'+tar+'</small></div><a class="ac'+(tarAberta?' forte':t!==null?'':' off')+'" href="#tarefa-'+a.n+'">'+(tarAberta?'Fazer':t!==null?'Ver respostas':'Fazer')+'</a></div>'
   +'</div></details>'}).join('');
 }
 function certificado(){
@@ -326,15 +346,16 @@ function certificado(){
  +'</div>';
 }
 const VISTAS={
- inicio:()=>'<div class="grid2"><div class="card prox"><span class="eyebrow">Seu próximo passo</span><h2>'+C().ag[0]+'</h2><p>'+C().ag[1]+'</p><div class="acts">'+btns(C().ag[2])+'</div></div>'+andamento()+'</div>'+trilha()
+ inicio:()=>pendentes()+'<div class="grid2"><div class="card prox"><span class="eyebrow">Seu próximo passo</span><h2>'+C().ag[0]+'</h2><p>'+C().ag[1]+'</p><div class="acts">'+btns(C().ag[2])+'</div></div>'+andamento()+'</div>'+trilha()
    +'<div class="card"><span class="eyebrow">Mural</span><h2>Últimos avisos</h2>'+avisos(2)+'<a href="#avisos" style="font-size:14px;font-weight:bold">Ver todos →</a></div>',
- aulas:(i)=>{const f=C().abertas>0;return '<p class="sub">Os esboços das 4 aulas já estão liberados: imprima e traga para anotar durante a aula. O conteúdo completo vem junto com o certificado. Ao vivo das 20h às 21h10. A tarefa abre às 21h10 (horário de Brasília).</p>'
-  +'<div class="passo" style="background:#fff;box-shadow:var(--sh);margin-bottom:12px;padding:14px 16px"><span class="ic" style="background:var(--nevoa)">🗂️</span><div><b>Ficha de análise</b><small>'+(f?'Disponível · use nas 4 tarefas':'Abre segunda, 4/1, às 12h · use nas 4 tarefas')+'</small></div><a class="ac'+(f?' forte':' off')+'" href="'+(f?FICHA:'#')+'" target="_blank" rel="noopener">Abrir</a></div>'+aulas(i)},
+ aulas:(i)=>{const f=C().abertas>0;return '<p class="sub">Os esboços das 4 aulas já estão liberados: imprima e traga para anotar durante a aula. O conteúdo completo vem junto com o certificado. Ao vivo das 20h às 21h10. A tarefa abre às 21h10 e tem hora certa para fechar (horário de Brasília).</p>'+pendentes()
+  +'<div class="passo" style="background:#fff;box-shadow:var(--sh);margin-bottom:12px;padding:14px 16px"><span class="ic" style="background:var(--nevoa)">🗂️</span><div><b>Ficha de análise</b><small>'+(f?'Disponível · apoio para o seu estudo':'Abre segunda, 4/1, às 12h · apoio para o seu estudo')+'</small></div><a class="ac'+(f?' forte':' off')+'" href="'+(f?FICHA:'#')+'" target="_blank" rel="noopener">Abrir</a></div>'+aulas(i)},
  avisos:()=>'<div class="card"><span class="eyebrow">Mural de avisos</span><h2>Recados da equipe</h2><p class="sub">Os avisos do curso ficam aqui, em vez de chegar por e-mail.</p>'+avisos()+'</div>',
  arquivos:()=>'<p class="sub">As mesmas pastas da aba Arquivos da página. Abrem no Google Drive com o e-mail da inscrição.</p><input class="busca" id="busca" type="search" placeholder="🔍 Procurar material">'+'<div class="pastas" id="pastas">'+PASTAS.map(p=>'<a class="pasta" href="'+FOLD+p[3]+'" target="_blank" rel="noopener" data-n="'+(p[1]+' '+p[2]).toLowerCase()+'"><span class="e">'+p[0]+'</span><b>'+p[1]+'</b><small>'+p[2]+'</small></a>').join('')+'</div><div style="margin-top:16px"><a class="btn" href="'+PASTA_GERAL+'" target="_blank" rel="noopener">📁 Abrir a pasta completa no Drive</a></div>',
  livros:()=>'<p class="sub">Livros do professor Alexandre Prado, publicados pela UICLAP. A compra é feita na loja da editora ou na Amazon.</p><div class="livros">'+LIVROS.map(l=>'<article class="livro"><a class="capa" href="'+l[4]+'" target="_blank" rel="noopener"><img src="share/livros/'+l[0]+'.jpg" alt="Capa do livro '+l[1]+'" loading="lazy"></a><div class="tx"><h3>'+l[1]+'</h3>'+(l[2]?'<p class="st">'+l[2]+'</p>':'')+'<p class="d">'+l[3]+'</p><div class="acts-l"><a class="btn" href="'+l[4]+'" target="_blank" rel="noopener">Comprar na UICLAP</a>'+(l[5]?'<a class="btn sec" href="'+l[5]+'" target="_blank" rel="noopener">Comprar na Amazon</a>':'')+'</div></div></article>').join('')+'</div><p style="margin-top:16px;font-size:14.5px"><a href="'+BIO+'" target="_blank" rel="noopener">Ver todos os livros na UICLAP →</a></p>',
- certificado:certificado};
-const TIT={inicio:null,aulas:'Minhas aulas',avisos:'Avisos',arquivos:'Arquivos',livros:'Livros do professor',certificado:'Certificado'};
+ certificado:certificado,
+ tarefa:()=>'<div id="tarefa"><div class="card">Abrindo a tarefa…</div></div>'};
+const TIT={inicio:null,aulas:'Minhas aulas',avisos:'Avisos',arquivos:'Arquivos',livros:'Livros do professor',certificado:'Certificado',tarefa:'Tarefa'};
 
 function render(aulaAbrir){
  if(vista==='avisos')lido=1;
@@ -344,13 +365,67 @@ function render(aulaAbrir){
  const v=$('vista');v.className='';void v.offsetWidth;v.className='vista';v.innerHTML=VISTAS[vista](aulaAbrir);
  requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll('.anel .p').forEach(c=>c.style.strokeDashoffset=c.dataset.off),60));
  v.querySelectorAll('[data-aula]').forEach(b=>b.onclick=()=>{vista='aulas';history.replaceState(null,'','#aulas');render(+b.dataset.aula);setTimeout(()=>{const el=$('aula-'+b.dataset.aula);el&&el.scrollIntoView({behavior:'smooth',block:'start'})},80)});
+ conta();if(vista==='tarefa')abreTarefa();
  const bu=$('busca');if(bu)bu.oninput=()=>{const q=bu.value.toLowerCase();document.querySelectorAll('.pasta').forEach(p=>p.hidden=!p.dataset.n.includes(q))};
 }
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VISTAS[h]){vista=h;render();scrollTo({top:0,behavior:'smooth'})}});
+// ===== Tarefas: 10 questões, versões diferentes por aluno. Perguntas e correção vêm do servidor (o gabarito não fica nesta página). =====
+const rota=()=>{const h=location.hash.slice(1);return /^tarefa-[1-4]$/.test(h)?'tarefa':h!=='tarefa'&&VISTAS[h]?h:''};
+const nomeT=n=>'Tarefa '+(n===4?'final':n);
+const falta=ms=>{if(ms<=0)return 'encerrado';const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),z=x=>String(x).padStart(2,'0');return h?h+' h '+z(m)+' min '+z(s%60)+' s':m+' min '+z(s%60)+' s'};
+let ultimoCt={};
+function conta(){document.querySelectorAll('[data-ct]').forEach(e=>{const r=+e.dataset.ct-agoraS();e.textContent=falta(r);const p=e.closest('.prazo');if(p){p.classList.toggle('urg',r<36e5);
+ if(r<=0&&T1&&T1.estado==='aberta'){T1=null;abreTarefa()}}});}
+setInterval(()=>{if(D)conta()},1000);
+function pendentes(){const n=agoraS();return AULAS.map((a,i)=>n>=VIVO[i][1]&&n<PRAZO[i]&&!(D.ta&&+D.ta[i])?'<div class="pend"><div><b>'+nomeT(a.n)+' aberta · faltam <span data-ct="'+PRAZO[i]+'"></span></b><p>Entregue até <b>'+a.prazo+'</b>. Depois disso não é aceita.</p></div><a class="btn" href="#tarefa-'+a.n+'">Fazer agora</a></div>':'').join('')}
+let T1=null,M1={};
+const emailS=()=>{try{return sessionStorage.getItem('sala-email')||''}catch(x){return ''}};
+async function pedeT(o){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({email:emailS()},o))});return r.json()}
+const guardaT=()=>'tar-'+T1.aula+'-'+T1.id;
+async function abreTarefa(){
+ const n=+location.hash.slice(-1),el=$('tarefa');if(!el)return;
+ $('titulo').textContent=nomeT(n)+' · '+AULAS[n-1].t;
+ if(emailS()==='leitura@painel'){el.innerHTML='<div class="card">Modo leitura: a tarefa só abre na sala do próprio aluno.'+(D.nt&&D.nt[n-1]!=null?' Nota: <b>'+D.nt[n-1]+' de 10</b>.':'')+'</div>'+voltaT();return}
+ el.innerHTML='<div class="card">Abrindo a tarefa…</div>';
+ let r;try{r=await pedeT({acao:'tarefa',aula:n})}catch(x){r=null}
+ if(!$('tarefa')||+location.hash.slice(-1)!==n)return;
+ if(!r||!r.ok){$('tarefa').innerHTML='<div class="card"><h2>Não foi possível abrir a tarefa</h2><p>Confira a internet e tente de novo.</p><button class="btn" id="t-nova">Tentar de novo</button></div>'+voltaT();$('t-nova').onclick=abreTarefa;return}
+ chegaT(r);
+}
+function chegaT(r){T1=r;D.off=r.agora-Date.now();M1={};
+ if(r.estado==='aberta'){try{const g=JSON.parse(localStorage.getItem(guardaT())||'{}');Object.keys(g).forEach(i=>{if(+i<10&&g[i]>=0&&g[i]<4)M1[i]=g[i]})}catch(x){}}
+ else if(r.estado==='entregue'&&!r.equipe){try{localStorage.removeItem(guardaT())}catch(x){}
+  D.ta=(D.ta||[0,0,0,0]).slice();D.ta[r.aula-1]=1;D.nt=(D.nt||[null,null,null,null]).slice();D.nt[r.aula-1]=r.nota;try{sessionStorage.setItem('sala-dados',JSON.stringify(D))}catch(x){}}
+ mostraT();}
+const voltaT=()=>'<p><a href="#aulas"><b>← Voltar para Minhas aulas</b></a></p>';
+function mostraT(){
+ const r=T1,a=AULAS[r.aula-1],el=$('tarefa');if(!el)return;let h='';
+ if(r.estado==='antes'){el.innerHTML='<div class="card"><h2>Esta tarefa ainda não abriu</h2><p>Abre <b>'+a.tabre+'</b> e fecha <b>'+a.prazo+'</b> (horário de Brasília). Fora desse prazo não é aceita.</p></div>'+voltaT();return}
+ if(r.estado==='aberta'){
+  h='<div class="card"><h2>Antes de começar</h2><ul class="regra-t"><li><b>Prazo: só até '+a.prazo+'</b>, horário de Brasília. Nessa hora a tarefa fecha sozinha e <b>nada é aceito depois</b>.</li><li>São 10 questões, 1 ponto cada.</li><li>Você envia <b>uma única vez</b>. Confira antes de enviar.</li><li>Logo após o envio, você vê a sua nota e as respostas certas.</li><li>As perguntas são diferentes para cada aluno.</li></ul></div>'
+   +'<div class="prazo"><div class="l"><strong>Fecha '+a.prazo+'</strong><span>Faltam <span class="rel" data-ct="'+r.fecha+'"></span></span></div><div class="pg"><i id="t-pg"></i></div></div>'
+   +r.itens.map((q,i)=>'<fieldset class="qt" id="q'+i+'"><legend><small>Questão '+(i+1)+' de 10</small>'+esc(q.e)+'</legend>'+q.a.map((o,j)=>'<label><input type="radio" name="t'+i+'" value="'+j+'"'+(M1[i]===j?' checked':'')+'><span>'+'ABCD'[j]+'. '+esc(o)+'</span></label>').join('')+'</fieldset>').join('')
+   +'<div class="card" id="t-fim"><button class="btn env" id="t-env"></button><p class="erro" id="t-erro" role="alert"></p></div>';
+  el.innerHTML=h+voltaT();
+  el.querySelectorAll('input[type=radio]').forEach(b=>b.onchange=()=>{M1[+b.name.slice(1)]=+b.value;try{localStorage.setItem(guardaT(),JSON.stringify(M1))}catch(x){}progT()});
+  progT();conta();return}
+ if(r.estado==='entregue')h='<div class="nota-t"><b>'+r.nota+'</b><p><strong>Tarefa entregue! Sua nota: '+r.nota+' de 10.</strong><br>Veja abaixo a resposta certa de cada questão.'+(r.equipe?'<br>Modo equipe: esta nota não foi gravada.':'')+'</p></div>';
+ else h='<div class="card"><h2>Prazo encerrado</h2><p>Esta tarefa fechou '+a.prazo+' e não aceita mais respostas.'+(r.recusada?' <b>O seu envio chegou depois do prazo e não foi aceito.</b>':'')+' Você ainda pode estudar com as respostas certas abaixo.</p></div>';
+ el.innerHTML=h+r.itens.map((q,i)=>'<div class="qt"><legend><small>Questão '+(i+1)+(r.estado==='entregue'?(q.marcada===q.certa?' · você acertou':' · você errou'):'')+'</small>'+esc(q.e)+'</legend>'+q.a.map((o,j)=>{const c=j===q.certa,m=j===q.marcada;return c||m?'<div class="op '+(c?'c':'e')+'"><small>'+(c?'✔ Resposta certa'+(m?' (a sua)':''):'✘ A sua resposta')+'</small>'+'ABCD'[j]+'. '+esc(o)+'</div>':''}).join('')+'<p class="ex">'+esc(q.x)+'</p></div>').join('')+voltaT();
+}
+function progT(){const n=Object.keys(M1).length,b=$('t-env');$('t-pg').style.width=n*10+'%';b.disabled=n<10;b.textContent=n<10?'Responda as 10 questões ('+n+' de 10)':'Enviar a tarefa';b.onclick=confirmaT}
+function confirmaT(){const f=$('t-fim');f.innerHTML='<h2>Enviar agora?</h2><p>Depois de enviar, você não pode mudar as respostas.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" id="t-sim">Sim, enviar</button><button class="btn leve" id="t-nao">Voltar e conferir</button></div><p class="erro" id="t-erro" role="alert"></p>';
+ $('t-nao').onclick=mostraT;$('t-sim').onclick=enviaT;$('t-sim').focus({preventScroll:true});f.scrollIntoView({block:'center'})}
+async function enviaT(){const b=$('t-sim'),r=[0,1,2,3,4,5,6,7,8,9].map(i=>M1[i]);b.disabled=true;$('t-nao').disabled=true;b.textContent='Enviando…';
+ let j;try{j=await pedeT({acao:'entregar',aula:T1.aula,r})}catch(x){j=null}
+ if(!$('tarefa'))return;
+ if(!j||!j.ok){$('t-erro').textContent='O envio não foi confirmado. Confira a internet e toque de novo: as suas respostas continuam guardadas aqui.';b.disabled=false;$('t-nao').disabled=false;b.textContent='Tentar enviar de novo';return}
+ chegaT(j);scrollTo({top:0,behavior:'smooth'})}
 
-function entrar(){document.querySelectorAll('.av').forEach(x=>x.textContent=(D.curto||'?').charAt(0).toUpperCase());$('pnome').textContent=D.nome;$('pcid').textContent=D.cidade||'';$('entrada').hidden=true;$('sala').hidden=false;const h=location.hash.slice(1);vista=VISTAS[h]?h:'inicio';render();scrollTo(0,0)}
+window.addEventListener('hashchange',()=>{const h=rota();if(h){vista=h;render();scrollTo({top:0,behavior:'smooth'})}});
+
+function entrar(){document.querySelectorAll('.av').forEach(x=>x.textContent=(D.curto||'?').charAt(0).toUpperCase());$('pnome').textContent=D.nome;$('pcid').textContent=D.cidade||'';$('entrada').hidden=true;$('sala').hidden=false;vista=rota()||'inicio';render();scrollTo(0,0)}
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-async function busca(em){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({email:em})});return r.json()}
+async function busca(em){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({email:em})});const j=await r.json();if(j.agora)j.off=j.agora-Date.now();return j}
 $('f-entrar').onsubmit=async e=>{e.preventDefault();const em=$('em').value.trim().toLowerCase(),bt=$('f-entrar').querySelector('button[type=submit]'),er=$('erro');
  if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(em)){er.textContent='Confira o e-mail digitado.';return;}
  er.textContent='';const tx=bt.textContent;bt.disabled=true;bt.textContent='Abrindo a sua sala…';
@@ -376,7 +451,7 @@ setInterval(confereInatividade,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)confereInatividade()});
 try{localStorage.removeItem('sala-email')}catch(x){}
 try{if(sessionStorage.getItem('sala-email')){confereInatividade();const g=sessionStorage.getItem('sala-dados');if(sessionStorage.getItem('sala-email')&&g){D=JSON.parse(g);entrar();
-  busca(sessionStorage.getItem('sala-email')).then(r=>{if(r.ok){D=r;sessionStorage.setItem('sala-dados',JSON.stringify(r));render()}}).catch(()=>{})}}}catch(x){}
+  busca(sessionStorage.getItem('sala-email')).then(r=>{if(r.ok){D=r;sessionStorage.setItem('sala-dados',JSON.stringify(r));if(vista!=='tarefa')render()}}).catch(()=>{})}}}catch(x){}
 })();
 </script>
 </body></html>
