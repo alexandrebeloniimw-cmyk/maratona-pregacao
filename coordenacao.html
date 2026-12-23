@@ -170,7 +170,7 @@ tr.lin:hover td{background:#f8fbfb}
   <section id="aba-registro" hidden>
    <div class="nums" id="hi-nums"></div>
    <div class="hi-fil" id="hi-fil"></div>
-   <div class="ferr"><input id="hi-q" type="search" placeholder="🔍 E-mail, nome, motivo ou código da visita"><button class="btn leve" id="hi-baixar" hidden>⬇ Baixar histórico</button></div>
+   <div class="ferr"><input id="hi-q" type="search" placeholder="🔍 E-mail, nome, cidade ou motivo"><button class="btn leve" id="hi-baixar" hidden>⬇ Baixar histórico</button></div>
    <div id="hi-lista"></div>
    <div class="card" style="margin-top:16px;padding:16px"><h3>De onde vieram as entradas</h3><div id="hi-orig" style="margin-top:10px"></div></div>
    <p style="color:var(--cinza);font-size:13px;margin:12px 4px">O e-mail mostra qual cadastro foi usado; não prova quem estava com o aparelho. Guardado na aba "Histórico" da planilha até 31/1/2027.</p>
@@ -229,7 +229,7 @@ const HI_F=[['tudo','Tudo',()=>true],['atencao','⚠ Precisa de atenção',l=>l[
 async function registro(){let r;try{r=await chama({acao:'registro',passe})}catch(x){toast('Não foi possível abrir o histórico.');return}if(fora(r)||!r.ok)return;HL=r.linhas;$('hi-baixar').hidden=!r.prof;hiRender()}
 // Baixa TODAS as linhas (só o professor; o servidor confere). O apóstrofo evita que um texto digitado vire fórmula no Excel.
 async function hiBaixar(){const bt=$('hi-baixar');bt.disabled=true;let r;try{r=await chama({acao:'registro',passe,baixar:1})}catch(x){r=null}bt.disabled=false;if(fora(r))return;if(!r||!r.ok){toast('Não foi possível baixar agora.');return}
- const q=v=>{v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'},lin=[['Data e hora','Área','E-mail usado','Nome','O que aconteceu','Resultado','Motivo ou detalhe','De onde veio','Aparelho','Visita']].concat(r.linhas);
+ const q=v=>{v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'},lin=[['Data e hora','Área','E-mail usado','Nome','O que aconteceu','Resultado','Motivo ou detalhe','De onde veio','Aparelho','Visita','Cidade da inscrição']].concat(r.linhas);
  const u=URL.createObjectURL(new Blob(['\ufeff'+lin.map(l=>l.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='maratona-historico-'+new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'})+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('Histórico baixado: '+r.linhas.length+' linhas.')}
 // Link direto: coordenacao.html#historico abre esta aba logo depois da entrada.
 const hiDireto=()=>{if(location.hash==='#historico')aba('registro')};
@@ -242,7 +242,7 @@ function hiRender(){
  $('hi-fil').querySelectorAll('button').forEach(b=>b.onclick=()=>{hiF=b.dataset.f;hiRender()});
  const q=semAc($('hi-q').value.trim()),f=HI_F.find(x=>x[0]===hiF)[2],l=HL.filter(f).filter(x=>!q||semAc(x.join(' ')).includes(q));
  $('hi-lista').innerHTML=l.slice(0,200).map(x=>{const ok=x[5]==='OK';return '<div class="hi '+(ok?'ok':'at')+'"><time><b>'+esc(x[0].slice(11,16).replace(':','h'))+'</b>'+esc(x[0].slice(0,5))+'</time><div class="o"><b>'+esc(x[4])+'</b> · '+esc(x[3]||x[2]||'sistema')+(x[6]?'<span class="pq">'+esc(x[6])+'</span>':'')
-  +'<small>'+esc([x[1],x[3]?x[2]:'',x[7],x[8]].filter(Boolean).join(' · '))+(x[9]?' · <button data-v="'+esc(x[9])+'">ver a visita '+esc(x[9])+'</button>':'')+'</small></div><span class="tag '+(ok?'ok':'no')+'">'+esc(x[5])+'</span></div>'}).join('')||'<div class="card vazio">Nada encontrado.</div>';
+  +'<small>'+esc([x[1],x[3]?x[2]:'',x[10]?'Cidade da inscrição: '+x[10]:'',x[7],x[8]].filter(Boolean).join(' · '))+(x[9]?' · <button data-v="'+esc(x[9])+'">ver a visita '+esc(x[9])+'</button>':'')+'</small></div><span class="tag '+(ok?'ok':'no')+'">'+esc(x[5])+'</span></div>'}).join('')||'<div class="card vazio">Nada encontrado.</div>';
  if(l.length>200)$('hi-lista').insertAdjacentHTML('beforeend','<div class="vazio">Mostrando as 200 mais novas de '+l.length+'. Use a busca para achar as outras.</div>');
  $('hi-lista').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{hiF='tudo';$('hi-q').value=b.dataset.v;hiRender()});
  const c={};HL.forEach(x=>{if(x[4]==='Entrou')c[x[7]]=(c[x[7]]||0)+1});const o=Object.entries(c).sort((a,b)=>b[1]-a[1]),m=o.length?o[0][1]:1;
