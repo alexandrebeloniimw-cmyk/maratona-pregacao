@@ -204,7 +204,32 @@ aside .voltar{margin:0 6px 16px;justify-content:center}
 .livro .acts-l{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
 .livro .btn.sec{background:var(--nevoa);color:var(--tinta);border:1px solid var(--linha)}
 .livro .btn{font-size:14.5px;padding:10px 14px}
-.caixa>img{background:#14233C;border-radius:18px;padding:14px 22px;box-sizing:content-box}</style></head><body>
+.caixa>img{background:#14233C;border-radius:18px;padding:14px 22px;box-sizing:content-box}
+/* lateral: livros e secretaria */
+.lat{display:grid;gap:14px;margin-top:16px;align-content:start}
+.lat .card{margin:0;padding:16px}
+.lat h2{font-size:17px;margin:2px 0 4px}
+.lt-l{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--linha)}
+.lt-l:first-of-type{border-top:0}
+.lt-l img{width:58px;height:auto;align-self:flex-start;border-radius:4px;box-shadow:0 3px 10px rgba(20,35,60,.3)}
+.lt-l>div{min-width:0}
+.lt-l b{display:block;font-size:14px;line-height:1.25}
+.lt-on{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lt-on a{font-size:12.5px;font-weight:bold;text-decoration:none;color:var(--tinta);background:var(--lampada);border:1px solid var(--lampada);border-radius:9px;padding:6px 10px}
+.lt-on a+a{background:var(--nevoa);border-color:var(--linha)}
+.lt-s{display:flex;gap:12px;align-items:center;padding:8px 0}
+.lt-s img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none}
+.lt-s b{display:block;font-size:14.5px}.lt-s small{color:var(--cinza);font-size:12.5px}
+.lt-nota{margin:8px 0 0;font-size:13px;color:var(--cinza)}
+#sala[data-v=tarefa] .lat,#sala[data-v=livros] .lt-livros{display:none}
+@media (max-width:1199px){#sala:not([data-v=inicio]) .lat{display:none}}
+@media (min-width:821px) and (max-width:1199px){.lat{grid-template-columns:1fr 1fr;align-items:start}}
+@media (min-width:1200px){
+ .cont{max-width:1320px;display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:22px;align-content:start}
+ .cont>*{grid-column:1;min-width:0}
+ .cont>.lat{grid-column:2;grid-row:1/span 12;align-self:start;margin-top:0;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;scrollbar-width:thin}
+}
+</style></head><body>
 
 
 <!-- ENTRADA -->
@@ -234,6 +259,7 @@ aside .voltar{margin:0 6px 16px;justify-content:center}
   <div class="topo"><span class="av">M</span><div><h1 id="titulo">Olá!</h1><p id="subtitulo"></p></div></div>
   <div class="acoes-cel"><a class="voltar" href="./">← Página principal</a><button class="sair-btn" data-sair>⎋ Sair da página</button></div>
   <div id="vista"></div>
+  <div class="lat" id="lat" aria-label="Livros do professor e secretaria"></div>
   <footer><a href="./" style="color:inherit">← PÁGINA PRINCIPAL</a> · UMA INICIATIVA PAVIMENTANDO O CAMINHO · <button class="sair" data-sair>Sair da página</button></footer>
  </div>
  <nav class="tabbar" id="tabbar"></nav>
@@ -302,6 +328,7 @@ function C(){
  return {sub,abertas,aoVivo,passou,pres,tar,cert,ag,av:(D.avisos&&D.avisos.length?D.avisos:AV0)};
 }
 
+const LIVROS=[["ua202718", "Após o Jaboque", "", "Ninguém chega ao Jaboque por acaso. Ao expor a história de Jacó — um estrategista exausto que precisou perder o controle para ser alcançado pela graça —, esta obra confronta a ruína da autossuficiência e lança uma provocação direta: até quando você tentará segurar com as próprias mãos o que só Deus pode guardar?", "https://loja.uiclap.com/titulo/ua202718/", "https://www.amazon.com.br/dp/B0HKWNX8Q9"], ["ua206924", "Joabe", "Quando o poder revela quem somos", "Entre coragem e vingança, lealdade e insubordinação, a trajetória de Joabe — general do rei Davi — revela os dilemas universais do poder. Mais do que uma narrativa de batalhas, este livro expõe os limites da liderança e os riscos de um coração que não aprende a se conter.", "https://loja.uiclap.com/titulo/ua206924/", "https://www.amazon.com.br/dp/B0HL6JPQF2"], ["ua207553", "Sobrevivendo ao projeto de pesquisa", "Um guia para não se perder entre temas, problemas, objetivos, citações e normas.", "Pesquisar dá trabalho, mas fazer um projeto ruim dá muito mais! Este livro é um guia prático, rigoroso e bem-humorado, desenhado para transformar o pânico da folha em branco num raciocínio metodológico estruturado e alinhado às normas da ABNT.", "https://loja.uiclap.com/titulo/ua207553/", "https://www.amazon.com.br/dp/B0HLD75W74"]];const BIO="https://uiclap.bio/alexandreprado";
 const MENU=[['inicio','🏠','Início'],['aulas','📖','Minhas aulas'],['avisos','🔔','Avisos'],['arquivos','📁','Arquivos'],['livros','📚','Livros'],['certificado','🎓','Certificado']];
 const $=id=>document.getElementById(id);
 let vista='inicio',lido=0;
@@ -369,7 +396,16 @@ const VISTAS={
  tarefa:()=>'<div id="tarefa"><div class="card">Abrindo a tarefa…</div></div>'};
 const TIT={inicio:null,aulas:'Minhas aulas',avisos:'Avisos',arquivos:'Arquivos',livros:'Livros do professor',certificado:'Certificado',tarefa:'Tarefa'};
 
+// ===== Lateral: livros e secretaria =====
+function lateral(){const el=$('lat');$('sala').dataset.v=vista;if(el.childElementCount)return;
+ el.innerHTML='<div class="card lt-livros"><span class="eyebrow">Livros do professor</span><h2>Onde adquirir</h2>'
+ +LIVROS.map(l=>'<div class="lt-l"><img src="share/livros/'+l[0]+'.jpg" alt="" loading="lazy"><div><b>'+l[1]+'</b><div class="lt-on"><a href="'+l[4]+'" target="_blank" rel="noopener" aria-label="'+l[1]+' na UICLAP">UICLAP</a>'+(l[5]?'<a href="'+l[5]+'" target="_blank" rel="noopener" aria-label="'+l[1]+' na Amazon">Amazon</a>':'')+'</div></div></div>').join('')
+ +'</div><div class="card"><span class="eyebrow">Secretaria</span><h2>Quem cuida da turma</h2>'
+ +[['luciano','Luciano Santos'],['anna','Anna Karoline'],['cintia','Cíntia Zanella']].map(p=>'<div class="lt-s"><img src="share/secretaria-'+p[0]+'.jpg" alt="" loading="lazy"><div><b>'+p[1]+'</b><small>Secretaria</small></div></div>').join('')
+ +'<p class="lt-nota">Dúvidas sobre acesso, presença, tarefas e certificado: fale com a secretaria no grupo da turma.</p></div>';
+}
 function render(aulaAbrir){
+ lateral();
  if(vista==='avisos')lido=1;
  menus();
  $('titulo').textContent=TIT[vista]||'Olá, '+D.curto+' 👋';
