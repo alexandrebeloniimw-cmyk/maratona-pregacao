@@ -337,7 +337,7 @@ $('f-entrar').onsubmit=async e=>{e.preventDefault();const er=$('erro'),bt=$('f-e
  er.textContent='';bt.disabled=true;const tx=bt.textContent;bt.textContent='Entrando…';
  try{const r=await chama({acao:'entrar',quem:em});
   if(r.ok){passe=r.passe;quem=r.quem||em;if(r.eu)toast('Bem-vindo(a), '+r.eu.nome.split(' ')[0]+'!');try{sessionStorage.setItem('coord-passe',passe);sessionStorage.setItem('coord-quem',quem)}catch(x){}carrega(r);$('entrada').hidden=true;$('painel').hidden=false;render()}
-  else er.textContent=r.motivo==='bloqueado'?'Muitas tentativas erradas. Tente de novo em 15 minutos.':r.motivo==='naoautorizado'?'Este e-mail não tem acesso à Coordenação. Use o seu e-mail pessoal cadastrado na equipe.':r.motivo==='quem'?'Digite o seu e-mail.':'Não foi possível entrar agora.';
+  else er.textContent=r.motivo==='bloqueado'?'Muitas tentativas erradas. Tente de novo em 15 minutos.':r.motivo==='naoautorizado'?'O e-mail usado não é o e-mail cadastrado na equipe. Entre só com o seu e-mail cadastrado. Para usar outro, avise antes o professor.':r.motivo==='quem'?'Digite o seu e-mail.':'Não foi possível entrar agora.';
  }catch(x){er.textContent='Não foi possível entrar agora. Confira a internet.'}
  bt.disabled=false;bt.textContent=tx;};
 function sairPainel(){passe='';quem='';try{sessionStorage.removeItem('coord-quem')}catch(x){}AL=[];try{sessionStorage.removeItem('coord-passe')}catch(x){}$('painel').hidden=true;$('ver').hidden=true;$('entrada').hidden=false}

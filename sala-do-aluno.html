@@ -204,7 +204,9 @@ aside .voltar{margin:0 6px 16px;justify-content:center}
 .livro .acts-l{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
 .livro .btn.sec{background:var(--nevoa);color:var(--tinta);border:1px solid var(--linha)}
 .livro .btn{font-size:14.5px;padding:10px 14px}
-.caixa>img{background:#14233C;border-radius:18px;padding:14px 22px;box-sizing:content-box}</style></head><body>
+.caixa>img{background:#14233C;border-radius:18px;padding:14px 22px;box-sizing:content-box}.nao-cad{background:#FDECEC;border:2px solid #b23b3b;border-radius:14px;padding:14px 16px;margin:12px 0;color:#5f1717;font-size:14.5px;font-weight:normal;line-height:1.45;text-align:left;overflow-wrap:anywhere}.nao-cad>b:first-child{display:block;font-size:17px;color:#a32626;margin-bottom:6px}.nao-cad p{margin:0 0 8px;color:inherit;font-size:inherit;line-height:inherit}.nao-cad p:last-child{margin:0}
+.meu-email{background:#FFF6E2;border-left:5px solid var(--lampada);border-radius:12px;padding:12px 14px;margin:0 0 16px;font-size:14.5px;line-height:1.45;color:#5a3d00;overflow-wrap:anywhere}
+</style></head><body>
 
 
 <!-- ENTRADA -->
@@ -324,9 +326,11 @@ function avisos(n){
  const l=n?C().av.slice(0,n):C().av;
  return l.map(v=>'<div class="aviso'+(v[3]?' novo':'')+'"><span class="pt"></span><div><small>'+v[0]+(v[3]?' · <b style="color:var(--caminho)">novo</b>':'')+'</small><p><b>'+v[1]+'</b><br>'+v[2]+'</p></div></div>').join('');
 }
+// Google Drive: a tela "Solicitar acesso" é do Google e não pode ser mudada; por isso o aviso vem antes do clique.
+const avisoDrive=()=>{const em=emailS();return '<div class="meu-email" role="note">'+(em&&em!=='leitura@painel'&&!D.equipe?'<b>Seu e-mail cadastrado: '+esc(em)+'</b><br>':'')+'Os arquivos abrem no Google só com o <b>e-mail da inscrição</b>. Se aparecer <b>"Solicitar acesso"</b>, o e-mail usado no Google <b>não é o e-mail cadastrado</b>: não peça acesso, troque para a conta certa. Para usar outro e-mail, informe a troca <b>antes</b> à equipe, com o seu nome completo e o e-mail novo. A insistência em usar outro e-mail vai retirar a sua inscrição e bloquear todo o seu acesso.</div>'};
 function aulas(abrir){
  const c=C();
- return AULAS.map((a,i)=>{const e=estado(i),lib=i<c.abertas,p=c.pres[i],t=c.tar[i],hoje=c.aoVivo===a.n;
+ return avisoDrive()+AULAS.map((a,i)=>{const e=estado(i),lib=i<c.abertas,p=c.pres[i],t=c.tar[i],hoje=c.aoVivo===a.n;
   const tag=e==='done'?'<span class="tag done">Concluída</span>':e==='lib'?'<span class="tag lib">Aberta</span>':'<span class="tag">Abre '+a.data+'</span>';
   const pres=p===1?'<span class="ok-t">✔ Presença registrada</span>':p===0?'<span class="no-t">✘ Presença não registrada</span>':hoje?'<span class="pend-t">Hoje, 20h às 21h10</span>':c.passou[i]?'Presença em conferência':a.dia+', '+a.data+', 20h às 21h10';
   const tarAberta=t!==1&&agoraS()>=VIVO[i][1]&&agoraS()<PRAZO[i],nota=D.nt&&D.nt[i]!=null?' · nota '+D.nt[i]+' de 10':'';
@@ -352,7 +356,7 @@ const VISTAS={
  aulas:(i)=>{const f=C().abertas>0;return '<p class="sub">Os esboços das 4 aulas já estão liberados: imprima e traga para anotar durante a aula. O conteúdo completo vem junto com o certificado. Ao vivo das 20h às 21h10. A tarefa abre às 21h10 e tem hora certa para fechar (horário de Brasília).</p>'+pendentes()
   +'<div class="passo" style="background:#fff;box-shadow:var(--sh);margin-bottom:12px;padding:14px 16px"><span class="ic" style="background:var(--nevoa)">🗂️</span><div><b>Ficha de análise</b><small>'+(f?'Disponível · apoio para o seu estudo':'Abre segunda, 4/1, às 12h · apoio para o seu estudo')+'</small></div><a class="ac'+(f?' forte':' off')+'" href="'+(f?FICHA:'#')+'" target="_blank" rel="noopener">Abrir</a></div>'+aulas(i)},
  avisos:()=>'<div class="card"><span class="eyebrow">Mural de avisos</span><h2>Recados da equipe</h2><p class="sub">Os avisos do curso ficam aqui, em vez de chegar por e-mail.</p>'+avisos()+'</div>',
- arquivos:()=>'<p class="sub">As mesmas pastas da aba Arquivos da página. Abrem no Google Drive com o e-mail da inscrição.</p><input class="busca" id="busca" type="search" placeholder="🔍 Procurar material">'+'<div class="pastas" id="pastas"><a class="pasta" href="'+EXEGESE+'" target="_blank" rel="noopener" data-n="como fazer exegese bíblica exegese biblica com rigor e segurança pdf"><span class="e">🔎</span><b>Como fazer exegese bíblica</b><small>PDF · 23 páginas</small></a>'+PASTAS.map(p=>'<a class="pasta" href="'+FOLD+p[3]+'" target="_blank" rel="noopener" data-n="'+(p[1]+' '+p[2]).toLowerCase()+'"><span class="e">'+p[0]+'</span><b>'+p[1]+'</b><small>'+p[2]+'</small></a>').join('')+'</div><div style="margin-top:16px"><a class="btn" href="'+PASTA_GERAL+'" target="_blank" rel="noopener">📁 Abrir a pasta completa no Drive</a></div>',
+ arquivos:()=>avisoDrive()+'<input class="busca" id="busca" type="search" placeholder="🔍 Procurar material">'+'<div class="pastas" id="pastas"><a class="pasta" href="'+EXEGESE+'" target="_blank" rel="noopener" data-n="como fazer exegese bíblica exegese biblica com rigor e segurança pdf"><span class="e">🔎</span><b>Como fazer exegese bíblica</b><small>PDF · 23 páginas</small></a>'+PASTAS.map(p=>'<a class="pasta" href="'+FOLD+p[3]+'" target="_blank" rel="noopener" data-n="'+(p[1]+' '+p[2]).toLowerCase()+'"><span class="e">'+p[0]+'</span><b>'+p[1]+'</b><small>'+p[2]+'</small></a>').join('')+'</div><div style="margin-top:16px"><a class="btn" href="'+PASTA_GERAL+'" target="_blank" rel="noopener">📁 Abrir a pasta completa no Drive</a></div>',
  livros:()=>'<p class="sub">Livros do professor Alexandre Prado, publicados pela UICLAP. A compra é feita na loja da editora ou na Amazon.</p><div class="livros">'+LIVROS.map(l=>'<article class="livro"><a class="capa" href="'+l[4]+'" target="_blank" rel="noopener"><img src="share/livros/'+l[0]+'.jpg" alt="Capa do livro '+l[1]+'" loading="lazy"></a><div class="tx"><h3>'+l[1]+'</h3>'+(l[2]?'<p class="st">'+l[2]+'</p>':'')+'<p class="d">'+l[3]+'</p><div class="acts-l"><a class="btn" href="'+l[4]+'" target="_blank" rel="noopener">Comprar na UICLAP</a>'+(l[5]?'<a class="btn sec" href="'+l[5]+'" target="_blank" rel="noopener">Comprar na Amazon</a>':'')+'</div></div></article>').join('')+'</div><p style="margin-top:16px;font-size:14.5px"><a href="'+BIO+'" target="_blank" rel="noopener">Ver todos os livros na UICLAP →</a></p>',
  certificado:certificado,
  tarefa:()=>'<div id="tarefa"><div class="card">Abrindo a tarefa…</div></div>'};
@@ -389,6 +393,7 @@ async function abreTarefa(){
  el.innerHTML='<div class="card">Abrindo a tarefa…</div>';
  let r;try{r=await pedeT({acao:'tarefa',aula:n})}catch(x){r=null}
  if(!$('tarefa')||+location.hash.slice(-1)!==n)return;
+ if(r&&r.motivo==='nao_inscrito'){$('tarefa').innerHTML=avisoEmail(emailS())+voltaT();return}
  if(!r||!r.ok){$('tarefa').innerHTML='<div class="card"><h2>Não foi possível abrir a tarefa</h2><p>Confira a internet e tente de novo.</p><button class="btn" id="t-nova">Tentar de novo</button></div>'+voltaT();$('t-nova').onclick=abreTarefa;return}
  chegaT(r);
 }
@@ -419,6 +424,7 @@ function confirmaT(){const f=$('t-fim');f.innerHTML='<h2>Enviar agora?</h2><p>De
 async function enviaT(){const b=$('t-sim'),r=[0,1,2,3,4,5,6,7,8,9].map(i=>M1[i]);b.disabled=true;$('t-nao').disabled=true;b.textContent='Enviando…';
  let j;try{j=await pedeT({acao:'entregar',aula:T1.aula,r})}catch(x){j=null}
  if(!$('tarefa'))return;
+ if(j&&j.motivo==='nao_inscrito'){$('t-erro').innerHTML=avisoEmail(emailS());b.disabled=false;$('t-nao').disabled=false;b.textContent='Tentar enviar de novo';return}
  if(!j||!j.ok){$('t-erro').textContent='O envio não foi confirmado. Confira a internet e toque de novo: as suas respostas continuam guardadas aqui.';b.disabled=false;$('t-nao').disabled=false;b.textContent='Tentar enviar de novo';return}
  chegaT(j);scrollTo({top:0,behavior:'smooth'})}
 
@@ -426,6 +432,7 @@ window.addEventListener('hashchange',()=>{const h=rota();if(h){vista=h;render();
 
 function entrar(){document.querySelectorAll('.av').forEach(x=>x.textContent=(D.curto||'?').charAt(0).toUpperCase());$('pnome').textContent=D.nome;$('pcid').textContent=D.cidade||'';$('entrada').hidden=true;$('sala').hidden=false;vista=rota()||'inicio';render();scrollTo(0,0)}
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const avisoEmail=em=>{const h=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));return '<div class="nao-cad" role="alert"><b>⚠️ O e-mail usado não é o e-mail cadastrado</b>'+(em?'<p>Você digitou: <b>'+h(em)+'</b>. Confira se não há erro de digitação.</p>':'')+'<p>O acesso é só com o <b>e-mail da sua inscrição</b>. Para usar outro, informe a troca <b>antes</b> à equipe da Maratona, com o seu <b>nome completo</b> e o <b>e-mail novo</b>.</p><p><b>Atenção:</b> a insistência em usar outro e-mail vai retirar a sua inscrição e bloquear todo o seu acesso.</p></div>'};
 async function busca(em){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({email:em})});const j=await r.json();if(j.agora)j.off=j.agora-Date.now();return j}
 $('f-entrar').onsubmit=async e=>{e.preventDefault();const em=$('em').value.trim().toLowerCase(),bt=$('f-entrar').querySelector('button[type=submit]'),er=$('erro');
  if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(em)){er.textContent='Confira o e-mail digitado.';return;}
@@ -433,7 +440,7 @@ $('f-entrar').onsubmit=async e=>{e.preventDefault();const em=$('em').value.trim(
  try{const r=await busca(em);
   if(r.ok){D=r;try{sessionStorage.setItem('sala-email',em);sessionStorage.setItem('sala-dados',JSON.stringify(r));sessionStorage.setItem('sala-uso',Date.now())}catch(x){}entrar();}
   else if(r.motivo==='sem_presenca')er.innerHTML='Olá'+(r.curto?', '+esc(r.curto):'')+'! A sala abre para quem <b>confirmou presença</b> na lista do grupo. <a href="'+esc(r.presenca)+'">Confirmar minha presença</a> com este mesmo e-mail e tente de novo em 15 minutos.';
-  else if(r.motivo==='nao_inscrito')er.textContent='Não achamos este e-mail entre os inscritos. Use o mesmo e-mail da inscrição.';
+  else if(r.motivo==='nao_inscrito')er.innerHTML=avisoEmail(em);
   else er.textContent='Confira o e-mail digitado.';
  }catch(x){er.textContent='Não foi possível abrir a sala agora. Confira a internet e tente de novo.';}
  bt.disabled=false;bt.textContent=tx;};

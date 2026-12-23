@@ -36,6 +36,7 @@ li b{font-weight:normal;font-size:15px;display:block}li span.c{font-size:12.5px;
 .dica.erro{color:#a33;font-weight:bold}
 .demo{background:#FFF3DC;color:#8A5A00;font-size:13px;padding:8px 12px;border-radius:8px;margin-bottom:12px}
 footer{text-align:center;font-size:11px;letter-spacing:.08em;color:#8795a3;padding:0 0 24px}
+.nao-cad{background:#FDECEC;border:2px solid #b23b3b;border-radius:14px;padding:14px 16px;margin:12px 0;color:#5f1717;font-size:14.5px;font-weight:normal;line-height:1.45;text-align:left;overflow-wrap:anywhere}.nao-cad>b:first-child{display:block;font-size:17px;color:#a32626;margin-bottom:6px}.nao-cad p{margin:0 0 8px;color:inherit;font-size:inherit;line-height:inherit}.nao-cad p:last-child{margin:0}
 </style></head><body>
 <header><div class="in"><small>MARATONA PREGAÇÃO BÍBLICA</small><h1>Lista de presença do grupo</h1><p>Você já está no grupo da turma no WhatsApp? Confirme em 30 segundos com o e-mail da sua inscrição.</p></div></header>
 <main class="in">
@@ -46,7 +47,7 @@ footer{text-align:center;font-size:11px;letter-spacing:.08em;color:#8795a3;paddi
     <label for="em"><b>Confirme sua presença no grupo</b></label>
     <input id="em" type="email" required placeholder="E-mail usado na inscrição" autocomplete="email">
     <button class="btn" id="btn" type="submit">✔ Estou no grupo · confirmar</button>
-    <p class="dica" id="msg">Use o <b>mesmo e-mail da inscrição</b>. Depois de confirmar, seu nome passa para "Confirmaram" em até 5 minutos.</p>
+    <div class="dica" id="msg">Use o <b>mesmo e-mail da inscrição</b>. Depois de confirmar, seu nome passa para "Confirmaram" em até 5 minutos.</div>
   </form>
   <input id="q" type="search" placeholder="🔍 Procure seu nome" aria-label="Procure seu nome">
   <div class="tabs"><button id="t-ok" class="on">Confirmaram</button><button id="t-no">Ainda não</button></div>
@@ -62,6 +63,7 @@ footer{text-align:center;font-size:11px;letter-spacing:.08em;color:#8795a3;paddi
   const FORM_POST = 'https://docs.google.com/forms/d/e/1FAIpQLSftpisopnq_-IveCg8JE7ALNv3U9mwnUeqBv1TEeGSu7z4bZQ/formResponse';
   const FORM_CAMPO = 'entry.882143236';
   const DEMO = [['Ana Exemplo Souza','Rio de Janeiro',1],['Bruno Exemplo Lima','Niterói',1],['Carla Exemplo Dias','São Gonçalo',0],['Davi Exemplo Rocha','Duque de Caxias',1],['Eduardo Exemplo','Nova Iguaçu',0],['Fernanda Exemplo','Belford Roxo',1]];
+  const avisoEmail=em=>{const h=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));return '<div class="nao-cad" role="alert"><b>⚠️ O e-mail usado não é o e-mail cadastrado</b>'+(em?'<p>Você digitou: <b>'+h(em)+'</b>. Confira se não há erro de digitação.</p>':'')+'<p>O acesso é só com o <b>e-mail da sua inscrição</b>. Para usar outro, informe a troca <b>antes</b> à equipe da Maratona, com o seu <b>nome completo</b> e o <b>e-mail novo</b>.</p><p><b>Atenção:</b> a insistência em usar outro e-mail vai retirar a sua inscrição e bloquear todo o seu acesso.</p></div>'};
   const SAL = 'maratona-2027:';
   let DADOS=[], CODIGOS=null, aba=1;
   const chave=e=>{e=e.trim().toLowerCase();const p=e.split('@');if(p.length===2&&(p[1]==='gmail.com'||p[1]==='googlemail.com'))e=p[0].replace(/\./g,'').replace(/\+.*$/,'')+'@gmail.com';return e;};
@@ -89,9 +91,10 @@ footer{text-align:center;font-size:11px;letter-spacing:.08em;color:#8795a3;paddi
   $('conf').addEventListener('submit',async e=>{e.preventDefault();
     const em=$('em').value.trim().toLowerCase(); if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return;
     const erro=t=>{$('msg').className='dica erro';$('msg').textContent=t;};
+    if(FORM_POST && !CODIGOS){carrega();return erro('A lista de inscritos ainda não carregou. Espere alguns segundos e toque de novo.');}
     if(CODIGOS && crypto.subtle){
       const c=await codigo(em);
-      if(!(c in CODIGOS)) return erro('Este e-mail não está na lista de inscritos. Confira se digitou certo (ex.: gmail, hotmail) e use o MESMO e-mail da inscrição.');
+      if(!(c in CODIGOS)) {$('msg').className='';$('msg').innerHTML=avisoEmail(em);return;}
       if(CODIGOS[c]===1){$('msg').className='dica ok2';$('msg').textContent='Você já está confirmado(a). Seu acesso aos materiais e aos e-mails da Maratona está garantido.';return;}
     }
     const fim=()=>{$('msg').className='dica ok2';$('msg').textContent='Presença confirmada! Seu nome passa para "Confirmaram" em até 10 minutos, e você continua com acesso aos materiais e aos e-mails da Maratona.';$('em').value='';$('btn').classList.add('off');setTimeout(()=>$('btn').classList.remove('off'),8000);};
