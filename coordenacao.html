@@ -170,7 +170,7 @@ tr.lin:hover td{background:#f8fbfb}
   <section id="aba-registro" hidden>
    <div class="nums" id="hi-nums"></div>
    <div class="hi-fil" id="hi-fil"></div>
-   <div class="ferr"><input id="hi-q" type="search" placeholder="🔍 E-mail, nome, motivo ou código da visita"></div>
+   <div class="ferr"><input id="hi-q" type="search" placeholder="🔍 E-mail, nome, motivo ou código da visita"><button class="btn leve" id="hi-baixar" hidden>⬇ Baixar histórico</button></div>
    <div id="hi-lista"></div>
    <div class="card" style="margin-top:16px;padding:16px"><h3>De onde vieram as entradas</h3><div id="hi-orig" style="margin-top:10px"></div></div>
    <p style="color:var(--cinza);font-size:13px;margin:12px 4px">O e-mail mostra qual cadastro foi usado; não prova quem estava com o aparelho. Guardado na aba "Histórico" da planilha até 31/1/2027.</p>
@@ -226,7 +226,13 @@ const quando=t=>{if(!t)return 'nunca';const d=new Date(t),f=o=>d.toLocaleString(
 // ===== HISTÓRICO =====
 let HL=[],hiF='tudo';
 const HI_F=[['tudo','Tudo',()=>true],['atencao','⚠ Precisa de atenção',l=>l[5]!=='OK'],['sala','Sala do aluno',l=>l[1]==='Sala do aluno'],['coord','Coordenação',l=>l[1]==='Coordenação'],['email','E-mails',l=>l[1]==='E-mail'],['plan','Planilha',l=>l[1]==='Planilha']];
-async function registro(){let r;try{r=await chama({acao:'registro',passe})}catch(x){toast('Não foi possível abrir o histórico.');return}if(fora(r)||!r.ok)return;HL=r.linhas;hiRender()}
+async function registro(){let r;try{r=await chama({acao:'registro',passe})}catch(x){toast('Não foi possível abrir o histórico.');return}if(fora(r)||!r.ok)return;HL=r.linhas;$('hi-baixar').hidden=!r.prof;hiRender()}
+// Baixa TODAS as linhas (só o professor; o servidor confere). O apóstrofo evita que um texto digitado vire fórmula no Excel.
+async function hiBaixar(){const bt=$('hi-baixar');bt.disabled=true;let r;try{r=await chama({acao:'registro',passe,baixar:1})}catch(x){r=null}bt.disabled=false;if(fora(r))return;if(!r||!r.ok){toast('Não foi possível baixar agora.');return}
+ const q=v=>{v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'},lin=[['Data e hora','Área','E-mail usado','Nome','O que aconteceu','Resultado','Motivo ou detalhe','De onde veio','Aparelho','Visita']].concat(r.linhas);
+ const u=URL.createObjectURL(new Blob(['\ufeff'+lin.map(l=>l.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='maratona-historico-'+new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'})+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('Histórico baixado: '+r.linhas.length+' linhas.')}
+// Link direto: coordenacao.html#historico abre esta aba logo depois da entrada.
+const hiDireto=()=>{if(location.hash==='#historico')aba('registro')};
 function hiRender(){
  const hoje=new Date(agora).toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric'}),H=HL.filter(l=>l[0].startsWith(hoje));
  const n=[[H.filter(l=>l[4]==='Entrou').length,'entradas hoje'],[H.filter(l=>/^(Saiu|Fechou)/.test(l[4])).length,'saídas hoje'],[H.filter(l=>l[5]==='Recusado').length,'recusas hoje'],[H.filter(l=>l[5]==='Erro').length,'erros hoje']];
@@ -302,7 +308,7 @@ $('publicar').onclick=async()=>{const t=$('tit').value.trim(),x=$('txt').value.t
 $('baixar').onclick=()=>{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
  const lin=[['Nome','Cidade','E-mail','WhatsApp','Presença no grupo','A1','A2','A3','A4','T1','T2','T3','T4','Certificado','Último acesso']].concat(AL.map(a=>[a.nome,a.cid,a.email,a.zap,a.g?'sim':'não'].concat(a.pr||['','','',''],a.ta||['','','',''],[sit(a)[1],quando(a.ac)])));
  const blob=new Blob(['\ufeff'+lin.map(l=>l.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});const u=URL.createObjectURL(blob),el=document.createElement('a');el.href=u;el.download='maratona-alunos.csv';el.click();chama({acao:'baixou',passe}).catch(()=>{});setTimeout(()=>URL.revokeObjectURL(u),2000)};
-$('busca').oninput=render;$('hi-q').oninput=()=>hiRender();
+$('busca').oninput=render;$('hi-q').oninput=()=>hiRender();$('hi-baixar').onclick=hiBaixar;
 // ===== CHAMADA DAS AULAS (real) =====
 const CH_EQ={'querodeus@gmail.com':0,'mp.akaroline@gmail.com':1,'cjszanela@gmail.com':2};
 const CH_PARTES=[['A–G','Luciano'],['H–M','Anna'],['N–Z','Cíntia']];
@@ -373,13 +379,13 @@ $('f-entrar').onsubmit=async e=>{e.preventDefault();const er=$('erro'),bt=$('f-e
  const em=$('em').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(em)){er.textContent='Digite o seu e-mail.';return}
  er.textContent='';bt.disabled=true;const tx=bt.textContent;bt.textContent='Entrando…';
  try{const r=await chama({acao:'entrar',quem:em});
-  if(r.ok){passe=r.passe;quem=r.quem||em;if(r.eu)toast('Bem-vindo(a), '+r.eu.nome.split(' ')[0]+'!');try{sessionStorage.setItem('coord-passe',passe);sessionStorage.setItem('coord-quem',quem)}catch(x){}carrega(r);$('entrada').hidden=true;$('painel').hidden=false;render()}
+  if(r.ok){passe=r.passe;quem=r.quem||em;if(r.eu)toast('Bem-vindo(a), '+r.eu.nome.split(' ')[0]+'!');try{sessionStorage.setItem('coord-passe',passe);sessionStorage.setItem('coord-quem',quem)}catch(x){}carrega(r);$('entrada').hidden=true;$('painel').hidden=false;render();hiDireto()}
   else er.textContent=r.motivo==='bloqueado'?'Muitas tentativas erradas. Tente de novo em 15 minutos.':r.motivo==='naoautorizado'?'Este e-mail não tem acesso à Coordenação. Use o seu e-mail pessoal cadastrado na equipe.':r.motivo==='quem'?'Digite o seu e-mail.':'Não foi possível entrar agora.';
  }catch(x){er.textContent='Não foi possível entrar agora. Confira a internet.'}
  bt.disabled=false;bt.textContent=tx;};
 function sairPainel(){passe='';quem='';try{sessionStorage.removeItem('coord-quem')}catch(x){}AL=[];try{sessionStorage.removeItem('coord-passe')}catch(x){}$('painel').hidden=true;$('ver').hidden=true;$('entrada').hidden=false}
 $('recarregar').onclick=async()=>{try{const r=await chama({acao:'lista',passe});if(!fora(r)&&r.ok){carrega(r);render();toast('Lista atualizada.')}}catch(x){toast('Não foi possível atualizar agora.')}};
-(async()=>{let p='';try{p=sessionStorage.getItem('coord-passe')||'';quem=sessionStorage.getItem('coord-quem')||''}catch(x){}if(!p)return;passe=p;try{const r=await chama({acao:'lista',passe});if(r.ok){carrega(r);$('entrada').hidden=true;$('painel').hidden=false;render()}else sairPainel()}catch(x){}})();
+(async()=>{let p='';try{p=sessionStorage.getItem('coord-passe')||'';quem=sessionStorage.getItem('coord-quem')||''}catch(x){}if(!p)return;passe=p;try{const r=await chama({acao:'lista',passe});if(r.ok){carrega(r);$('entrada').hidden=true;$('painel').hidden=false;render();hiDireto()}else sairPainel()}catch(x){}})();
 $('sair').onclick=()=>{if(passe)chama({acao:'sair',passe}).catch(()=>{});chParar();CH=null;chParte=null;chAula=0;sairPainel()};
 addEventListener('resize',()=>{if(!$('painel').hidden)render()});
 })();
