@@ -124,6 +124,13 @@ tr.lin:hover td{background:#f8fbfb}
 .jan{background:#fff;border-radius:18px;padding:20px;max-width:480px;width:100%;box-shadow:var(--sh)}
 .jan h3{margin-bottom:6px}.jan .h{padding:8px 0;border-bottom:1px solid var(--linha);font-size:14px}.jan .h small{color:var(--cinza);display:block}
 @media (max-width:820px){.cont{grid-template-columns:repeat(3,1fr)}.al{grid-template-columns:1fr}.mk button{flex:1;min-width:0;padding:12px 6px}.mk{width:100%}}
+.hi-fil{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.hi-fil button{background:#fff;border:1.5px solid var(--linha);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;color:var(--tinta)}.hi-fil button.on{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.hi{background:#fff;border-radius:14px;box-shadow:var(--sh);padding:12px 16px;margin-bottom:8px;display:grid;grid-template-columns:70px 1fr auto;gap:4px 14px;align-items:start}
+.hi time{font-size:13px;color:var(--cinza)}.hi time b{display:block;font-size:16px;color:var(--tinta)}.hi .o b{font-size:15.5px}.hi .o{overflow-wrap:anywhere;font-size:14.5px}.hi .pq{display:block;color:var(--no);font-weight:bold;margin-top:2px}.hi.ok .pq{color:var(--cinza);font-weight:normal}
+.hi .o small{display:block;color:var(--cinza);font-size:13px;margin-top:3px}.hi .o button{background:none;border:0;padding:0;font:inherit;color:var(--caminho);text-decoration:underline;cursor:pointer}
+#hi-q{flex:1;font:inherit;padding:11px 14px;border-radius:12px;border:1.5px solid var(--linha);background:#fff;min-width:0}
+.hi-b{display:grid;grid-template-columns:minmax(120px,280px) 1fr 34px;gap:10px;align-items:center;font-size:14px;margin:7px 0}.hi-b i{display:block;height:12px;border-radius:6px;background:var(--caminho)}
+@media (max-width:820px){#hi-q{font-size:16px}.hi-b{grid-template-columns:1fr 70px 24px}.hi{grid-template-columns:1fr auto}.hi time{grid-row:1}.hi time b{display:inline;margin-right:6px}.hi .o{grid-column:1/-1}.hi .tag{grid-row:1;grid-column:2}}
 </style></head><body>
 
 
@@ -138,7 +145,7 @@ tr.lin:hover td{background:#f8fbfb}
    <button class="btn" type="submit" style="width:100%;margin-top:6px;padding:13px">Entrar na coordenação →</button>
   <a href="./" style="display:block;text-align:center;margin:12px 0 4px;color:var(--caminho);font-weight:bold;text-decoration:none">← Voltar à página principal</a>
   </form>
-  <small>Só para o professor e a secretaria. Entre com o seu e-mail pessoal cadastrado na equipe. Cada entrada e cada ação ficam registradas. Depois de 5 tentativas com e-mail não cadastrado, o acesso fica bloqueado por 15 minutos.</small>
+  <small>Só para o professor e a secretaria. Entre com o seu e-mail pessoal cadastrado na equipe. Cada entrada, saída e ação fica anotada com data e hora, de onde veio o acesso e o tipo de aparelho (sem IP nem localização), até 31/1/2027. Depois de 5 tentativas com e-mail não cadastrado, o acesso fica bloqueado por 15 minutos.</small>
  </div>
 </div>
 
@@ -146,7 +153,7 @@ tr.lin:hover td{background:#f8fbfb}
  <header><img src="share/logo-maratona.png?v=4" alt=""><div><b>MARATONA · COORDENAÇÃO</b><small>ACOMPANHAMENTO DAS SALAS</small></div>
   <div class="eu"><span class="quem"><img id="eu-foto" alt="" hidden><span><b id="eu-nome"></b><small id="atual"></small></span></span><a class="inicio" href="./">← <span class="lg">Página principal</span><span class="sm">Início</span></a><button id="recarregar">↻ Atualizar</button><button id="sair" title="Sair da Coordenação">⎋ Sair</button></div></header>
  <main>
-  <div class="abas"><button class="on" data-aba="alunos">👥 Alunos</button><button data-aba="chamada">✅ Chamada</button><button data-aba="avisos">🔔 Avisos</button><button data-aba="registro">🗂️ Registro</button></div>
+  <div class="abas"><button class="on" data-aba="alunos">👥 Alunos</button><button data-aba="chamada">✅ Chamada</button><button data-aba="avisos">🔔 Avisos</button><button data-aba="registro">🗂️ Histórico</button></div>
   <section id="aba-alunos">
    <div class="nums" id="nums"></div>
    <div class="ferr"><input id="busca" type="search" placeholder="🔍 Procurar por nome, cidade ou e-mail"><button class="btn leve" id="baixar">⬇ Baixar lista</button></div>
@@ -161,8 +168,12 @@ tr.lin:hover td{background:#f8fbfb}
    <div id="ch-lista"><div class="card" style="padding:20px;text-align:center;color:var(--cinza)">Carregando…</div></div>
   </section>
   <section id="aba-registro" hidden>
-   <div class="card" style="margin-bottom:16px"><div style="padding:16px 16px 6px"><h3>Quem entrou</h3><p style="color:var(--cinza);margin:4px 0 8px;font-size:14px">Cada entrada e cada ação ficam guardadas na aba "Coordenação · registro" da planilha. Nada é apagado.</p></div><table><thead><tr><th>E-mail</th><th>Entradas</th><th>Ações</th><th>Última entrada</th></tr></thead><tbody id="reg-pessoas"></tbody></table></div>
-   <div class="card"><div style="padding:16px 16px 6px"><h3>Histórico</h3></div><table><thead><tr><th>Data e hora</th><th>E-mail</th><th>Ação</th><th>Detalhe</th></tr></thead><tbody id="reg-hist"></tbody></table></div>
+   <div class="nums" id="hi-nums"></div>
+   <div class="hi-fil" id="hi-fil"></div>
+   <div class="ferr"><input id="hi-q" type="search" placeholder="🔍 E-mail, nome, motivo ou código da visita"></div>
+   <div id="hi-lista"></div>
+   <div class="card" style="margin-top:16px;padding:16px"><h3>De onde vieram as entradas</h3><div id="hi-orig" style="margin-top:10px"></div></div>
+   <p style="color:var(--cinza);font-size:13px;margin:12px 4px">O e-mail mostra qual cadastro foi usado; não prova quem estava com o aparelho. Guardado na aba "Histórico" da planilha até 31/1/2027.</p>
   </section>
   <section id="aba-avisos" hidden>
    <div class="av-grid">
@@ -187,13 +198,23 @@ tr.lin:hover td{background:#f8fbfb}
 <script>
 (function(){
 const $=id=>document.getElementById(id);
+// Histórico: código da visita (sorteado, some ao fechar a aba), origem e tipo de aparelho. Sem IP e sem localização.
+const HI=(()=>{const g=k=>{try{return sessionStorage.getItem(k)||''}catch(x){return ''}},p=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(x){}};
+ const u=new URL(location.href),o=(u.searchParams.get('o')||'').toLowerCase().slice(0,20);let h='';try{h=new URL(document.referrer).hostname}catch(x){}
+ if(o){p('hi-o',o);p('hi-pg','');u.searchParams.delete('o');history.replaceState(null,'',u.pathname+u.search+u.hash)}
+ if(h&&h!==location.hostname&&!g('hi-r'))p('hi-r',h);
+ let v=g('hi-v');if(!/^[a-z0-9]{8}$/.test(v)){v=Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>'abcdefghijkmnpqrstuvwxyz23456789'[n%32]).join('');p('hi-v',v)}
+ const a=navigator.userAgent,tab=/iPad|Tablet/.test(a)||(/Android/.test(a)&&!/Mobile/.test(a)),cel=!tab&&/Mobi|Android|iPhone/.test(a);
+ const so=/iPhone|iPad/.test(a)?'Apple':/Android/.test(a)?'Android':/Windows/.test(a)?'Windows':/Mac/.test(a)?'Mac':/Linux/.test(a)?'Linux':'';
+ const nav=/Instagram/.test(a)?'dentro do Instagram':/FBAN|FBAV/.test(a)?'dentro do Facebook':/Edg/.test(a)?'Edge':/SamsungBrowser/.test(a)?'Samsung':/Firefox|FxiOS/.test(a)?'Firefox':/Chrome|CriOS/.test(a)?'Chrome':/Safari/.test(a)?'Safari':'';
+ return {v,o:g('hi-o'),r:g('hi-r'),pg:g('hi-pg')?1:0,ap:(tab?'Tablet':cel?'Celular':'Computador')+(so?' '+so:'')+(nav?' · '+nav:'')}})();
 const API='https://script.google.com/macros/s/AKfycby2pOerFe4jlIpA-5ao6tsxDd8OsXc6SpTtQM_GKue_KkMs7T0uWaQDdroRKQlA2A/exec';
 let AL=[],AV=[],passe='',quem='',agora=Date.now(),filtro='todos';
 const INICIO=new Date('2027-01-04T21:10:00-03:00').getTime();
 let cen=0;
 const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),4000)};
 const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function chama(o){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)});return r.json()}
+async function chama(o){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({},HI,o))});return r.json()}
 function carrega(r){AL=r.alunos.map((a,i)=>Object.assign(a,{i}));AV=r.avisos;agora=r.agora||Date.now();cen=agora>=INICIO&&AL.some(a=>a.pr)?1:0;
  if(r.eu){$('eu-nome').textContent=r.eu.nome+' · '+r.eu.papel;if(r.eu.foto){$('eu-foto').src=r.eu.foto;$('eu-foto').hidden=false}else $('eu-foto').hidden=true}
  $('atual').textContent=(quem?quem+' · ':'')+'atualizado às '+new Date(agora).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});}
@@ -202,9 +223,25 @@ const quando=t=>{if(!t)return 'nunca';const d=new Date(t),f=o=>d.toLocaleString(
  const hoje=f({day:'numeric',month:'numeric'})===new Date(agora).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'numeric',month:'numeric'});
  return hoje?'hoje '+f({hour:'2-digit',minute:'2-digit'}):f({day:'numeric',month:'numeric'})+' '+f({hour:'2-digit',minute:'2-digit'})};
 
-async function registro(){let r;try{r=await chama({acao:'registro',passe})}catch(x){toast('Não foi possível abrir o registro.');return}if(fora(r)||!r.ok)return;
- $('reg-pessoas').innerHTML=r.pessoas.map(p=>'<tr class="rg"><td><b>'+esc(p.email)+'</b></td><td data-r="Entradas">'+p.entradas+'</td><td data-r="Ações">'+p.acoes+'</td><td data-r="Última entrada">'+esc(p.ultima)+'</td></tr>').join('')||'<tr><td colspan="4" class="vazio">Ninguém entrou ainda.</td></tr>';
- $('reg-hist').innerHTML=r.historico.map(l=>'<tr class="rg"><td style="white-space:nowrap;color:var(--cinza);font-size:13px">'+esc(l[0])+'</td><td><b>'+esc(l[1])+'</b></td><td>'+esc(l[2])+'</td><td style="font-size:13px;color:var(--cinza)">'+esc(l[3])+'</td></tr>').join('')||'<tr><td colspan="4" class="vazio">Sem registros.</td></tr>';}
+// ===== HISTÓRICO =====
+let HL=[],hiF='tudo';
+const HI_F=[['tudo','Tudo',()=>true],['atencao','⚠ Precisa de atenção',l=>l[5]!=='OK'],['sala','Sala do aluno',l=>l[1]==='Sala do aluno'],['coord','Coordenação',l=>l[1]==='Coordenação'],['email','E-mails',l=>l[1]==='E-mail'],['plan','Planilha',l=>l[1]==='Planilha']];
+async function registro(){let r;try{r=await chama({acao:'registro',passe})}catch(x){toast('Não foi possível abrir o histórico.');return}if(fora(r)||!r.ok)return;HL=r.linhas;hiRender()}
+function hiRender(){
+ const hoje=new Date(agora).toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric'}),H=HL.filter(l=>l[0].startsWith(hoje));
+ const n=[[H.filter(l=>l[4]==='Entrou').length,'entradas hoje'],[H.filter(l=>/^(Saiu|Fechou)/.test(l[4])).length,'saídas hoje'],[H.filter(l=>l[5]==='Recusado').length,'recusas hoje'],[H.filter(l=>l[5]==='Erro').length,'erros hoje']];
+ $('hi-nums').style.gridTemplateColumns='repeat('+(innerWidth<820?2:4)+',1fr)';
+ $('hi-nums').innerHTML=n.map(x=>'<div class="num" style="cursor:default"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
+ $('hi-fil').innerHTML=HI_F.map(f=>'<button data-f="'+f[0]+'"'+(f[0]===hiF?' class="on"':'')+'>'+f[1]+'</button>').join('');
+ $('hi-fil').querySelectorAll('button').forEach(b=>b.onclick=()=>{hiF=b.dataset.f;hiRender()});
+ const q=semAc($('hi-q').value.trim()),f=HI_F.find(x=>x[0]===hiF)[2],l=HL.filter(f).filter(x=>!q||semAc(x.join(' ')).includes(q));
+ $('hi-lista').innerHTML=l.slice(0,200).map(x=>{const ok=x[5]==='OK';return '<div class="hi '+(ok?'ok':'at')+'"><time><b>'+esc(x[0].slice(11,16).replace(':','h'))+'</b>'+esc(x[0].slice(0,5))+'</time><div class="o"><b>'+esc(x[4])+'</b> · '+esc(x[3]||x[2]||'sistema')+(x[6]?'<span class="pq">'+esc(x[6])+'</span>':'')
+  +'<small>'+esc([x[1],x[3]?x[2]:'',x[7],x[8]].filter(Boolean).join(' · '))+(x[9]?' · <button data-v="'+esc(x[9])+'">ver a visita '+esc(x[9])+'</button>':'')+'</small></div><span class="tag '+(ok?'ok':'no')+'">'+esc(x[5])+'</span></div>'}).join('')||'<div class="card vazio">Nada encontrado.</div>';
+ if(l.length>200)$('hi-lista').insertAdjacentHTML('beforeend','<div class="vazio">Mostrando as 200 mais novas de '+l.length+'. Use a busca para achar as outras.</div>');
+ $('hi-lista').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{hiF='tudo';$('hi-q').value=b.dataset.v;hiRender()});
+ const c={};HL.forEach(x=>{if(x[4]==='Entrou')c[x[7]]=(c[x[7]]||0)+1});const o=Object.entries(c).sort((a,b)=>b[1]-a[1]),m=o.length?o[0][1]:1;
+ $('hi-orig').innerHTML=o.map(x=>'<div class="hi-b"><span>'+esc(x[0]||'Não informado')+'</span><i style="width:'+Math.max(2,x[1]/m*100)+'%"></i><b>'+x[1]+'</b></div>').join('')||'<span style="color:var(--cinza)">Ainda sem entradas.</span>';
+}
 function sit(a){ // situação do certificado
  if(!a.g)return['no','Sem presença no grupo'];
  if(cen===0||!a.pr)return['cz',agora<INICIO?'Curso não começou':'Em conferência'];
@@ -265,7 +302,7 @@ $('publicar').onclick=async()=>{const t=$('tit').value.trim(),x=$('txt').value.t
 $('baixar').onclick=()=>{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
  const lin=[['Nome','Cidade','E-mail','WhatsApp','Presença no grupo','A1','A2','A3','A4','T1','T2','T3','T4','Certificado','Último acesso']].concat(AL.map(a=>[a.nome,a.cid,a.email,a.zap,a.g?'sim':'não'].concat(a.pr||['','','',''],a.ta||['','','',''],[sit(a)[1],quando(a.ac)])));
  const blob=new Blob(['\ufeff'+lin.map(l=>l.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});const u=URL.createObjectURL(blob),el=document.createElement('a');el.href=u;el.download='maratona-alunos.csv';el.click();chama({acao:'baixou',passe}).catch(()=>{});setTimeout(()=>URL.revokeObjectURL(u),2000)};
-$('busca').oninput=render;
+$('busca').oninput=render;$('hi-q').oninput=()=>hiRender();
 // ===== CHAMADA DAS AULAS (real) =====
 const CH_EQ={'querodeus@gmail.com':0,'mp.akaroline@gmail.com':1,'cjszanela@gmail.com':2};
 const CH_PARTES=[['A–G','Luciano'],['H–M','Anna'],['N–Z','Cíntia']];
@@ -343,7 +380,7 @@ $('f-entrar').onsubmit=async e=>{e.preventDefault();const er=$('erro'),bt=$('f-e
 function sairPainel(){passe='';quem='';try{sessionStorage.removeItem('coord-quem')}catch(x){}AL=[];try{sessionStorage.removeItem('coord-passe')}catch(x){}$('painel').hidden=true;$('ver').hidden=true;$('entrada').hidden=false}
 $('recarregar').onclick=async()=>{try{const r=await chama({acao:'lista',passe});if(!fora(r)&&r.ok){carrega(r);render();toast('Lista atualizada.')}}catch(x){toast('Não foi possível atualizar agora.')}};
 (async()=>{let p='';try{p=sessionStorage.getItem('coord-passe')||'';quem=sessionStorage.getItem('coord-quem')||''}catch(x){}if(!p)return;passe=p;try{const r=await chama({acao:'lista',passe});if(r.ok){carrega(r);$('entrada').hidden=true;$('painel').hidden=false;render()}else sairPainel()}catch(x){}})();
-$('sair').onclick=()=>{chParar();CH=null;chParte=null;chAula=0;sairPainel()};
+$('sair').onclick=()=>{if(passe)chama({acao:'sair',passe}).catch(()=>{});chParar();CH=null;chParte=null;chAula=0;sairPainel()};
 addEventListener('resize',()=>{if(!$('painel').hidden)render()});
 })();
 </script>

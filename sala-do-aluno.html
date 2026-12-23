@@ -218,6 +218,7 @@ aside .voltar{margin:0 6px 16px;justify-content:center}
     <div class="erro" id="erro"></div>
     <button class="btn" type="submit">Entrar na minha sala →</button>
     <p class="dica">A sala é de quem confirmou presença na lista do grupo.<br>Por segurança, a sala fecha sozinha quando você fecha a aba ou fica 30 minutos sem usar.</p>
+    <p class="dica">🔒 Para a segurança da turma, anotamos a data e a hora, o e-mail digitado, de onde veio o acesso e o tipo de aparelho. <b>Não</b> anotamos IP nem localização. Só o professor e a secretaria veem, e tudo é apagado em 31/1/2027.</p>
   </form>
 </div>
 
@@ -242,6 +243,16 @@ aside .voltar{margin:0 6px 16px;justify-content:center}
 (function(){
 // ===== Ligação real =====
 // API: endereço do Apps Script que devolve SÓ os dados do e-mail digitado (nome, cidade, presenças, tarefas, certificado, avisos).
+// Histórico: código da visita (sorteado, some ao fechar a aba), origem e tipo de aparelho. Sem IP e sem localização.
+const HI=(()=>{const g=k=>{try{return sessionStorage.getItem(k)||''}catch(x){return ''}},p=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(x){}};
+ const u=new URL(location.href),o=(u.searchParams.get('o')||'').toLowerCase().slice(0,20);let h='';try{h=new URL(document.referrer).hostname}catch(x){}
+ if(o){p('hi-o',o);p('hi-pg','');u.searchParams.delete('o');history.replaceState(null,'',u.pathname+u.search+u.hash)}
+ if(h&&h!==location.hostname&&!g('hi-r'))p('hi-r',h);
+ let v=g('hi-v');if(!/^[a-z0-9]{8}$/.test(v)){v=Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>'abcdefghijkmnpqrstuvwxyz23456789'[n%32]).join('');p('hi-v',v)}
+ const a=navigator.userAgent,tab=/iPad|Tablet/.test(a)||(/Android/.test(a)&&!/Mobile/.test(a)),cel=!tab&&/Mobi|Android|iPhone/.test(a);
+ const so=/iPhone|iPad/.test(a)?'Apple':/Android/.test(a)?'Android':/Windows/.test(a)?'Windows':/Mac/.test(a)?'Mac':/Linux/.test(a)?'Linux':'';
+ const nav=/Instagram/.test(a)?'dentro do Instagram':/FBAN|FBAV/.test(a)?'dentro do Facebook':/Edg/.test(a)?'Edge':/SamsungBrowser/.test(a)?'Samsung':/Firefox|FxiOS/.test(a)?'Firefox':/Chrome|CriOS/.test(a)?'Chrome':/Safari/.test(a)?'Safari':'';
+ return {v,o:g('hi-o'),r:g('hi-r'),pg:g('hi-pg')?1:0,ap:(tab?'Tablet':cel?'Celular':'Computador')+(so?' '+so:'')+(nav?' · '+nav:'')}})();
 const API = 'https://script.google.com/macros/s/AKfycby2pOerFe4jlIpA-5ao6tsxDd8OsXc6SpTtQM_GKue_KkMs7T0uWaQDdroRKQlA2A/exec';
 // Meet e WhatsApp ficam vazios na versão pública; o Meet só aparece aqui no dia da aula.
 const MEET = '';
@@ -380,7 +391,7 @@ setInterval(()=>{if(D)conta()},1000);
 function pendentes(){const n=agoraS();return AULAS.map((a,i)=>n>=VIVO[i][1]&&n<PRAZO[i]&&!(D.ta&&+D.ta[i])?'<div class="pend"><div><b>'+nomeT(a.n)+' aberta · faltam <span data-ct="'+PRAZO[i]+'"></span></b><p>Entregue até <b>'+a.prazo+'</b>. Depois disso não é aceita.</p></div><a class="btn" href="#tarefa-'+a.n+'">Fazer agora</a></div>':'').join('')}
 let T1=null,M1={};
 const emailS=()=>{try{return sessionStorage.getItem('sala-email')||''}catch(x){return ''}};
-async function pedeT(o){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({email:emailS()},o))});return r.json()}
+async function pedeT(o){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({email:emailS()},HI,o))});return r.json()}
 const guardaT=()=>'tar-'+T1.aula+'-'+T1.id;
 async function abreTarefa(){
  const n=+location.hash.slice(-1),el=$('tarefa');if(!el)return;
@@ -426,12 +437,12 @@ window.addEventListener('hashchange',()=>{const h=rota();if(h){vista=h;render();
 
 function entrar(){document.querySelectorAll('.av').forEach(x=>x.textContent=(D.curto||'?').charAt(0).toUpperCase());$('pnome').textContent=D.nome;$('pcid').textContent=D.cidade||'';$('entrada').hidden=true;$('sala').hidden=false;vista=rota()||'inicio';render();scrollTo(0,0)}
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-async function busca(em){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({email:em})});const j=await r.json();if(j.agora)j.off=j.agora-Date.now();return j}
+async function busca(em,volta){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({email:em},volta?{volta:1}:{},HI))});const j=await r.json();if(j.agora)j.off=j.agora-Date.now();return j}
 $('f-entrar').onsubmit=async e=>{e.preventDefault();const em=$('em').value.trim().toLowerCase(),bt=$('f-entrar').querySelector('button[type=submit]'),er=$('erro');
  if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(em)){er.textContent='Confira o e-mail digitado.';return;}
  er.textContent='';const tx=bt.textContent;bt.disabled=true;bt.textContent='Abrindo a sua sala…';
  try{const r=await busca(em);
-  if(r.ok){D=r;try{sessionStorage.setItem('sala-email',em);sessionStorage.setItem('sala-dados',JSON.stringify(r));sessionStorage.setItem('sala-uso',Date.now())}catch(x){}entrar();}
+  if(r.ok){D=r;try{sessionStorage.setItem('sala-email',em);sessionStorage.setItem('sala-dados',JSON.stringify(r));sessionStorage.setItem('sala-uso',Date.now())}catch(x){}HIfim=false;entrar();}
   else if(r.motivo==='sem_presenca')er.innerHTML='Olá'+(r.curto?', '+esc(r.curto):'')+'! A sala abre para quem <b>confirmou presença</b> na lista do grupo. <a href="'+esc(r.presenca)+'">Confirmar minha presença</a> com este mesmo e-mail e tente de novo em 15 minutos.';
   else if(r.motivo==='nao_inscrito')er.textContent='Não achamos este e-mail entre os inscritos. Use o mesmo e-mail da inscrição.';
   else er.textContent='Confira o e-mail digitado.';
@@ -441,18 +452,22 @@ $('f-entrar').onsubmit=async e=>{e.preventDefault();const em=$('em').value.trim(
 // Também sai sozinha depois de 30 minutos sem uso.
 const LIMITE=30*60*1000;
 function limpa(){D=null;try{sessionStorage.removeItem('sala-dados');sessionStorage.removeItem('sala-email');sessionStorage.removeItem('sala-uso');localStorage.removeItem('sala-email')}catch(x){}}
-function sair(){limpa();location.href='./';}
+// Avisa o histórico que a pessoa saiu. sendBeacon não espera resposta: a saída nunca trava.
+let HIfim=false;
+function avisaSaida(fez){const em=emailS();if(!em||em==='leitura@painel'||HIfim)return;if(fez!=='fechou')HIfim=true;try{navigator.sendBeacon(API,JSON.stringify(Object.assign({acao:'hist',fez},HI)))}catch(x){}}
+addEventListener('pagehide',()=>avisaSaida('fechou'));
+function sair(){avisaSaida('saiu');limpa();location.href='./';}
 document.querySelectorAll('[data-sair]').forEach(b=>b.onclick=sair);
 function marcaUso(){try{if(sessionStorage.getItem('sala-email'))sessionStorage.setItem('sala-uso',Date.now())}catch(x){}}
 ['click','keydown','scroll','touchstart'].forEach(ev=>addEventListener(ev,marcaUso,{passive:true}));
 function confereInatividade(){try{const u=+sessionStorage.getItem('sala-uso')||0;
- if(sessionStorage.getItem('sala-email')&&Date.now()-u>LIMITE){limpa();$('sala').hidden=true;$('entrada').hidden=false;history.replaceState(null,'',location.pathname);
+ if(sessionStorage.getItem('sala-email')&&Date.now()-u>LIMITE){avisaSaida('inativo');limpa();$('sala').hidden=true;$('entrada').hidden=false;history.replaceState(null,'',location.pathname);
   const t=document.createElement('div');t.className='aviso-saida';t.textContent='Você ficou 30 minutos sem usar e a sala foi fechada. Entre de novo com o seu e-mail.';document.body.append(t);setTimeout(()=>t.remove(),7000);}}catch(x){}}
 setInterval(confereInatividade,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)confereInatividade()});
 try{localStorage.removeItem('sala-email')}catch(x){}
 try{if(sessionStorage.getItem('sala-email')){confereInatividade();const g=sessionStorage.getItem('sala-dados');if(sessionStorage.getItem('sala-email')&&g){D=JSON.parse(g);entrar();
-  busca(sessionStorage.getItem('sala-email')).then(r=>{if(r.ok){D=r;sessionStorage.setItem('sala-dados',JSON.stringify(r));if(vista!=='tarefa')render()}}).catch(()=>{})}}}catch(x){}
+  if(sessionStorage.getItem('sala-email')!=='leitura@painel')busca(sessionStorage.getItem('sala-email'),1).then(r=>{if(r.ok){D=r;sessionStorage.setItem('sala-dados',JSON.stringify(r));if(vista!=='tarefa')render()}}).catch(()=>{})}}}catch(x){}
 })();
 </script>
 </body></html>

@@ -334,4 +334,12 @@ footer b{color:#fff;letter-spacing:.08em;font-family:var(--display)}
   document.querySelectorAll('.rev').forEach(el => io ? io.observe(el) : el.classList.add('on'));
 })();
 </script>
+<script>
+// Histórico: guarda só nesta aba de onde a pessoa veio, para a Sala e a Coordenação anotarem.
+(()=>{const g=k=>{try{return sessionStorage.getItem(k)||''}catch(x){return ''}},p=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(x){}};
+ const u=new URL(location.href),o=(u.searchParams.get('o')||'').toLowerCase().slice(0,20);let h='';try{h=new URL(document.referrer).hostname}catch(x){}
+ if(o){p('hi-o',o);p('hi-pg','');u.searchParams.delete('o');history.replaceState(null,'',u.pathname+u.search+u.hash)}
+ if(h&&h!==location.hostname&&!g('hi-r'))p('hi-r',h);
+ p('hi-pg','1')})();
+</script>
 </body></html>
