@@ -131,6 +131,8 @@ tr.lin:hover td{background:#f8fbfb}
 #hi-q{flex:1;font:inherit;padding:11px 14px;border-radius:12px;border:1.5px solid var(--linha);background:#fff;min-width:0}
 .hi-b{display:grid;grid-template-columns:minmax(120px,280px) 1fr 34px;gap:10px;align-items:center;font-size:14px;margin:7px 0}.hi-b i{display:block;height:12px;border-radius:6px;background:var(--caminho)}
 @media (max-width:820px){#hi-q{font-size:16px}.hi-b{grid-template-columns:1fr 70px 24px}.hi{grid-template-columns:1fr auto}.hi time{grid-row:1}.hi time b{display:inline;margin-right:6px}.hi .o{grid-column:1/-1}.hi .tag{grid-row:1;grid-column:2}}
+.acs span{display:block;white-space:nowrap;color:var(--cinza);font-size:13.5px}.acs span:first-child{color:var(--tinta);font-size:inherit}
+@media (max-width:820px){.acs{grid-column:1/-1}.acs span{display:inline}.acs span+span::before{content:' · '}}
 </style></head><body>
 
 
@@ -157,7 +159,7 @@ tr.lin:hover td{background:#f8fbfb}
   <section id="aba-alunos">
    <div class="nums" id="nums"></div>
    <div class="ferr"><input id="busca" type="search" placeholder="🔍 Procurar por nome, cidade ou e-mail"><button class="btn leve" id="baixar">⬇ Baixar lista</button></div>
-   <div class="card"><table><thead><tr><th>Aluno</th><th>Presença no grupo</th><th>Aulas</th><th>Tarefas</th><th>Certificado</th><th>Último acesso à sala</th><th></th></tr></thead><tbody id="lista"></tbody></table></div>
+   <div class="card"><table><thead><tr><th>Aluno</th><th>Presença no grupo</th><th>Aulas</th><th>Tarefas</th><th>Certificado</th><th id="th-ac">Último acesso à sala</th><th></th></tr></thead><tbody id="lista"></tbody></table></div>
   </section>
   <section id="aba-chamada" hidden>
    <div class="aulas" id="ch-aulas"></div>
@@ -267,13 +269,13 @@ function render(){
  $('nums').querySelectorAll('.num').forEach(n=>n.onclick=()=>{filtro=filtro===n.dataset.f?'todos':n.dataset.f;render()});
  const q=$('busca').value.trim().toLowerCase();
  const l=AL.filter(passa).filter(a=>!q||(a.nome+' '+a.cid+' '+a.email).toLowerCase().includes(q));
- $('lista').dataset.n=l.length;
+ $('lista').dataset.n=l.length;$('th-ac').textContent=AL.some(a=>a.u)?'4 últimos acessos à sala':'Último acesso à sala';
  $('lista').innerHTML=l.length?l.map(a=>{const s=sit(a),ac=quando(a.ac);
   return '<tr class="lin"><td class="c-nome nome"><b>'+esc(a.nome)+'</b><small>'+esc(a.cid)+'</small></td>'
   +'<td data-r="Grupo:">'+(a.g?'<span class="tag ok">✔ Confirmou</span>':'<span class="tag no">✘ Não confirmou</span>')+'</td>'
   +'<td data-r="Aulas:">'+bol(a.pr)+'</td><td data-r="Tarefas:">'+bol(a.ta)+'</td>'
   +'<td data-r="Certificado:"><span class="tag '+s[0]+'">'+s[1]+'</span></td>'
-  +'<td data-r="Último acesso:">'+(ac==='nunca'?'<span style="color:var(--no)">nunca entrou</span>':ac)+'</td>'
+  +'<td class="acs" data-r="'+(a.u&&a.u.length>1?'Últimos acessos:':'Último acesso:')+'">'+(ac==='nunca'&&!(a.u&&a.u.length)?'<span style="color:var(--no)">nunca entrou</span>':(a.u&&a.u.length?a.u.map(quando):[ac]).map(x=>'<span>'+x+'</span>').join(''))+'</td>'
   +'<td class="c-acoes"><div class="acoes"><button class="v" data-ver="'+a.i+'"'+(a.g?'':' title="Ele ainda não entra; você pode ver mesmo assim"')+'>👁 Ver a sala</button><button data-ct="'+a.i+'">✉️ Contato</button><button data-av="'+a.i+'">🔔 Aviso</button></div></td></tr>'}).join('')
   :'<tr><td colspan="7" class="vazio">Ninguém encontrado.</td></tr>';
  $('lista').querySelectorAll('[data-ver]').forEach(b=>b.onclick=()=>verSala(AL[b.dataset.ver]));
