@@ -190,6 +190,10 @@ aside .voltar{margin:0 6px 16px;justify-content:center}
 .nota-t{display:flex;gap:18px;align-items:center;background:var(--caminho);color:#fff;border-radius:var(--r);padding:20px;margin-bottom:16px}.nota-t b{font:800 48px/1 var(--display);flex:none}.nota-t p{margin:0}
 .env{width:100%;font-size:17px;min-height:54px}.env:disabled{background:#d8dee6;color:#4d5a69;cursor:default;box-shadow:none;transform:none}
 
+/* vídeo de abertura */
+.ab-card{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:22px;align-items:center}.ab-card .sub{margin:0}
+@media (max-width:820px){.ab-card{grid-template-columns:1fr;gap:12px;padding:12px 12px 16px}.ab-card>div{padding:0 6px}}
+
 /* livros */
 @media (max-width:640px){.livros{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.livro{flex:0 0 80%;scroll-snap-align:center}}
 .livros{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
@@ -384,8 +388,10 @@ function certificado(){
  +'<ul class="regras"><li>'+(np>=3?'✅':'⬜')+' Presença em pelo menos 3 das 4 aulas <b style="margin-left:auto">'+np+'/3</b></li><li>'+(nt>=4?'✅':'⬜')+' Tarefas entregues no prazo <b style="margin-left:auto">'+nt+'/4</b></li></ul>'
  +'</div>';
 }
+// Vídeo de abertura (abre em janela; ver share/video/abertura.js)
+const ABERTURA='<div class="card ab-card"><button type="button" class="ab-capa" data-abertura aria-label="Assistir ao vídeo de abertura, 1 minuto, com som"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1l11 7-11 7z"/></svg>Assistir · 1 min</span></button><div><span class="eyebrow">Vídeo de abertura</span><h2>A Maratona em 1 minuto</h2><p class="sub">Conheça as quatro noites, a sua Sala e o que você vai receber.</p></div></div>';
 const VISTAS={
- inicio:()=>pendentes()+'<div class="grid2"><div class="card prox"><span class="eyebrow">Seu próximo passo</span><h2>'+C().ag[0]+'</h2><p>'+C().ag[1]+'</p><div class="acts">'+btns(C().ag[2])+'</div></div>'+andamento()+'</div>'+trilha()
+ inicio:()=>pendentes()+ABERTURA+'<div class="grid2"><div class="card prox"><span class="eyebrow">Seu próximo passo</span><h2>'+C().ag[0]+'</h2><p>'+C().ag[1]+'</p><div class="acts">'+btns(C().ag[2])+'</div></div>'+andamento()+'</div>'+trilha()
    +'<div class="card"><span class="eyebrow">Mural</span><h2>Últimos avisos</h2>'+avisos(2)+'<a href="#avisos" style="font-size:14px;font-weight:bold">Ver todos →</a></div>',
  aulas:(i)=>{const f=C().abertas>0;return '<p class="sub">Os esboços das 4 aulas já estão liberados: imprima e traga para anotar durante a aula. O conteúdo completo vem junto com o certificado. Ao vivo das 20h às 21h10. A tarefa abre às 21h10 e tem hora certa para fechar (horário de Brasília).</p>'+pendentes()
   +'<div class="passo" style="background:#fff;box-shadow:var(--sh);margin-bottom:12px;padding:14px 16px"><span class="ic" style="background:var(--nevoa)">🗂️</span><div><b>Ficha de análise</b><small>'+(f?'Disponível · apoio para o seu estudo':'Abre segunda, 4/1, às 12h · apoio para o seu estudo')+'</small></div><a class="ac'+(f?' forte':' off')+'" href="'+(f?FICHA:'#')+'" target="_blank" rel="noopener">Abrir</a></div>'+aulas(i)},
@@ -506,4 +512,5 @@ try{if(sessionStorage.getItem('sala-email')){confereInatividade();const g=sessio
   if(sessionStorage.getItem('sala-email')!=='leitura@painel')busca(sessionStorage.getItem('sala-email'),1).then(r=>{if(r.ok){D=r;sessionStorage.setItem('sala-dados',JSON.stringify(r));if(vista!=='tarefa')render()}}).catch(()=>{})}}}catch(x){}
 })();
 </script>
+<script src="share/video/abertura.js"></script>
 </body></html>
