@@ -385,7 +385,7 @@ function aulas(abrir){
 function certificado(){
  const c=C(),np=c.pres.filter(v=>v===1).length,nt=c.tar.filter(v=>v===1).length,ok=c.cert==='ok';
  return '<div class="card"><div class="cert'+(ok?'':' bloq')+'"><div class="selo">🎓</div><div><span class="eyebrow">Certificado de participação</span><h2 style="margin:2px 0">'+(ok?'Disponível para baixar':'Ainda não disponível')+'</h2><small style="color:var(--cinza)">'+(ok?'Código '+(D.cod||'')+' · Rio de Janeiro, 8/1/2027 · enviado para o seu e-mail':'Sai na sexta, 8/1, para quem cumprir as regras. Você baixa aqui mesmo.')+'</small></div></div>'
- +'<ul class="regras"><li>'+(np>=3?'✅':'⬜')+' Presença em pelo menos 3 das 4 aulas <b style="margin-left:auto">'+np+'/3</b></li><li>'+(nt>=4?'✅':'⬜')+' Tarefas entregues no prazo <b style="margin-left:auto">'+nt+'/4</b></li></ul>'
+ +'<ul class="regras"><li>'+(np>=3?'✅':'⬜')+' Presença em pelo menos 3 das 4 aulas <b style="margin-left:auto">'+np+'/4</b></li><li>'+(nt>=4?'✅':'⬜')+' Tarefas entregues no prazo <b style="margin-left:auto">'+nt+'/4</b></li></ul>'
  +'</div>';
 }
 // Vídeo de abertura (abre em janela; ver share/video/abertura.js)
