@@ -269,6 +269,7 @@ aside .voltar{margin:0 6px 16px;justify-content:center}
  <nav class="tabbar" id="tabbar"></nav>
 </div>
 
+<script src="share/ano-novo/card.js"></script>
 <script>
 (function(){
 // ===== Ligação real =====
@@ -390,8 +391,10 @@ function certificado(){
 }
 // Vídeo de abertura (abre em janela; ver share/video/abertura.js)
 const ABERTURA='<div class="card ab-card"><button type="button" class="ab-capa" data-abertura aria-label="Assistir ao vídeo de abertura, 1 minuto, com som"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1l11 7-11 7z"/></svg>Assistir · 1 min</span></button><div><span class="eyebrow">Vídeo de abertura</span><h2>A Maratona em 1 minuto</h2><p class="sub">Conheça as quatro noites, a sua Sala e o que você vai receber.</p></div></div>';
+// Cards de Feliz 2027 com o nome do aluno (desenhados no aparelho; ver share/ano-novo/card.js). Saem sozinhos em 1/2/2027.
+const cardAno=()=>window.anoNovo&&!D.equipe&&D.nome&&agoraS()<T('2027-02-01T00:00:00')?anoNovo.html:'';
 const VISTAS={
- inicio:()=>pendentes()+ABERTURA+'<div class="grid2"><div class="card prox"><span class="eyebrow">Seu próximo passo</span><h2>'+C().ag[0]+'</h2><p>'+C().ag[1]+'</p><div class="acts">'+btns(C().ag[2])+'</div></div>'+andamento()+'</div>'+trilha()
+ inicio:()=>pendentes()+cardAno()+ABERTURA+'<div class="grid2"><div class="card prox"><span class="eyebrow">Seu próximo passo</span><h2>'+C().ag[0]+'</h2><p>'+C().ag[1]+'</p><div class="acts">'+btns(C().ag[2])+'</div></div>'+andamento()+'</div>'+trilha()
    +'<div class="card"><span class="eyebrow">Mural</span><h2>Últimos avisos</h2>'+avisos(2)+'<a href="#avisos" style="font-size:14px;font-weight:bold">Ver todos →</a></div>',
  aulas:(i)=>{const f=C().abertas>0;return '<p class="sub">Os esboços das 4 aulas já estão liberados: imprima e traga para anotar durante a aula. O conteúdo completo vem junto com o certificado. Ao vivo das 20h às 21h10. A tarefa abre às 21h10 e tem hora certa para fechar (horário de Brasília).</p>'+pendentes()
   +'<div class="passo" style="background:#fff;box-shadow:var(--sh);margin-bottom:12px;padding:14px 16px"><span class="ic" style="background:var(--nevoa)">🗂️</span><div><b>Ficha de análise</b><small>'+(f?'Disponível · apoio para o seu estudo':'Abre segunda, 4/1, às 12h · apoio para o seu estudo')+'</small></div><a class="ac'+(f?' forte':' off')+'" href="'+(f?FICHA:'#')+'" target="_blank" rel="noopener">Abrir</a></div>'+aulas(i)},
@@ -419,6 +422,7 @@ function render(aulaAbrir){
  const v=$('vista');v.className='';void v.offsetWidth;v.className='vista';v.innerHTML=VISTAS[vista](aulaAbrir);
  requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll('.anel .p').forEach(c=>c.style.strokeDashoffset=c.dataset.off),60));
  v.querySelectorAll('[data-aula]').forEach(b=>b.onclick=()=>{vista='aulas';history.replaceState(null,'','#aulas');render(+b.dataset.aula);setTimeout(()=>{const el=$('aula-'+b.dataset.aula);el&&el.scrollIntoView({behavior:'smooth',block:'start'})},80)});
+ if(vista==='inicio'&&window.anoNovo)anoNovo.monta(D.nome);
  conta();if(vista==='tarefa')abreTarefa();
  const bu=$('busca');if(bu)bu.oninput=()=>{const q=bu.value.toLowerCase();document.querySelectorAll('.pasta').forEach(p=>p.hidden=!p.dataset.n.includes(q))};
 }
